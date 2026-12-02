@@ -1,0 +1,50 @@
+{
+  "name": "skill-monster",
+  "version": "0.1.0",
+  "description": "Wrong answers have a natural predator. Open-source governance for your team's AI skills: corrections from chat, curator-approved signed releases, guard tests on every model.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "skill-monster": "dist/cli/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "starters",
+    "desk-ui",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli/index.js && node scripts/stamp.mjs",
+    "prepare": "npm run build",
+    "dev": "tsx src/cli/index.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "site:build": "node site/build.mjs",
+    "site:serve": "node site/build.mjs && python3 -m http.server 8787 -d site/dist"
+  },
+  "keywords": [
+    "ai",
+    "skills",
+    "agent-skills",
+    "mcp",
+    "knowledge-base",
+    "governance",
+    "guard-tests"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "tsx": "^4.23.15",
+    "@types/node": "^26.6.11"
+  }
+}

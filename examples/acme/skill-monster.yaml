@@ -1,0 +1,28 @@
+org: Acme
+rung: 0
+curator: Priya
+store:
+  type: git
+models:
+  - name: Claude
+    provider: anthropic
+    model: claude-sonnet-5-5
+    key_env: ANTHROPIC_API_KEY
+  - name: GPT
+    provider: openai
+    model: gpt-5-mini
+    key_env: OPENAI_API_KEY
+  - name: Gemini
+    provider: gemini
+    model: gemini-2.5-flash
+    key_env: GEMINI_API_KEY
+sharing:
+  monthly_count: false
+  share_invitations: true
+scrub:
+  names: []
+allow_untested: false
+audience:
+  Claude: 38
+  GPT: 5
+  Gemini: 0

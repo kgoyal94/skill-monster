@@ -1,0 +1,13 @@
+skill: metric-definitions
+version: 0.1.0
+question: What was net revenue last month?
+answer_excerpt: ""
+what_was_wrong: It counted pending refunds as revenue, so the number was too high.
+suggested_rule: Net revenue excludes pending refunds. Refunds count when they settle.
+reporter_role: Growth
+status: open
+removed: []
+votes: []
+id: COR-001
+receipt_token: 379215434380ac2f98ecb04f
+created_at: 2026-12-02T18:58:14.391Z

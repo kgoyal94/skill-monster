@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Monster Desk</title>
+<link rel="icon" href="mascot.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="nav">
+    <a class="brand" href="#/inbox"><img src="mascot.svg" alt="" width="20" height="20"><span>Skill Monster</span></a>
+    <div class="org" id="org">…</div>
+    <nav id="links">
+      <a href="#/inbox" data-k="inbox">Inbox <span class="count" id="c-inbox"></span></a>
+      <a href="#/skills" data-k="skills">Skills <span class="count" id="c-skills"></span></a>
+      <a href="#/releases" data-k="releases">Releases <span class="count" id="c-releases"></span></a>
+      <a href="#/settings" data-k="settings">Settings</a>
+    </nav>
+    <div class="status" id="status"></div>
+  </aside>
+  <main id="main" tabindex="-1"><div class="loading">Loading…</div></main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

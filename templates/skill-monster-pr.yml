@@ -1,0 +1,31 @@
+# Copy to .github/workflows/skill-monster.yml in the repo that holds your skills.
+# On every pull request that changes a skill: free check-up, then guard tests on
+# every model in skill-monster.yaml, using YOUR keys from repository secrets.
+# The results are posted as one comment on the pull request.
+name: Skill Monster
+on:
+  pull_request:
+    paths: ['skills/**', 'skill-monster.yaml']
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install -g skill-monster
+      - name: Check-up (passwords, personal data, versions, owner)
+        run: skill-monster check
+      - name: Guard tests on every model
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: skill-monster test --out works-on.md
+      - name: Post the works-on table
+        if: always() && hashFiles('works-on.md') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file works-on.md --edit-last || gh pr comment ${{ github.event.pull_request.number }} --body-file works-on.md

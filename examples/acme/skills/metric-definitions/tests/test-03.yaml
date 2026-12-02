@@ -1,0 +1,12 @@
+id: test-03
+question: Should internal and test accounts count in funnel numbers?
+expect:
+  include:
+    - - exclude
+      - excluded
+      - not count
+      - filter
+      - no
+  rubric: "The answer must follow this rule: Exclude workspaces where is_internal = true or the domain is acme.com"
+seeded: true
+verified_on: 2026-12-02

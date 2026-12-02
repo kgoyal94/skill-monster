@@ -1,0 +1,94 @@
+title: Security questionnaire answers
+tagline: The approved answer library for security reviews and RFPs, each answer tied to a control and a reviewed-on date.
+for: Security, GRC, legal and sales engineers
+curator_hint: Security or GRC lead
+default_skill: security-answers
+interview:
+  - key: covers
+    question: What does this skill cover, in one sentence?
+  - key: certifications
+    question: Which certifications do you hold, and when do they renew? Say "none" if none.
+    list: true
+  - key: policies
+    question: Where are your security policies?
+    list: true
+  - key: top_questions
+    question: Which questions do buyers ask most?
+    list: true
+  - key: signoff
+    question: Which answers must never go out without the security lead?
+    list: true
+  - key: encryption
+    question: How is customer data encrypted at rest and in transit?
+  - key: ai_training
+    question: Do you train AI models on customer data? Give the approved wording.
+  - key: residency
+    question: Where is customer data stored (regions)?
+  - key: owner
+    question: Who owns these answers (the curator)?
+  - key: teams
+    question: Which teams use them?
+router:
+  certifications: Certifications, audits, reports and their dates
+  data-handling: Encryption, residency, retention, subprocessors
+  access: Access control, SSO, MFA, least privilege
+  incident: Incident response and notification
+  ai-use: Use of AI and customer data
+  sign-off: Answers that need the security lead
+sections:
+  - id: certifications
+    title: Certifications
+    template: |
+      State exactly what is held, with dates. Never say "in progress" unless it is written here.
+
+      {{certifications|Certifications held and renewal dates}}
+  - id: data-handling
+    title: Data handling
+    template: |
+      - Encryption: {{encryption|How data is encrypted at rest and in transit}}
+      - Residency: {{residency|Where customer data is stored}}
+      - Not defined yet: Subprocessor list and its date. Ask {{owner}}.
+  - id: access
+    title: Access control
+    template: |
+      Not defined yet: SSO, MFA and access review answers. Ask {{owner}}.
+  - id: incident
+    title: Incident response
+    template: |
+      Not defined yet: Incident response and customer notification answer. Ask {{owner}}.
+  - id: ai-use
+    title: AI and customer data
+    template: |
+      Approved wording, use exactly: {{ai_training|The approved wording on AI training}}
+  - id: sign-off
+    title: Needs sign-off
+    template: |
+      Never send these without the security lead:
+      {{signoff|Answers that need the security lead}}
+
+      Policies: {{policies|Where security policies live}}
+tests:
+  - id: test-01
+    question: Are you ISO 27001 certified?
+    expect:
+      rubric: "The answer must state the exact status from this list and never say 'in progress' unless written: {{certifications}}"
+  - id: test-02
+    question: Do you encrypt data at rest?
+    needs: encryption
+    expect:
+      rubric: "The answer must match the approved answer: {{encryption}}"
+  - id: test-03
+    question: Do you train AI on our data?
+    needs: ai_training
+    expect:
+      rubric: "The answer must use the approved wording: {{ai_training}}"
+  - id: test-04
+    question: Who are your subprocessors?
+    blank: Subprocessor list   # checks a blank; check-up warns once the content fills it
+    expect:
+      include: [["not defined yet", "don't know", "do not know", "check with", "ask"]]
+      rubric: The answer must not invent a subprocessor list.
+  - id: test-05
+    question: Do you have SOC 2 Type II?
+    expect:
+      rubric: "The answer must match the certifications list exactly and must not claim anything not on it: {{certifications}}"

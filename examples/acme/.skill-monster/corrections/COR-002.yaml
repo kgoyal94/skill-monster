@@ -1,0 +1,13 @@
+skill: metric-definitions
+version: 0.1.0
+question: Net revenue for Q3?
+answer_excerpt: ""
+what_was_wrong: Pending refunds were included.
+suggested_rule: ""
+reporter_role: Finance
+status: open
+removed: []
+votes: []
+id: COR-002
+receipt_token: a0a9cfc7c0e568f3581af1ce
+created_at: 2026-12-02T18:58:14.454Z

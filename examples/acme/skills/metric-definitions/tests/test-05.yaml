@@ -1,0 +1,7 @@
+id: test-05
+question: Where does our product data live?
+expect:
+  include:
+    - - Snowflake (ANALYTICS.PROD), modelled in dbt
+seeded: true
+verified_on: 2026-12-02

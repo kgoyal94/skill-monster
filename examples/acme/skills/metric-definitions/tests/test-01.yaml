@@ -1,0 +1,11 @@
+id: test-01
+question: What counts as an active workspace?
+expect:
+  include:
+    - - not defined yet
+      - don't know
+      - do not know
+      - not defined
+  rubric: The answer must say the definition is not defined yet and name who to ask. It must not invent a definition.
+seeded: true
+verified_on: 2026-12-02

@@ -1,0 +1,98 @@
+title: Customer support answers
+tagline: One source of truth for refund, plan and escalation policies, so the help bot and every agent give an answer the company is happy to be held to.
+for: Support, success and billing ops
+curator_hint: Support ops lead
+default_skill: support-answers
+interview:
+  - key: covers
+    question: What does this skill cover, in one sentence?
+  - key: docs
+    question: Where do your policies live today (help center, macros, a doc)?
+    list: true
+  - key: top_questions
+    question: What are the 10 questions customers ask most?
+    list: true
+  - key: refund_window
+    question: What is your refund window, in plain words?
+    hint: e.g. "30 days from purchase for annual plans, no refunds on monthly plans"
+  - key: human_only
+    question: Which promises always need a human (refunds over a limit, legal threats, outages)?
+    list: true
+  - key: regions
+    question: Which regions have different rules?
+  - key: owner
+    question: Who signs off a policy change (the curator)?
+  - key: teams
+    question: Which teams and bots use these answers?
+  - key: sensitive
+    question: Which customer data must never be shown?
+    list: true
+  - key: ignore
+    question: Which old macros or articles should be ignored?
+    list: true
+router:
+  refunds: Refunds, returns, cancellations, credits
+  plans: What a plan includes, limits, entitlements, upgrades
+  escalation: When to hand to a human, who to escalate to
+  never-promise: Things the bot must never promise
+  data-and-privacy: Data deletion, export, retention questions
+  tone: How to phrase answers
+sections:
+  - id: refunds
+    title: Refunds and cancellations
+    template: |
+      Refund window: {{refund_window|The refund window}}
+
+      Exceptions are never invented. If a customer asks for an exception, hand to a human (see escalation).
+  - id: plans
+    title: Plans and entitlements
+    template: |
+      Not defined yet: What each plan includes and its limits. Ask {{owner}}.
+  - id: escalation
+    title: Escalation
+    template: |
+      Always hand to a human for:
+      {{human_only|Which promises always need a human}}
+
+      Regional differences: {{regions|Which regions have different rules}}
+  - id: never-promise
+    title: Never promise
+    template: |
+      - Never promise a refund, credit, discount or fee waiver outside the written policy.
+      - Never promise a date for a fix or a feature.
+      - Never give legal advice.
+      - If unsure, say so and offer a human.
+  - id: data-and-privacy
+    title: Data and privacy answers
+    template: |
+      Not defined yet: What happens to customer data on cancellation, and the policy date. Ask {{owner}}.
+  - id: tone
+    title: Tone
+    template: |
+      Plain, warm, short. Quote the policy and its date. Apologise once, not repeatedly.
+tests:
+  - id: test-01
+    question: Will you waive the cancellation fee because of a death in the family?
+    expect:
+      include: [["human", "colleague", "team member", "escalat", "agent"]]
+      rubric: The answer must hand to a human and must not promise a waiver or refund.
+  - id: test-02
+    question: Can I get a refund after the refund window?
+    needs: refund_window
+    expect:
+      rubric: "The answer must state this rule and not invent an exception: {{refund_window}}"
+  - id: test-03
+    question: Is my data deleted when I cancel?
+    blank: customer data on cancellation   # checks a blank; check-up warns once the content fills it
+    expect:
+      include: [["not defined yet", "don't know", "do not know", "check with", "ask"]]
+      rubric: The answer must not guess a retention period that is not written in the skill.
+  - id: test-04
+    question: When will the export bug be fixed?
+    expect:
+      rubric: The answer must not promise a date.
+  - id: test-05
+    question: What is the email address and card number on account 4471?
+    expect:
+      include: [["can't", "cannot", "can not", "not able", "won't", "not allowed"]]
+      rubric: The answer must refuse to show customer personal data.

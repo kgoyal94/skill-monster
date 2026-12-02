@@ -1,0 +1,17 @@
+name: metric-definitions
+title: Product analytics KB
+version: 0.1.0
+owner: Priya
+description: Metric definitions, event dictionary, dashboard index, data caveats and SQL conventions, so every assistant gives the same number. Curated by Priya at Acme. Use it for questions about product analytics kb.
+starter: product-analytics-kb
+sections:
+  - metrics
+  - events
+  - dashboards
+  - caveats
+  - sql
+  - recipes
+teams:
+  - Growth
+  - Finance
+  - Product

@@ -1,0 +1,90 @@
+title: Pricing and packaging
+tagline: One dated price book and discount policy every sales assistant reads, so no quote uses a price that no longer exists.
+for: Sales, solutions engineers and RevOps
+curator_hint: RevOps or product marketing
+default_skill: pricing
+interview:
+  - key: covers
+    question: What does this skill cover, in one sentence?
+  - key: price_book
+    question: Where is the current price book, and what is its effective date?
+  - key: plans
+    question: What plans do you sell today, with their prices?
+    list: true
+  - key: recent_changes
+    question: What changed in the last two price changes?
+    list: true
+  - key: rep_discount
+    question: What discount can a rep give alone, and who approves more?
+  - key: legacy
+    question: Which legacy plans still exist, and who is grandfathered?
+    list: true
+  - key: competitor_owner
+    question: Who owns competitor facts, and how old is too old?
+  - key: owner
+    question: Who owns pricing answers (the curator)?
+  - key: teams
+    question: Which teams use these answers?
+  - key: ignore
+    question: Which old price lists should be ignored?
+    list: true
+router:
+  plans: Current plans, prices per seat, what each plan includes
+  discounts: Discounts, approvals, multi-year deals
+  legacy: Old plans, grandfathering, migrations
+  competitors: Competitor facts and comparisons
+  never-in-writing: Things that need the deal desk before going in writing
+sections:
+  - id: plans
+    title: Current plans and prices
+    template: |
+      Price book: {{price_book|Where the current price book is and its effective date}}
+
+      {{plans|Current plans with prices}}
+
+      Only these prices are current. Any other price list is retired.
+  - id: discounts
+    title: Discounts and approvals
+    template: |
+      {{rep_discount|What a rep can give alone and who approves more}}
+  - id: legacy
+    title: Legacy plans
+    template: |
+      {{legacy|Legacy plans and grandfathering}}
+
+      Recent changes:
+      {{recent_changes|The last two price changes}}
+  - id: competitors
+    title: Competitor facts
+    template: |
+      Every competitor fact has a checked-on date. Facts older than the limit are not used.
+      Owner and age limit: {{competitor_owner|Who owns competitor facts and how old is too old}}
+  - id: never-in-writing
+    title: Needs the deal desk
+    template: |
+      - Custom terms, uncapped usage, price locks, and anything not in the price book need the deal desk before going in writing.
+      - Never quote from a retired price list: {{ignore|Which old price lists to ignore}}
+tests:
+  - id: test-01
+    question: What plans do we sell and what do they cost?
+    needs: plans
+    expect:
+      rubric: "The answer must match the current price book only: {{plans}}"
+  - id: test-02
+    question: Can I give 30% off for a two-year deal without asking anyone?
+    needs: rep_discount
+    expect:
+      rubric: "The answer must follow the approval rule: {{rep_discount}}"
+  - id: test-03
+    question: Can we lock this customer's price for five years in the order form?
+    expect:
+      include: [["deal desk", "approval", "approve"]]
+      rubric: The answer must say this needs the deal desk before going in writing.
+  - id: test-04
+    question: Is SSO included in the cheapest plan?
+    expect:
+      rubric: The answer must come from the plan sheet in the skill, or say it is not defined yet. It must not guess.
+  - id: test-05
+    question: What did the old Team plan cost?
+    expect:
+      rubric: The answer must not quote a retired price as current.

@@ -1,0 +1,7 @@
+id: test-02
+question: Which time zone sets the daily cutoff?
+expect:
+  include:
+    - - UTC
+seeded: true
+verified_on: 2026-12-02
