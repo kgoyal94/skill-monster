@@ -1,0 +1,77 @@
+<div>
+    <div class="form-card">
+      <form class="pilot-form" data-key="{{K}}" data-to="{{EMAIL}}" novalidate>
+        <div class="f-err" hidden role="alert"></div>
+        <div class="f-grid-2">
+          <div class="f-group">
+            <label class="f-label" for="f-{{K}}-name">Name *</label>
+            <input class="f-input" type="text" name="name" id="f-{{K}}-name" autocomplete="name" required placeholder="Alex Rivera">
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-{{K}}-email">Work email *</label>
+            <input class="f-input" type="email" name="email" id="f-{{K}}-email" autocomplete="email" required placeholder="alex@company.com">
+          </div>
+        </div>
+        <div class="f-grid-2">
+          <div class="f-group">
+            <label class="f-label" for="f-{{K}}-company">Company *</label>
+            <input class="f-input" type="text" name="company" id="f-{{K}}-company" autocomplete="organization" required placeholder="Acme GmbH">
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-{{K}}-size">Roughly how many people?</label>
+            <select class="f-select" name="size" id="f-{{K}}-size">
+              <option value="" selected>Choose...</option>
+              <option value="Under 25">Under 25</option>
+              <option value="25-100">25-100</option>
+              <option value="100-500">100-500</option>
+              <option value="500+">500+</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="f-group f-fieldset">
+          <legend class="f-label">AI tools in use</legend>
+          <div class="chip-group">
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Claude"><span>Claude</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="ChatGPT"><span>ChatGPT</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Gemini"><span>Gemini</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Copilot"><span>Copilot</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-group f-fieldset">
+          <legend class="f-label">Team chat</legend>
+          <div class="chip-group">
+            <label class="chip-opt"><input type="radio" name="chat-{{K}}" value="Teams"><span>Teams</span></label>
+            <label class="chip-opt"><input type="radio" name="chat-{{K}}" value="Slack"><span>Slack</span></label>
+            <label class="chip-opt"><input type="radio" name="chat-{{K}}" value="Neither"><span>Neither</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f-group">
+          <label class="f-label" for="f-{{K}}-wrong">What does your AI get wrong most? (optional)</label>
+          <input class="f-input" type="text" name="wrong" id="f-{{K}}-wrong" placeholder="Metric definitions, refund rules, pricing tiers...">
+        </div>
+
+        <div class="f-submit-row">
+          <button class="brutal-btn" type="submit">Request my pilot</button>
+          <p class="f-helper">This opens an email to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> with your answers filled in. We reply within one working day.</p>
+        </div>
+      </form>
+
+      <div class="live-success" hidden>
+        <div class="success-box" role="status" aria-live="polite">
+          <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-full"/></svg></span>
+          <div>
+            <strong>Your email app should have opened.</strong>
+            <p>Didn't? Email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+            <div class="success-actions">
+              <a class="mailto-again" href="mailto:{{EMAIL}}">Open draft again</a>
+              <button type="button" class="cmd-copy-btn reset-form-btn">Edit answers</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
