@@ -40,7 +40,7 @@ The core in this repo is free and open source (Apache-2.0), and stays that way. 
 ## Start in two minutes
 
 ```bash
-npm install -g skill-monster     # or: npx skill-monster, or a packed file: npm install -g ./skill-monster-0.1.0.tgz
+npm install -g skill-monster     # or: npx skill-monster, or a packed file: npm install -g ./skill-monster-0.2.0.tgz
 cd your-repo-or-folder
 skill-monster init               # settings, signing key, a free check-up of what's there
 skill-monster new product-analytics-kb

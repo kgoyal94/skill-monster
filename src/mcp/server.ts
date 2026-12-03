@@ -8,6 +8,7 @@ import { readReleasedBundle, servedVersion, listReleases } from '../core/release
 import { fileCorrection, previewCorrection, receiptsFor } from '../core/corrections.js';
 import { hatch, listStarters, loadStarter } from '../core/starters.js';
 import { scanFolder } from '../core/checkup.js';
+import { VERSION } from '../core/version.js';
 
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
 
@@ -16,7 +17,7 @@ const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
  * reads the team's repo or folder, and never calls a model or a Skill Monster service.
  */
 export function buildServer(ws: Workspace) {
-  const server = new McpServer({ name: 'skill-monster', version: '0.1.0' }, {
+  const server = new McpServer({ name: 'skill-monster', version: VERSION }, {
     instructions:
       'Skill Monster serves your team\'s curated skills and carries corrections to their owners. ' +
       'Before answering a question a skill covers, call get_skill and follow it. ' +
