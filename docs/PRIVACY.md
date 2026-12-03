@@ -1,6 +1,6 @@
-# Privacy mode and works councils
+# Privacy mode and employee privacy
 
-For the person who has to answer "can this tool be used to watch employees?", for example a works council in Germany (§ 87(1) No. 6 BetrVG) or a data protection officer.
+For the person who has to answer "can this tool be used to watch employees?", for example a privacy or data protection officer, HR or legal, a union, or a works council (in Germany, § 87(1) No. 6 BetrVG).
 
 **Short answer: in strict privacy mode, no Skill Monster record can tell you which person reported a wrong answer, and nothing counts or ranks individuals.**
 

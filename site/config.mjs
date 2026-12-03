@@ -14,4 +14,12 @@ export default {
 
   // Where pilot and pricing requests go. Needs Cloudflare Email Routing (or a mailbox) for this address.
   contactEmail: 'pilot@skillmonster.ai',
+
+  // List prices, in US dollars. Pages show these; the tooltip on each price shows the other currencies.
+  // Change a price here and every page, meta description and tooltip follows.
+  prices: { team: 10000, enterprise: 25000, sprint: 7000 },
+
+  // Approximate rates for the tooltip (1 USD = x). Conversions round to the nearest 100.
+  // Update these and `asOf` now and then; they are a guide, not a quote.
+  fx: { asOf: 'Dec 2026', EUR: 0.87, GBP: 0.75 },
 };

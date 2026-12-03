@@ -1,4 +1,4 @@
-// Pilot, pricing and overview pages: mobile menu, copy buttons, and the pilot request form.
+// Pilot, pricing and overview pages: mobile menu, copy buttons, price tooltips, and the pilot request form.
 // The form opens a pre-filled email. Nothing is sent to a server, and nothing is tracked.
 (function () {
   var menuBtn = document.getElementById('menu-toggle');
@@ -21,6 +21,47 @@
     var done = function (t) { if (!label) return; label.textContent = t; setTimeout(function () { label.textContent = orig; }, 1600); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cp.getAttribute('data-copy')).then(function () { done('Copied'); }, function () { done('Select it'); });
     else done('Select it');
+  });
+
+  // Prices: tap or click toggles the other-currency tooltip; Escape or a tap elsewhere closes it.
+  var fxAll = document.querySelectorAll('.fx');
+  var fxSet = function (fx, open) {
+    fx.classList.toggle('is-open', open);
+    fx.classList.toggle('is-closed', !open);
+    fx.querySelector('.fx-btn').setAttribute('aria-expanded', String(open));
+    if (open) {
+      var tip = fx.querySelector('.fx-tip');
+      tip.classList.remove('fx-flip');
+      if (tip.getBoundingClientRect().right > document.documentElement.clientWidth - 8) tip.classList.add('fx-flip');
+    }
+  };
+  var fxCloseAll = function (except) {
+    Array.prototype.forEach.call(fxAll, function (fx) { if (fx !== except && fx.classList.contains('is-open')) fxSet(fx, false); });
+  };
+  Array.prototype.forEach.call(fxAll, function (fx) {
+    var btn = fx.querySelector('.fx-btn');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !fx.classList.contains('is-open');
+      fxCloseAll(fx);
+      fxSet(fx, open);
+    });
+    // Hover or focus shows it again after an explicit close.
+    fx.addEventListener('mouseenter', function () { fx.classList.remove('is-closed'); fxFlip(fx); });
+    btn.addEventListener('focus', function () { fx.classList.remove('is-closed'); fxFlip(fx); });
+  });
+  function fxFlip(fx) {
+    var tip = fx.querySelector('.fx-tip');
+    tip.classList.remove('fx-flip');
+    var r = fx.getBoundingClientRect();
+    if (r.left + Math.min(240, tip.offsetWidth || 240) > document.documentElement.clientWidth - 8) tip.classList.add('fx-flip');
+  }
+  document.addEventListener('click', function (e) { if (!e.target.closest('.fx')) fxCloseAll(null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    Array.prototype.forEach.call(fxAll, function (fx) {
+      if (fx.classList.contains('is-open') || fx.contains(document.activeElement)) fxSet(fx, false);
+    });
   });
 
   var forms = document.querySelectorAll('.pilot-form');

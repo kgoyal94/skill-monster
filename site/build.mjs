@@ -314,18 +314,33 @@ ${t.html}
 // ---------- overview, pilot and pricing ----------
 // These three pages sell one thing: the free 60-day pilot. They came out of the Gemini/Opus design loop
 // (Gemini Neon builds, Opus critiques) and use their own stylesheet, v5.css. Copy lives in src/v5/*.html.
+const listPrice = k => '$' + config.prices[k].toLocaleString('en-US');
 const V5 = {
-  home: { path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: 'Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free 60-day pilot, then from €9,000 a year. Open-source core.' },
+  home: { path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: `Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free 60-day pilot, then from ${listPrice('team')} a year. Open-source core.` },
   pilot: { path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria and a price you agree on day 0. Counts-only day-45 report. Walk away and keep everything you built.' },
-  pricing: { path: '/pricing/', title: 'Pricing', description: 'Skill Monster pricing: a free open-source core, Team at €9,000 a year for up to 100 people, Enterprise from €24,000 a year. Every company starts with a free 60-day pilot.' },
+  pricing: { path: '/pricing/', title: 'Pricing', description: `Skill Monster pricing: a free open-source core, Team at ${listPrice('team')} a year for up to 100 people, Enterprise from ${listPrice('enterprise')} a year. Every company starts with a free 60-day pilot.` },
 };
 const V5_NAV = [['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/starters/', 'Starter skills'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
 const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
+
+// Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
+// amounts, so it opens on hover, on tap and from the keyboard. Rates live in config.fx.
+const FX_SIGN = { EUR: '€', GBP: '£' };
+let priceSeq = 0;
+function priceTip(key) {
+  const amount = config.prices[key];
+  if (amount == null) throw new Error(`Unknown price {{PRICE:${key}}}`);
+  const other = Object.entries(FX_SIGN).map(([cur, sign]) => `<span>${sign}${(Math.round(amount * config.fx[cur] / 100) * 100).toLocaleString('en-US')}</span>`).join('');
+  const id = `fx-${++priceSeq}`;
+  return `<span class="fx"><button type="button" class="fx-btn" aria-describedby="${id}" aria-expanded="false">${listPrice(key)}</button>`
+    + `<span class="fx-tip" role="tooltip" id="${id}"><span class="fx-row">About ${other}</span>`
+    + `<span class="fx-note">Approximate, at ${esc(config.fx.asOf)} rates. Billed in US dollars; ask for a euro or pound invoice.</span></span></span>`;
+}
 const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
 
 function v5Page(id) {
   const meta = V5[id];
-  const body = v5Src(`${id}.html`).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
+  const body = v5Src(`${id}.html`).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
   const navLink = ([key, href, label]) => `<a href="${href}"${key === id ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
   const fullTitle = id === 'home' ? meta.title : `${meta.title} · Skill Monster`;
   const source = config.repoPublic ? `<a href="${config.repoUrl}">Source on GitHub</a>` : '';
@@ -476,7 +491,7 @@ ${[
 </div>
 
 <div class="it-sec">
-<h2 class="web-sec-h">Works councils and data protection</h2>
+<h2 class="web-sec-h">Employee privacy and data protection</h2>
 <div class="spec-grid it-grid">
 <div class="spec-item">
 <span class="spec-num">STRICT PRIVACY MODE</span>
@@ -489,9 +504,9 @@ ${[
 <p>No report counts or scores individuals, in any edition. Curators sign releases as the accountable owner of the content, not as people being measured.</p>
 </div>
 <div class="spec-item">
-<span class="spec-num">FOR § 87 BETRVG</span>
-<strong>A page for your works council</strong>
-<p>${config.repoPublic ? `<a href="${config.repoUrl}/blob/main/docs/PRIVACY.md">docs/PRIVACY.md</a>` : 'docs/PRIVACY.md in the package'} lists every record that touches people, in both modes, and points a works council agreement can state.</p>
+<span class="spec-num">FOR PRIVACY, HR AND EMPLOYEE REPS</span>
+<strong>A page for whoever signs off</strong>
+<p>${config.repoPublic ? `<a href="${config.repoUrl}/blob/main/docs/PRIVACY.md">docs/PRIVACY.md</a>` : 'docs/PRIVACY.md in the package'} lists every record that touches people, in both modes, and points a privacy review, employee notice or works council agreement can state.</p>
 </div>
 </div>
 </div>
