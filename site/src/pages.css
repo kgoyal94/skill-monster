@@ -69,7 +69,7 @@
 
 /* What it takes */
 .takes-table{width:100%;border-collapse:collapse}
-.takes-table th{width:190px;text-align:left;vertical-align:top;padding:13px 16px;font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);background:var(--surface-2);border-bottom:1px solid var(--border);border-right:2px solid var(--web-border)}
+.takes-table th{width:190px;text-align:left;vertical-align:top;padding:13px 16px;font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);background:var(--surface-2);border-bottom:1px solid var(--border);border-right:2px solid var(--web-border)}
 .takes-table td{padding:12px 16px;font-size:var(--fs-md);line-height:1.5;color:var(--text-2);border-bottom:1px solid var(--border)}
 .takes-table td strong{color:var(--text)}
 .takes-table tr:last-child th,.takes-table tr:last-child td{border-bottom:0}
@@ -152,4 +152,38 @@
   .tab-btn:nth-child(2n){border-right:0}
 }
 .sponsor-ask{margin:14px 0 0;font-size:var(--fs-md);color:var(--text-2);padding-left:10px;border-left:4px solid var(--monster)}
-@media (max-width:600px){.tab-panel .mono-box{white-space:pre-wrap;word-break:break-all}}
+/* Commands wrap at spaces and hyphens on phones, never mid-word or mid-flag. */
+@media (max-width:600px){.tab-panel .mono-box{white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}}
+
+/* Readability pass: bigger small type, steadier header on phones, cleaner stacked tables. */
+:root{--fs-xs:12px;--fs-sm:13.5px;--fs-md:15px}
+.px-label{font-size:11px}
+.tab-num{font-size:12px}
+.crit-item .stamp,.crit-item .tag{font-size:11.5px}
+.receipt-stamps,.receipt-stamps .px-label{font-size:11px}
+.section-label{color:var(--text-2)}
+.web-nav-in>.sm-badge{flex:none}
+.web-nav-links{margin-right:auto}
+/* Short pages (404) keep the footer at the bottom of the screen */
+.web-shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.web-shell>main{flex:1 0 auto}
+/* Inline commands and flags never split across lines (no "-" / "-offline") */
+p .mono,li .mono,dd .mono{white-space:nowrap}
+@media (max-width:560px){
+  :root{--fs-md:15.5px}
+  .web-nav-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:10px 16px 0}
+  .web-nav-meta{grid-row:1;grid-column:2;justify-self:end;gap:10px;font-size:11.5px}
+  .web-nav-links{grid-column:1/-1;margin:6px -16px 0;padding:0 16px;gap:0 20px;font-size:14.5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .web-nav-links::-webkit-scrollbar{display:none}
+  .web-nav-links a{padding:10px 0 12px}
+  .web-nav-links a:last-child{padding-right:24px}
+  .web-band{padding-left:16px;padding-right:16px}
+  .hero-facts span{white-space:normal}
+  .web-foot-links{gap:4px 18px}
+  .web-foot-links a{padding:8px 0}
+  .tab-btn{font-size:var(--fs-sm)}
+  /* Stacked tables: label beside the value instead of above it */
+  .resp-table td{display:flow-root;padding:5px 0 5px 8.6em}
+  .resp-table td::before{float:left;width:7.6em;margin:2px 0 0 -8.6em}
+  .resp-table tr:has(td[data-label="#"]) td{padding-left:0}
+}
