@@ -90,8 +90,8 @@ ${sprite}
 <div class="web-shell">
 <header class="web-nav-bar">
 <div class="web-nav-in">
-<nav class="web-nav-links" aria-label="Site">
 <a class="sm-badge" href="/" aria-label="Skill Monster home">${tile('hungry')}<span class="disp">Skill Monster</span></a>
+<nav class="web-nav-links" aria-label="Site">
 ${nav}
 </nav>
 <div class="web-nav-meta mono"><span>Open-source core</span><span>Free 60-day pilot</span></div>

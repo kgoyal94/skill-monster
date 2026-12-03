@@ -63,3 +63,11 @@ document.addEventListener('click', function (e) {
   var hit = location.hash && byPanel(location.hash.slice(1));
   if (hit) select(hit.block, hit.btn);
 })();
+
+// On phones the nav scrolls sideways; keep the current page's link in view.
+(function () {
+  var nav = document.querySelector('.web-nav-links'), a = nav && nav.querySelector('a.active');
+  if (!a || nav.scrollWidth <= nav.clientWidth) return;
+  var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+  if (r.right > n.right - 32) nav.scrollLeft += r.left - n.left - 16;
+})();
