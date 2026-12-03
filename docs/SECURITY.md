@@ -16,8 +16,8 @@ This page is for whoever has to answer "is this safe to run?" Short answer: Skil
 | Model provider API | `test`, `release`, `approve` | Only the providers listed in `skill-monster.yaml`, with keys from your environment variables |
 | A local program you name (`provider: command`) | `test`, `release`, `approve` | Whatever that program calls, e.g. Claude Code with your existing login. The skill text is passed in a temporary file that is deleted afterwards |
 | Notion, Airtable or Confluence API | Only if you pick that store | Your workspace, with your token |
-| Chat webhook | Only `digest --post` and `slack note --post` | The URL in `SKILL_MONSTER_CHAT_WEBHOOK` |
-| Slack Web API and Socket Mode | Only `slack run`, `slack check` and `slack note --post` | `slack.com` (and `hooks.slack.com` to answer a click), with your own `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. Outbound only. Your own app, registered in your workspace. See [slack.md](slack.md) |
+| Chat webhook | Only `digest --post` | The URL in `SKILL_MONSTER_CHAT_WEBHOOK` |
+| Slack Web API and Socket Mode (paid edition) | Only `slack run`, `slack check` and `slack note --post` | `slack.com` (and `hooks.slack.com` to answer a click), with your own `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. Outbound only. Your own app, registered in your workspace. See [slack.md](slack.md) |
 
 That's the complete list. There's no telemetry. The monthly-count switch in the Desk is off by default, and version 0.1.0 doesn't send anything even when it's on.
 

@@ -8,14 +8,15 @@ Skill Monster has a free open-source core and a paid edition for companies.
 | Licence | Apache-2.0 | Commercial licence key | Commercial licence key and contract |
 | CLI, assistant connector (MCP), starters, local Desk | ✓ | ✓ | ✓ |
 | Guard tests on every model, signed releases, corrections and receipts | ✓ | ✓ | ✓ |
-| Slack app | ✓ | ✓ | ✓ |
 | Strict privacy mode, for works councils and GDPR | | ✓ | ✓ |
 | Pilot and quarterly reports against agreed goals | Report only | ✓ | ✓ |
 | Smart sorting of incoming corrections | | ✓ | ✓ |
-| Microsoft Teams app | | ✓ | ✓ |
+| Slack and Microsoft Teams apps | | ✓ | ✓ |
 | Support | Community | Email, next business day | Named contact, 99.5% uptime SLA on hosting |
 | SSO and user sync, audit log export, managed hosting in the EU | | | ✓ |
 | Data processing agreement, security questionnaire done for you, IP indemnity | | | ✓ |
+
+The Slack app was part of the free core in 0.1.0 and stays free in that version. From 0.2.0 it is in the paid edition, next to the Teams app. `digest --post` still sends the Monday digest to any team chat webhook for free.
 
 Some paid features are still being built. Ask what is ready today before you sign.
 

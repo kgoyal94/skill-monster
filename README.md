@@ -86,7 +86,7 @@ Run `skill-monster starters` to list them.
 | **The Desk** | `skill-monster desk` opens the curator's home at http://localhost:4747. It has the inbox, review with a diff and a guard test, rollout by model, version history with signature checks, and settings. It runs on your machine only. |
 | **Terminal** | Every command: `check`, `test`, `release`, `verify`, `correct`, `inbox`, `approve`, `digest`, `export`, `report`. |
 | **Pull requests** | Copy [templates/skill-monster-pr.yml](templates/skill-monster-pr.yml) into `.github/workflows/`. Every change to a skill gets a check-up and a works-on table as a comment. |
-| **Team chat** | `skill-monster digest --post` sends the Monday digest to a Slack or Teams webhook (`SKILL_MONSTER_CHAT_WEBHOOK`). In Slack you can also run your own Slack app (`skill-monster slack run`): flag a wrong answer from any message, get a receipt by DM when the fix is live, and approve from the digest. It runs on your server, dials out to Slack only, and sends nothing to us. See [docs/slack.md](docs/slack.md). |
+| **Team chat** | `skill-monster digest --post` sends the Monday digest to a Slack or Teams webhook (`SKILL_MONSTER_CHAT_WEBHOOK`). The paid edition adds Slack and Microsoft Teams apps: flag a wrong answer from any message, get a receipt when the fix is live, and approve from a sorted digest. They run on your server and send nothing to us. See [docs/EDITIONS.md](docs/EDITIONS.md). |
 | **Other tools** | `skill-monster export --format agent-skill|agents-md|instructions` gives you a released version as a file for tools that don't use MCP. |
 
 ## Where the knowledge lives

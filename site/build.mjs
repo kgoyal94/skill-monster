@@ -264,7 +264,7 @@ ${cmdBox(cmd('export metric-definitions --format agent-skill --out ./export'))}`
 <li><strong>Post the weekly digest</strong> to Slack or Teams. Set <span class="mono">SKILL_MONSTER_CHAT_WEBHOOK</span>, then:${cmdBox(cmd('digest --post'))}</li>
 <li><strong>Send your sponsor the report.</strong> Counts only, no content or names, so it's safe to forward.${cmdBox(cmd('report --out report.md'))}</li>
 </ol>
-<p class="sm-txt muted">Want people to flag wrong answers straight from Slack? You can run your own Slack app with <span class="mono">${esc(cmd('slack run'))}</span>${config.repoPublic ? `; see <a href="${config.repoUrl}/blob/main/docs/slack.md">the Slack guide</a>` : ''}.</p>`,
+<p class="sm-txt muted">Want people to flag wrong answers straight from Slack or Teams, and get a receipt when it's fixed? That's in the <a href="/pricing/">paid edition</a>.</p>`,
   },
 ];
 
@@ -624,7 +624,7 @@ function itReview() {
 <tr><td data-label="Only if you"><strong>Test skills through an assistant you already use</strong></td><td data-label="It connects to">Nothing itself. It hands the prompt to that program, for example Claude Code, which works as it always does</td><td data-label="Using">The login you already have</td></tr>
 <tr><td data-label="Only if you"><strong>Keep skills in Notion, Airtable or Confluence</strong></td><td data-label="It connects to">Your own workspace</td><td data-label="Using">Your own access token</td></tr>
 <tr><td data-label="Only if you"><strong>Post a digest to team chat</strong></td><td data-label="It connects to">The webhook address you give it</td><td data-label="Using">That webhook</td></tr>
-<tr><td data-label="Only if you"><strong>Run the Slack app</strong></td><td data-label="It connects to">Slack, outbound only. No public address or firewall change</td><td data-label="Using">An app you create in your own Slack workspace</td></tr>
+<tr><td data-label="Only if you"><strong>Run the Slack or Teams app</strong> (paid edition)</td><td data-label="It connects to">Slack (outbound only), or Microsoft Teams through a bot in your own tenant</td><td data-label="Using">An app you register in your own Slack workspace or Entra ID tenant</td></tr>
 </tbody>
 </table>
 </div>
@@ -706,8 +706,8 @@ function itReview() {
 }
 
 const TIERS = [
-  { name: 'Community', price: 'Free', per: 'forever', who: 'Trying it, or one team running it themselves', lic: 'Apache-2.0', items: ['CLI, assistant connector and the local Desk', 'Starter skills and guard tests on every model', 'Signed releases, corrections and receipts', 'Slack app', 'Help from the community on GitHub'], cta: ['Get started', '/install/'] },
-  { name: 'Team', price: '€9,000', per: 'a year, up to 100 people', who: 'A company or business unit rolling AI out', lic: 'Commercial licence', featured: true, items: ['Everything in Community', 'Strict privacy mode for works councils and GDPR', 'Pilot and quarterly reports against agreed goals', 'Smart sorting of incoming corrections', 'Microsoft Teams app', 'Email support, next business day'], cta: ['Start a free 60-day pilot', '/pilot/'] },
+  { name: 'Community', price: 'Free', per: 'forever', who: 'Trying it, or one team running it themselves', lic: 'Apache-2.0', items: ['CLI, assistant connector and the local Desk', 'Starter skills and guard tests on every model', 'Signed releases, corrections and receipts', 'Weekly digest to any team chat', 'Help from the community on GitHub'], cta: ['Get started', '/install/'] },
+  { name: 'Team', price: '€9,000', per: 'a year, up to 100 people', who: 'A company or business unit rolling AI out', lic: 'Commercial licence', featured: true, items: ['Everything in Community', 'Strict privacy mode for works councils and GDPR', 'Pilot and quarterly reports against agreed goals', 'Smart sorting of incoming corrections', 'Slack and Microsoft Teams apps', 'Email support, next business day'], cta: ['Start a free 60-day pilot', '/pilot/'] },
   { name: 'Enterprise', price: 'From €24,000', per: 'a year, up to 500 people', who: 'Larger or regulated companies', lic: 'Commercial licence and contract', items: ['Everything in Team', 'Single sign-on and user sync', 'Audit log export', 'Managed hosting in the EU', 'Data processing agreement and your security questionnaire, filled in', 'IP indemnity and 99.5% uptime SLA on hosting'], cta: ['Talk to us', null] },
 ];
 
