@@ -1,72 +1,79 @@
-  <!-- ILLUSTRATIVE PATTERN: SQL MIGRATION SKILL PIPELINE. Names, numbers and code are made up. -->
+  <!-- ILLUSTRATIVE PATTERN: AI-RUN DATA MIGRATION. Numbers and code are made up. -->
   <section class="web-band hero-band" aria-labelledby="cs-h1">
     <div class="web-in">
       <div class="pilot-title-lock">
         <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-chewing"/></svg></span>
-        <span class="px-label px-pill px-pill-monster">Pattern · SQL migration</span>
+        <span class="px-label px-pill px-pill-monster">Pattern · data migration</span>
       </div>
-      <h1 id="cs-h1" class="hero-h1">Hundreds of jobs to migrate. One skill that can't drift.</h1>
-      <p class="hero-lead">Subagents translate each job with a skill. Every wrong translation adds a rule. Skill Monster makes sure job 200 doesn't undo the fix from job 20.</p>
-      <p class="cs-note">Illustrative pattern. Numbers and code are made up.</p>
+      <h1 id="cs-h1" class="hero-h1">AI is moving your old data jobs. Who checks its rulebook?</h1>
+      <p class="hero-lead">Teams now use AI agents to migrate hundreds of data jobs to a new system, several times faster than by hand. The AI follows a rulebook that grows with every mistake. Skill Monster makes sure each new rule is approved, tested and can't quietly break work already done.</p>
+      <p class="cs-note">Illustrative pattern. Numbers are made up.</p>
     </div>
   </section>
 
   <section class="web-band web-band-alt" aria-labelledby="cs-pipe-h2">
     <div class="web-in">
-      <h2 id="cs-pipe-h2" class="sec-h2">The pipeline, and its blind spot.</h2>
-      <ol class="cs-flow" aria-label="Migration pipeline">
-        <li class="cs-node"><span class="px-label">01</span><strong>Export</strong><span>Job to git</span></li>
-        <li class="cs-node cs-node-hi"><span class="px-label">02</span><strong>Translate</strong><span>Subagent + skill</span></li>
-        <li class="cs-node"><span class="px-label">03</span><strong>Validate</strong><span>Parser + reviewer</span></li>
-        <li class="cs-node"><span class="px-label">04</span><strong>Compare</strong><span>Old vs new output</span></li>
+      <h2 id="cs-pipe-h2" class="sec-h2">How the work runs, and the gap.</h2>
+      <ol class="cs-flow" aria-label="How an AI-run migration works">
+        <li class="cs-node"><span class="px-label">01</span><strong>Copy</strong><span>Take one old job</span></li>
+        <li class="cs-node cs-node-hi"><span class="px-label">02</span><strong>Translate</strong><span>AI rewrites it, following the rulebook</span></li>
+        <li class="cs-node"><span class="px-label">03</span><strong>Check</strong><span>Automated checks and an engineer</span></li>
+        <li class="cs-node"><span class="px-label">04</span><strong>Compare</strong><span>Same numbers as the old system?</span></li>
       </ol>
       <div class="cs-loop">
         <span class="cs-loop-arrow" aria-hidden="true">↺</span>
         <div class="cs-loop-split">
           <div class="cs-loop-card cs-bad">
-            <span class="px-label">Today</span>
-            <strong>Wrong translation → someone edits the rules file</strong>
-            <span class="cs-chips"><i>no owner</i><i>no version</i><i>no test</i></span>
+            <span class="px-label">When the AI gets one wrong, today</span>
+            <strong>Someone edits the rulebook and moves on.</strong>
+            <span class="cs-chips"><i>no sign-off</i><i>no record</i><i>nothing stops it coming back</i></span>
           </div>
           <div class="cs-loop-card cs-good">
             <span class="px-label">With Skill Monster</span>
-            <strong>Wrong translation → owner approves → guard test → signed release</strong>
-            <span class="cs-chips"><i>owned</i><i>versioned</i><i>tested on every model</i></span>
+            <strong>The rulebook's owner approves the fix. It becomes an automatic check, run on every AI model before the next batch.</strong>
+            <span class="cs-chips"><i>approved</i><i>recorded</i><i>checked every time</i></span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="web-band" aria-labelledby="cs-proof-h2">
+  <section class="web-band" aria-labelledby="cs-get-h2">
     <div class="web-in">
-      <h2 id="cs-proof-h2" class="sec-h2">Every fix becomes a test.</h2>
+      <h2 id="cs-get-h2" class="sec-h2">What the sponsor gets.</h2>
       <div class="cs-proof">
-        <div class="cs-code">
-<pre><code><span class="t-dim"># tests/test-07.yaml</span>
-question_file: orders-step-3.sql
-expect:
-  extract: code
-  golden: orders-step-3.expected.sql
-  check: parses
-added_from: COR-014</code></pre>
-        </div>
-        <div class="cs-works" role="table" aria-label="Example works-on result">
-          <div class="cs-works-head" role="row"><span role="columnheader">sql-migration 1.8.0</span><span role="columnheader">42 tests</span></div>
-          <div class="cs-works-row" role="row"><span role="cell">Claude</span><span role="cell" class="cs-ok"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>42 / 42</span></div>
-          <div class="cs-works-row" role="row"><span role="cell">GPT</span><span role="cell" class="cs-ok"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>42 / 42</span></div>
+        <ul class="cs-outcomes">
+          <li><strong>The speed-up holds.</strong><span>Job 200 can't undo a fix made for job 20, so the team doesn't slow down to re-check old work.</span></li>
+          <li><strong>No surprise at cutover.</strong><span>Mistakes are caught before a batch runs, not when finance finds numbers that don't match.</span></li>
+          <li><strong>An answer for audit.</strong><span>Every batch ran on an approved rulebook version, with a record of which fixes it held.</span></li>
+          <li><strong>Free to change AI vendor.</strong><span>The same checks run on Claude, GPT and Gemini. A model that fails stays on the last good version.</span></li>
+        </ul>
+        <div class="cs-works" role="table" aria-label="Example: the rulebook's test results on each AI model">
+          <div class="cs-works-head" role="row"><span role="columnheader">Rulebook version 1.8</span><span role="columnheader">42 checks</span></div>
+          <div class="cs-works-row" role="row"><span role="cell">Claude</span><span role="cell" class="cs-ok"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>42 / 42 · live</span></div>
+          <div class="cs-works-row" role="row"><span role="cell">GPT</span><span role="cell" class="cs-ok"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>42 / 42 · live</span></div>
           <div class="cs-works-row" role="row"><span role="cell">Gemini</span><span role="cell" class="cs-sick"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>41 / 42 · held</span></div>
-          <div class="cs-works-foot" role="row"><span role="cell">Signed · in CI · stays on 1.7.2 where it fails</span></div>
+          <div class="cs-works-foot" role="row"><span role="cell">Approved by the owner · Gemini stays on 1.7 until it passes</span></div>
         </div>
       </div>
-      <ul class="cs-tiles">
-        <li><span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-hungry"/></svg></span><strong>Golden files</strong><span>Match known-good output</span></li>
-        <li><span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-guarding"/></svg></span><strong>Your validator</strong><span>Runs on every test</span></li>
-        <li><span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-full"/></svg></span><strong>Pinned releases</strong><span>Each batch reads a signed version</span></li>
-      </ul>
+
+      <details class="cs-eng">
+        <summary>For engineers: what one of those checks looks like</summary>
+        <div class="cs-code">
+<pre><code><span class="t-dim"># tests/test-07.yaml · the job step that once went wrong</span>
+question_file: orders-step-3.sql
+expect:
+  extract: code                         <span class="t-dim"># grade the SQL, not the prose</span>
+  golden: orders-step-3.expected.sql    <span class="t-dim"># known-good output</span>
+  check: parses                         <span class="t-dim"># your own validator</span>
+added_from: COR-014</code></pre>
+        </div>
+        <p>Your pipeline doesn't change. Subagents read a signed release of the skill, and a pull request that changes a rule runs every check on every model in CI. <a href="https://github.com/kgoyal94/skill-monster/blob/main/docs/CODE-SKILLS.md">Guide for code skills →</a></p>
+      </details>
+
       <div class="cs-cta">
         <a class="brutal-btn" href="/pilot/">Start a free 60-day pilot</a>
-        <a class="cs-link" href="https://github.com/kgoyal94/skill-monster/blob/main/docs/CODE-SKILLS.md">Guide for code skills →</a>
+        <span class="cs-cta-note">Free for 60 days. Runs on your own models and repos.</span>
       </div>
     </div>
   </section>
