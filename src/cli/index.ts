@@ -115,11 +115,6 @@ ${c.hi('Corrections')}
   approve <COR…> --section <id> [--old "…"] --new "…" --test "question" --expect "a|b;c"
   decline <COR> --reason "…"
   digest [--post]          Monday digest (posts to SKILL_MONSTER_CHAT_WEBHOOK with --post)
-${c.hi('Slack')} ${c.dim('(your own app, on your own server; nothing is sent to Skill Monster)')}
-  slack manifest [--out d] The app manifest your org registers, plus the monster icon
-  slack check              Check tokens and slack: settings
-  slack run [--offline]    Run the app (Socket Mode): flag wrong answers, receipts, digest, approvals
-  slack note <skill> [--post]  Draft the release note; --post sends it to slack.release_channel or the webhook
 ${c.hi('Licence and pilot')} ${c.dim('(checked offline; nothing is sent anywhere)')}
   license status           Which edition this workspace runs: Community (free), Pilot, Team or Enterprise
   license activate <key>   Check a licence key and save it to ${LICENSE_FILE} (or set SKILL_MONSTER_LICENSE)
@@ -478,8 +473,9 @@ async function main() {
     return;
   }
 
-  if (cmd === 'slack') {
-    await slackCommand(ws);
+  if ((cmd === 'slack' || cmd === 'teams') && !(await extension())?.commands[cmd]) {
+    console.log(warn(`The ${cmd === 'slack' ? 'Slack' : 'Microsoft Teams'} app is part of the paid edition (from 0.2.0).`) + c.dim(' "digest --post" still sends the Monday digest to any team chat webhook for free. Pilot and pricing: skillmonster.ai/pricing'));
+    process.exitCode = 1;
     return;
   }
 
@@ -503,88 +499,6 @@ async function main() {
 
   console.log(bad(`Unknown command "${cmd}".`) + c.dim(' Run skill-monster help.'));
   process.exitCode = 1;
-}
-
-async function slackCommand(ws: Workspace) {
-  const sub = pos[0];
-  const { slackManifest, monsterIcon } = await import('../slack/manifest.js');
-  const { SlackApp, parseDigestAt, storeLabel } = await import('../slack/app.js');
-  const { slackApi } = await import('../slack/api.js');
-  const { releaseNote } = await import('../slack/messages.js');
-  const bot = process.env.SLACK_BOT_TOKEN, appToken = process.env.SLACK_APP_TOKEN;
-
-  if (sub === 'manifest') {
-    const m = JSON.stringify(slackManifest(ws.config.org), null, 2);
-    if (!str('out')) { console.log(m); return; }
-    const dir = path.resolve(str('out')!);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'slack-manifest.json'), m + '\n');
-    fs.writeFileSync(path.join(dir, 'skill-monster-icon.png'), monsterIcon());
-    console.log(ok(`Wrote slack-manifest.json and skill-monster-icon.png to ${dir}`));
-    console.log(c.dim('  Create the app at api.slack.com/apps → From an app manifest, upload the icon, turn on an app-level token (connections:write),\n  install it to your workspace, then set SLACK_BOT_TOKEN and SLACK_APP_TOKEN where the app runs.'));
-    return;
-  }
-
-  if (sub === 'check') {
-    const s = ws.config.slack ?? {};
-    let good = true;
-    const say = (pass: boolean, msg: string) => { console.log(pass ? ok(msg) : bad(msg)); if (!pass) good = false; };
-    if (bot) {
-      try { const a = await slackApi(bot)('auth.test'); say(true, `Bot token works: ${a.team} as @${a.user}.`); if (s.team_id && a.team_id !== s.team_id) say(false, `slack.team_id is ${s.team_id} but the token is for ${a.team_id}.`); }
-      catch (e) { say(false, `SLACK_BOT_TOKEN: ${(e as Error).message}`); }
-    } else say(false, 'SLACK_BOT_TOKEN is not set (xoxb-…).');
-    if (appToken) {
-      const { openConnection } = await import('../slack/socket.js');
-      try { await openConnection(appToken); say(true, 'App token works (Socket Mode).'); } catch (e) { say(false, (e as Error).message); }
-    } else say(false, 'SLACK_APP_TOKEN is not set (xapp-…, with connections:write).');
-    const n = Object.keys(s.curators ?? {}).length;
-    if (n) console.log(ok(`${n} curator${n === 1 ? '' : 's'} can approve from Slack.`));
-    else console.log(warn('No slack.curators yet, so nobody can approve or decline from Slack. Flagging and receipts still work.'));
-    try { const d = parseDigestAt(s.digest_at); console.log(ok(d ? `Digest goes ${s.digest_at ?? 'mon 09:00'} (server time) to ${s.digest_channel ? `channel ${s.digest_channel}` : 'each curator by DM'}.` : 'Scheduled digest is off.')); }
-    catch (e) { say(false, (e as Error).message); }
-    console.log(s.release_channel ? ok(`Release notes can go to channel ${s.release_channel}.`) : c.dim('  No slack.release_channel: release notes are drafts to paste.'));
-    if (!s.desk_url) console.log(warn('No slack.desk_url: Review buttons point at http://localhost:4747, which only works on the curator\'s own machine.'));
-    if (!good) process.exitCode = 1;
-    return;
-  }
-
-  if (sub === 'note') {
-    const name = pos[1]; if (!name) throw new Error('skill-monster slack note <skill> [--post]');
-    const rec = listReleases(ws, name)[0];
-    if (!rec) throw new Error(`${name} has no release yet. Release it first.`);
-    const note = releaseNote(ws.config, loadSkill(ws, name), rec, storeLabel(ws.config.store));
-    console.log(note.text);
-    if (!o.post) { console.log(c.dim('\n  Draft only. Add --post to send it, or paste it yourself.')); return; }
-    const ch = ws.config.slack?.release_channel, hook = process.env.SKILL_MONSTER_CHAT_WEBHOOK;
-    if (bot && ch) { await slackApi(bot)('chat.postMessage', { channel: ch, text: note.text, blocks: note.blocks, unfurl_links: false }); console.log(ok(`Posted to channel ${ch}.`)); }
-    else if (hook) { await postDigest(hook, note); console.log(ok('Posted to team chat.')); }
-    else throw new Error('To post, set SLACK_BOT_TOKEN and slack.release_channel, or SKILL_MONSTER_CHAT_WEBHOOK.');
-    return;
-  }
-
-  if (sub === 'run') {
-    if (!bot || !appToken) throw new Error('Set SLACK_BOT_TOKEN (xoxb-…) and SLACK_APP_TOKEN (xapp-…). Run "skill-monster slack manifest" to create the app first.');
-    const { runSocketMode } = await import('../slack/socket.js');
-    const log = (m: string) => console.log(`${c.dim(new Date().toISOString().slice(11, 19))} ${m}`);
-    const call = slackApi(bot);
-    const app = new SlackApp(ws, {
-      call, log, offline: !!o.offline,
-      respond: async (url, body) => {
-        if (!/^https:\/\/hooks\.slack\.com\//.test(url)) throw new Error('Refused a response URL outside hooks.slack.com.');
-        await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      },
-    });
-    parseDigestAt(ws.config.slack?.digest_at);
-    if (!Object.keys(ws.config.slack?.curators ?? {}).length) console.log(warn('No slack.curators: nobody can approve from Slack yet.'));
-    console.log(banner(VERSION, [`${c.hi('Slack app')} running for ${ws.config.org} (Socket Mode)`, c.dim('Talks only to slack.com with your tokens. Nothing is sent to Skill Monster. Ctrl+C to stop.')]));
-    const timer = setInterval(() => { void app.tick(); }, 60_000);
-    void app.tick();
-    try { await runSocketMode({ appToken, handle: (t, p) => app.handle(t, p), log }); }
-    finally { clearInterval(timer); }
-    return;
-  }
-
-  throw new Error('skill-monster slack manifest|check|run|note. See skill-monster help.');
 }
 
 function parseStore(s: string) {

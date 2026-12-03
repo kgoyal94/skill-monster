@@ -10,7 +10,7 @@ For the person who has to answer "can this tool be used to watch employees?", fo
 |---|---|---|
 | Correction (`.skill-monster/corrections/`) | The question, the answer excerpt and the fix, with passwords, keys, emails, phone numbers, amounts, counts and listed names removed. The reporter's team or role, as they typed it. Filing time to the second. | The same scrubbed text. Reporter shown only as "Colleague". Filing date only, no time. |
 | Receipt token | A random token the reporter's own assistant keeps to collect the "your fix is live" receipt. No name. | Same. |
-| Slack app's private file (`.skill-monster/private/slack.json`, never committed) | Which Slack user gets which receipt, kept after delivery. | Deleted as soon as the receipt or decline note is delivered. |
+| Paid edition: the Slack or Teams app's private file (`.skill-monster/private/slack.json`, never committed) | Which Slack user gets which receipt, kept after delivery. | Deleted as soon as the receipt or decline note is delivered. |
 | Curator decisions | The curator's name on each approval, decline and signed release. | Same. Curators sign releases as the accountable owner of the content. |
 | Usage statistics | None per person. No telemetry. | None per person. No telemetry. |
 

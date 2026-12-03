@@ -1,31 +1,5 @@
 import zlib from 'node:zlib';
 import { grid } from '../cli/ui.js';
-import { FLAG_SHORTCUT } from './app.js';
-
-/**
- * The Slack app manifest your org registers itself (api.slack.com/apps → Create from manifest).
- * Socket Mode, three bot scopes, no public URL. It is your app, in your workspace, not ours.
- */
-export function slackManifest(org = 'your company') {
-  return {
-    display_information: {
-      name: 'Skill Monster',
-      description: 'Wrong answers have a natural predator.',
-      background_color: '#16140f',
-      long_description:
-        `Flag a wrong AI answer from any message, and get a receipt when the fix is live. Curators get the Monday digest and approve fixes right here. ` +
-        `This app is registered and run by ${org} on its own server, with its own tokens. It talks only to Slack and sends nothing to Skill Monster.`,
-    },
-    features: {
-      app_home: { home_tab_enabled: false, messages_tab_enabled: true, messages_tab_read_only_enabled: true },
-      bot_user: { display_name: 'Skill Monster', always_online: false },
-      shortcuts: [{ name: 'Flag a wrong answer', type: 'message', callback_id: FLAG_SHORTCUT, description: "Send a fix to the skill's curator. Names and secrets removed first." }],
-      slash_commands: [{ command: '/skill-monster', description: 'Flag a wrong answer, see the digest, or post a release note', usage_hint: 'flag | digest | note <skill> | help', should_escape: false }],
-    },
-    oauth_config: { scopes: { bot: ['chat:write', 'commands'] } },
-    settings: { interactivity: { is_enabled: true }, org_deploy_enabled: false, socket_mode_enabled: true, token_rotation_enabled: false },
-  };
-}
 
 /** The pixel monster as a 512×512 PNG, for the app icon. Built here, so there's no image to download. */
 export function monsterIcon(size = 512): Buffer {
