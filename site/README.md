@@ -21,16 +21,13 @@ Starter pages are generated from `starters/*/starter.yaml`, so they always match
 
 ## Launch switches
 
-`site/config.mjs` holds the two things that change at launch:
-
-- `install: 'tgz'` shows `npm install -g ./skill-monster-<version>.tgz`. Set it to `'npm'` once the package is on npm, and every install block becomes `npx skill-monster ...`.
-- `repoPublic: false` keeps GitHub links off the site. Set it to `true` when the repo goes public.
+`site/config.mjs` holds the launch state. Since 0.1.0 (2026-12-03) it is `install: 'npm'` (install blocks say `npx skill-monster ...`) and `repoPublic: true` (the site links to GitHub). Set `install: 'tgz'` only for a build that has to ship the packed file instead.
 
 ## Deploying to Cloudflare Workers (static assets)
 
 `wrangler.jsonc` at the repo root points Cloudflare at `site/dist`. In Workers & Pages, import this repo and set:
 
-- Deploy command: `npm run site:build && npx wrangler deploy`
+- Deploy command: `npm ci --ignore-scripts && npm run site:build && npx wrangler deploy` (leave the build command empty, root directory `/`)
 - Non-production branch deploy command: `npm run site:build && npx wrangler versions upload`
 
 Keep the Worker name `skill-monster` (it must match `wrangler.jsonc`). Then add `skillmonster.ai` under Settings → Domains & Routes.
