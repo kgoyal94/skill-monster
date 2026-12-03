@@ -4,16 +4,16 @@ Skill Monster has a free open-source core and a paid edition for companies.
 
 | | Community | Team | Enterprise |
 |---|---|---|---|
-| Price | Free | €9,000 a year, up to 100 people | From €24,000 a year, up to 500 people |
+| Price | Free | $10,000 a year (about €8,700 or £7,500), up to 100 people | From $25,000 a year (about €21,800 or £18,800), up to 500 people |
 | Licence | Apache-2.0 | Commercial licence key | Commercial licence key and contract |
 | CLI, assistant connector (MCP), starters, local Desk | ✓ | ✓ | ✓ |
 | Guard tests on every model, signed releases, corrections and receipts | ✓ | ✓ | ✓ |
-| Strict privacy mode, for works councils and GDPR | | ✓ | ✓ |
+| Strict privacy mode, for privacy laws (GDPR, CCPA and others) and works councils | | ✓ | ✓ |
 | Pilot and quarterly reports against agreed goals | Report only | ✓ | ✓ |
 | Smart sorting of incoming corrections | | ✓ | ✓ |
 | Slack and Microsoft Teams apps | | ✓ | ✓ |
 | Support | Community | Email, next business day | Named contact, 99.5% uptime SLA on hosting |
-| SSO and user sync, audit log export, managed hosting in the EU | | | ✓ |
+| SSO and user sync, audit log export, managed hosting in a US or EU region | | | ✓ |
 | Data processing agreement, security questionnaire done for you, IP indemnity | | | ✓ |
 
 The Slack app was part of the free core in 0.1.0 and stays free in that version. From 0.2.0 it is in the paid edition, next to the Teams app. `digest --post` still sends the Monday digest to any team chat webhook for free.

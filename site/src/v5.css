@@ -1163,7 +1163,6 @@ strong,b{font-family:var(--font-mono);font-weight:600}
   border-radius:var(--r-md);
   background:var(--surface);
   box-shadow:4px 4px 0 var(--hard-shadow);
-  overflow:hidden;
 }
 .addon-row{
   display:grid;
@@ -1341,3 +1340,34 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .mock-h{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-0.015em;margin-top:6px}
 .mock-sub{font-size:14px;color:var(--text-2);margin-top:4px}
 @media (max-width:860px){.hero-fig{margin-top:12px;padding-top:24px;border-top:2px solid var(--border-strong)}}
+
+/* Price with other-currency tooltip: hover, keyboard focus, or tap (v5.js toggles .is-open). */
+.fx{position:relative;display:inline-block}
+.fx-btn{
+  font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;
+  text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:0.18em;
+  text-decoration-color:var(--text-3);
+}
+.fx-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.fx-tip{
+  position:absolute;left:0;top:calc(100% + 8px);z-index:50;
+  width:max-content;max-width:min(240px,calc(100vw - 48px));
+  display:flex;flex-direction:column;gap:4px;
+  padding:10px 12px;
+  background:var(--term-bg);color:var(--term-text);
+  border:2px solid var(--ink-fixed);border-radius:var(--r-sm);
+  box-shadow:3px 3px 0 var(--monster);
+  font-family:var(--font-mono);font-size:13px;font-weight:600;line-height:1.35;
+  text-align:left;white-space:normal;
+  visibility:hidden;opacity:0;transform:translateY(-2px);
+  transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;
+  pointer-events:none;
+}
+.fx-row span + span::before{content:" · ";color:var(--term-dim)}
+.fx-note{font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--term-dim)}
+.fx-btn:hover + .fx-tip,
+.fx-btn:focus-visible + .fx-tip,
+.fx.is-open .fx-tip{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.fx.is-closed .fx-tip{visibility:hidden;opacity:0}
+.fx-tip.fx-flip{left:auto;right:0}
+@media (prefers-reduced-motion:reduce){.fx-tip{transition:none}}
