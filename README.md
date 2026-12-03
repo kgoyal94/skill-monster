@@ -2,6 +2,7 @@
 
 <h1 align="center">Skill Monster</h1>
 <p align="center"><b>Wrong answers have a natural predator.</b></p>
+<p align="center"><a href="https://skillmonster.ai">skillmonster.ai</a> · <code>npx skill-monster init</code> · Apache-2.0</p>
 
 Your team's AI assistants answer from shared "skills": metric definitions, refund rules, pricing, house rules. When an answer is wrong, the fix usually dies in a chat thread. Skill Monster catches it.
 
