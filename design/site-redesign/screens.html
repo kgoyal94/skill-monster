@@ -1,0 +1,2287 @@
+<!doctype html>
+<!-- home words: 308 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Monster · Your AI is confidently wrong about your company</title>
+<meta name="description" content="Wrong answers have a natural predator. Request a free 60-day pilot of Skill Monster inside your company.">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url('../../desk-ui/fonts/bricolage-grotesque-800.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../../desk-ui/fonts/ibm-plex-sans-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../desk-ui/fonts/ibm-plex-mono-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url('../../desk-ui/fonts/ibm-plex-mono-600.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:swap;src:url('../../desk-ui/fonts/silkscreen-400.woff2') format('woff2')}
+
+:root{
+  --font-display:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-pixel:'Silkscreen',monospace;
+  --ink:#16140F;
+  --ink-fixed:#16140F;
+  --paper:#F4EFE3;
+  --paper-2:#EAE3D2;
+  --paper-card:#FBF8F1;
+  --monster:#C6F432;
+  --monster-hover:#B6E322;
+  --monster-soft:#EFF9CB;
+  --monster-border:#81A612;
+  --bite:#FF5A36;
+  --bite-bg:#FFE9E3;
+  --bite-border:#E88B75;
+  --bite-text:#A92609;
+  --bg:#F4EFE3;
+  --surface:#FBF8F1;
+  --surface-2:#EFE9DA;
+  --border:#CFC6B0;
+  --border-strong:#16140F;
+  --hard-shadow:#16140F;
+  --hard-shadow-m:#16140F;
+  --text:#16140F;
+  --text-2:#4A453B;
+  --text-3:#5E574A;
+  --ok:#145E37;
+  --ok-bg:#E4F3E9;
+  --ok-border:#86C49D;
+  --m-ink:#16140F;
+  --egg-shell:#F4EFE3;
+  --m-tile-bg:#16140F;
+  --m-tile-bdr:#16140F;
+  --term-bg:#16140F;
+  --term-bar:#221F19;
+  --term-border:#3A362D;
+  --term-text:#F2EDE1;
+  --term-dim:#B2AA9A;
+  --r-sm:3px;
+  --r-md:4px;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#F2EDE1;
+    --paper:#121110;
+    --paper-2:#1A1815;
+    --paper-card:#181613;
+    --monster:#C6F432;
+    --monster-hover:#D3FA54;
+    --monster-soft:#222A11;
+    --monster-border:#86A91D;
+    --bite:#FF6B4A;
+    --bite-bg:#331811;
+    --bite-border:#8A3A28;
+    --bite-text:#FF9882;
+    --bg:#121110;
+    --surface:#181613;
+    --surface-2:#221F1B;
+    --border:#38342B;
+    --border-strong:#6C6557;
+    --hard-shadow:#353129;
+    --hard-shadow-m:#C6F432;
+    --text:#F2EDE1;
+    --text-2:#C8C1B2;
+    --text-3:#A39C8E;
+    --ok:#72E5A2;
+    --ok-bg:#152B1E;
+    --ok-border:#2E6E48;
+    --m-ink:#16140F;
+    --egg-shell:#F4EFE3;
+    --m-tile-bg:#0B0A08;
+    --m-tile-bdr:#6C6557;
+    --term-bg:#0B0A08;
+    --term-bar:#1C1A16;
+    --term-border:#3A362D;
+    --term-text:#F2EDE1;
+    --term-dim:#A39C8E;
+  }
+}
+
+:root[data-theme="dark"]{
+  --ink:#F2EDE1;
+  --paper:#121110;
+  --paper-2:#1A1815;
+  --paper-card:#181613;
+  --monster:#C6F432;
+  --monster-hover:#D3FA54;
+  --monster-soft:#222A11;
+  --monster-border:#86A91D;
+  --bite:#FF6B4A;
+  --bite-bg:#331811;
+  --bite-border:#8A3A28;
+  --bite-text:#FF9882;
+  --bg:#121110;
+  --surface:#181613;
+  --surface-2:#221F1B;
+  --border:#38342B;
+  --border-strong:#6C6557;
+  --hard-shadow:#353129;
+  --hard-shadow-m:#C6F432;
+  --text:#F2EDE1;
+  --text-2:#C8C1B2;
+  --text-3:#A39C8E;
+  --ok:#72E5A2;
+  --ok-bg:#152B1E;
+  --ok-border:#2E6E48;
+  --m-ink:#16140F;
+  --egg-shell:#F4EFE3;
+  --m-tile-bg:#0B0A08;
+  --m-tile-bdr:#6C6557;
+  --term-bg:#0B0A08;
+  --term-bar:#1C1A16;
+  --term-border:#3A362D;
+  --term-text:#F2EDE1;
+  --term-dim:#A39C8E;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.52;
+  color:var(--text);
+  background:var(--bg);
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,pre{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+strong,b{font-family:var(--font-mono);font-weight:600}
+[hidden]{display:none!important}
+.sr-svg{position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--monster);color:var(--ink-fixed);padding:10px 14px;border:2px solid var(--ink-fixed);font-family:var(--font-mono);font-size:13px;font-weight:600;text-decoration:none}
+.skip-link:focus{left:12px}
+:focus-visible{outline:2px solid var(--monster);outline-offset:2px}
+
+/* Typography & primitives */
+.disp{font-family:var(--font-display);font-weight:800;letter-spacing:-0.02em}
+.disp-strong{font-family:var(--font-display);font-weight:800;letter-spacing:-0.015em}
+.mono{font-family:var(--font-mono)}
+.px-label{
+  font-family:var(--font-pixel);
+  font-size:12px;
+  line-height:1.25;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.px-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 9px;
+  border:2px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:var(--r-sm);
+}
+.px-pill-monster{background:var(--monster);color:var(--ink-fixed);border-color:var(--ink-fixed)}
+.px-pill-ink{background:var(--term-bg);color:var(--monster);border-color:var(--border-strong)}
+.px-pill-bite{background:var(--bite-bg);color:var(--bite-text);border-color:var(--bite-border)}
+.mark-hl{
+  background:var(--monster);
+  color:var(--ink-fixed);
+  padding:0 5px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.strike-bite{
+  background:var(--bite-bg);
+  color:var(--bite-text);
+  text-decoration:line-through;
+  text-decoration-color:var(--bite);
+  text-decoration-thickness:2px;
+  padding:1px 4px;
+  border-radius:2px;
+}
+.t-dim{color:var(--text-3)}
+.t-muted{color:var(--text-2)}
+.t-ok{color:var(--ok)}
+.t-m{color:var(--monster)}
+
+/* Signature pixel bite-corner wrapper (hard offset shadow, zero blur) */
+.bite-wrap{filter:drop-shadow(5px 5px 0 var(--hard-shadow))}
+.bite-wrap-m{filter:drop-shadow(5px 5px 0 var(--hard-shadow-m))}
+.bite-corner{
+  clip-path:polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    calc(100% - 20px) 10px,
+    calc(100% - 10px) 10px,
+    calc(100% - 10px) 20px,
+    100% 20px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Mascot tiles & icons */
+.m-tile{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--m-tile-bg);
+  border:2px solid var(--m-tile-bdr);
+  border-radius:var(--r-sm);
+  flex-shrink:0;
+}
+.m-tile-xs{width:30px;height:30px}
+.m-tile-sm{width:38px;height:38px}
+.m-tile-lg{width:64px;height:64px;box-shadow:4px 4px 0 var(--hard-shadow)}
+.m-tile-lg-w{width:76px;height:64px;box-shadow:4px 4px 0 var(--hard-shadow)}
+.m-16{width:18px;height:18px}
+.m-22{width:22px;height:22px}
+.m-36-g{width:51px;height:36px}
+.m-44{width:44px;height:44px}
+.m-44-g{width:62px;height:44px}
+.ic{width:16px;height:16px;flex-shrink:0}
+
+/* Buttons */
+.brutal-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 18px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.2;
+  text-decoration:none;
+  color:var(--ink-fixed);
+  background:var(--monster);
+  border:2px solid var(--ink-fixed);
+  border-radius:var(--r-sm);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  cursor:pointer;
+  transition:transform 90ms ease,box-shadow 90ms ease,background-color 90ms ease;
+}
+.brutal-btn:hover{background:var(--monster-hover);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--hard-shadow)}
+.brutal-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard-shadow)}
+.brutal-btn-sec{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.brutal-btn-sec:hover{background:var(--surface-2)}
+
+/* Header */
+.web-nav-bar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--bg);
+  border-bottom:2px solid var(--border-strong);
+}
+.web-nav-in{
+  max-width:1140px;
+  margin:0 auto;
+  padding:9px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.sm-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-size:18px;
+  line-height:1;
+  flex-shrink:0;
+}
+.web-nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.web-nav-links a{
+  padding:8px 10px;
+  font-size:14px;
+  font-family:var(--font-mono);
+  text-decoration:none;
+  color:var(--text-2);
+  border:2px solid transparent;
+  border-radius:var(--r-sm);
+  line-height:1.2;
+  white-space:nowrap;
+}
+.web-nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.web-nav-links a.active{
+  color:var(--text);
+  font-weight:600;
+  border-color:var(--border-strong);
+  background:var(--surface);
+}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  min-width:44px;
+  padding:0 10px;
+  background:var(--surface);
+  color:var(--text);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.icon-btn:hover{background:var(--surface-2)}
+.menu-btn{display:none}
+.nav-cta{min-height:44px;padding:8px 14px;font-size:13px;box-shadow:3px 3px 0 var(--hard-shadow);white-space:nowrap}
+.mob-drawer{
+  border-top:2px solid var(--border-strong);
+  background:var(--surface);
+  padding:10px 14px 14px;
+}
+.mob-drawer-links{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.mob-drawer-links a{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 12px;
+  font-family:var(--font-mono);
+  font-size:14px;
+  text-decoration:none;
+  border:2px solid transparent;
+  border-radius:var(--r-sm);
+}
+.mob-drawer-links a.active{
+  font-weight:600;
+  border-color:var(--border-strong);
+  background:var(--bg);
+}
+
+/* Layout bands */
+.web-band{
+  padding:52px 24px;
+  border-bottom:2px solid var(--border-strong);
+  background:var(--bg);
+}
+.web-band-alt{background:var(--paper-2)}
+.web-band-compact{padding:38px 24px}
+.web-band-ink{
+  background:var(--term-bg);
+  color:var(--term-text);
+  border-bottom:2px solid var(--border-strong);
+  padding:38px 24px;
+}
+.web-in{max-width:1140px;margin:0 auto}
+.sec-head{max-width:680px;margin-bottom:26px}
+.sec-h2{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(26px,3.2vw,36px);
+  line-height:1.08;
+  letter-spacing:-0.025em;
+}
+.px-pill + .sec-h2{margin-top:10px}
+.sec-lead{margin-top:9px;font-size:16px;line-height:1.48;color:var(--text-2)}
+
+/* Section 1: Hero + Problem Visual */
+.hero-band{padding-top:40px;padding-bottom:48px}
+.hero-grid-2{
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);
+  gap:32px;
+  align-items:center;
+}
+.hero-h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(32px,4vw,50px);
+  line-height:1.04;
+  letter-spacing:-0.03em;
+  margin-top:14px;
+}
+.hero-lead{
+  margin-top:14px;
+  font-size:17px;
+  line-height:1.48;
+  color:var(--text-2);
+  max-width:500px;
+}
+.hero-cta-row{
+  margin-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+}
+.cmd-block{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%}
+.cmd-lbl{font-family:var(--font-mono);font-size:12px;color:var(--text-3)}
+.cmd-inline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:44px;
+  padding:4px 6px 4px 12px;
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:13px;
+  max-width:100%;
+}
+.cmd-code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.cmd-copy-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:34px;
+  padding:4px 10px;
+  background:var(--surface-2);
+  border:1.5px solid var(--border-strong);
+  border-radius:2px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.cmd-copy-btn:hover{background:var(--monster);color:var(--ink-fixed);border-color:var(--ink-fixed)}
+
+/* Assistant Mock Visual */
+.mock-frame{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  overflow:hidden;
+}
+.mock-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 30px 10px 14px;
+  background:var(--term-bg);
+  color:var(--term-text);
+  border-bottom:2px solid var(--border-strong);
+  font-family:var(--font-mono);
+  font-size:12px;
+}
+.mock-bar-left{display:flex;align-items:center;gap:8px;min-width:0}
+.mock-dot{width:8px;height:8px;border-radius:1px;background:var(--bite);flex-shrink:0}
+.mock-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+.chat-q{
+  padding:9px 12px;
+  background:var(--surface-2);
+  border:1.5px solid var(--border);
+  border-radius:var(--r-sm);
+  font-size:14px;
+}
+.chat-q-who{font-family:var(--font-mono);font-size:12px;font-weight:600;text-transform:uppercase;color:var(--text-3);display:block;margin-bottom:2px}
+.ans-box{
+  padding:12px 13px;
+  border-radius:var(--r-sm);
+  font-size:14px;
+  line-height:1.48;
+}
+.ans-stale{
+  background:var(--bite-bg);
+  border:2px solid var(--bite-border);
+}
+.ans-fixed{
+  background:var(--monster-soft);
+  border:2px solid var(--monster-border);
+}
+.ans-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+  font-family:var(--font-mono);
+  font-size:12px;
+}
+.tag-stale{
+  display:inline-block;
+  padding:2px 7px;
+  border-radius:2px;
+  background:var(--bite);
+  color:#FFFFFF;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+}
+.tag-fixed{
+  display:inline-block;
+  padding:2px 7px;
+  border-radius:2px;
+  background:var(--monster);
+  color:var(--ink-fixed);
+  border:1.5px solid var(--ink-fixed);
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+}
+.num-big{font-family:var(--font-mono);font-size:18px;font-weight:600}
+.monster-bite-row{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 10px;
+  background:var(--term-bg);
+  color:var(--term-text);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  font-size:13px;
+}
+.monster-bite-row strong{display:block;color:var(--monster);font-size:12px}
+.mock-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:9px 14px;
+  background:var(--surface-2);
+  border-top:2px solid var(--border-strong);
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-2);
+}
+.fig-cap{margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-3);text-align:right}
+
+/* Section 2: Connected Mascot Loop (no card grid!) */
+.loop-wrap{margin-top:24px}
+.loop-track{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  list-style:none;
+  padding:0;
+}
+.loop-step{display:flex;flex-direction:column;gap:12px;padding-right:14px}
+.loop-step:last-child{padding-right:0}
+.loop-node-row{display:flex;align-items:center}
+.loop-rail{
+  flex:1;
+  height:2px;
+  background:var(--border-strong);
+  margin:0 12px 0 10px;
+  position:relative;
+}
+.loop-rail::after{
+  content:"";
+  position:absolute;
+  right:-2px;
+  top:50%;
+  transform:translateY(-50%);
+  width:0;
+  height:0;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+  border-left:8px solid var(--border-strong);
+}
+.loop-copy h3{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:18px;
+  line-height:1.15;
+  margin-top:4px;
+}
+.loop-copy p{font-size:14px;color:var(--text-2);margin-top:3px;line-height:1.4}
+.loop-return{
+  margin:14px calc(25% - 32px) 0 32px;
+  height:24px;
+  border-left:2px solid var(--border-strong);
+  border-right:2px solid var(--border-strong);
+  border-bottom:2px dashed var(--border-strong);
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.loop-return::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:-2px;
+  width:0;
+  height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-bottom:8px solid var(--border-strong);
+}
+.loop-ret-tag{
+  transform:translateY(50%);
+  padding:2px 10px;
+  background:var(--paper-2);
+  color:var(--text-2);
+  white-space:nowrap;
+}
+
+.receipt-box{
+  margin-top:28px;
+  background:var(--term-bg);
+  color:var(--term-text);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  box-shadow:5px 5px 0 var(--monster);
+  padding:16px 20px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:16px;
+  align-items:center;
+}
+.receipt-quote{font-size:15px;line-height:1.48;margin-top:4px}
+.model-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.m-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 9px;
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  border:1.5px solid var(--monster);
+  background:#1E2710;
+  color:var(--monster);
+}
+.m-chip-wait{border-color:var(--bite);background:#2B1510;color:#FF9882}
+
+/* Section 3: Full-Height Vertical Timeline + Connector + Sample Report */
+.pilot-split{
+  display:grid;
+  grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);
+  gap:28px;
+  align-items:stretch;
+}
+.timeline{
+  list-style:none;
+  padding:18px 20px;
+  margin:0;
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:25px;
+  top:30px;
+  bottom:30px;
+  width:2px;
+  background:var(--border-strong);
+}
+.tl-item{
+  position:relative;
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  gap:10px;
+  padding:9px 10px 9px 0;
+  align-items:baseline;
+}
+.tl-item-report{
+  background:var(--monster-soft);
+  margin-right:-20px;
+  padding-right:20px;
+  border-top:1.5px solid var(--monster-border);
+  border-bottom:1.5px solid var(--monster-border);
+}
+.tl-item-report::after{
+  content:"";
+  position:absolute;
+  right:-30px;
+  top:50%;
+  width:28px;
+  height:2px;
+  background:var(--border-strong);
+}
+.tl-item-report::before{
+  content:"";
+  position:absolute;
+  right:-32px;
+  top:50%;
+  transform:translateY(-50%);
+  width:0;
+  height:0;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+  border-left:8px solid var(--border-strong);
+}
+.tl-day{
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  color:var(--text);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  position:relative;
+  z-index:1;
+}
+.tl-node{
+  width:12px;
+  height:12px;
+  border:2px solid var(--border-strong);
+  background:var(--surface);
+  flex-shrink:0;
+}
+.tl-node-hi{background:var(--monster);border-color:var(--ink-fixed)}
+.tl-text strong{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:15px;
+  line-height:1.25;
+  letter-spacing:-0.01em;
+}
+.tl-text span{display:block;font-size:13px;color:var(--text-2);margin-top:2px}
+
+/* Sample Pilot Report Card */
+.report-card{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  overflow:hidden;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.report-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px 30px 12px 16px;
+  background:var(--term-bg);
+  color:var(--term-text);
+  border-bottom:2px solid var(--border-strong);
+  font-family:var(--font-mono);
+  font-size:13px;
+}
+.report-list{padding:8px 16px;flex:1}
+.rep-row{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) 72px 72px 72px;
+  gap:10px;
+  align-items:center;
+  padding:10px 0;
+  border-bottom:1.5px solid var(--border);
+  font-size:14px;
+}
+.rep-row-head{
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  color:var(--text-3);
+  border-bottom:2px solid var(--border-strong);
+  padding:8px 0;
+}
+.rep-row:last-child{border-bottom:none}
+.rep-num{font-family:var(--font-mono);font-size:14px;text-align:right}
+.rep-actual{font-family:var(--font-mono);font-weight:600;color:var(--text)}
+.rep-met{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:3px 7px;
+  border-radius:2px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  background:var(--ok-bg);
+  color:var(--ok);
+  border:1.5px solid var(--ok-border);
+  justify-self:end;
+}
+.report-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:11px 16px;
+  background:var(--monster-soft);
+  border-top:2px solid var(--border-strong);
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text);
+}
+.decision-bar{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.commit-note{font-family:var(--font-mono);font-size:13px;color:var(--text-2)}
+
+/* Section 4: Business Model Progression Strip */
+.prog-track{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:1fr 22px 1fr 22px 1.08fr 22px 1fr;
+  align-items:stretch;
+}
+.prog-step{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  padding:16px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.prog-pilot{background:var(--monster-soft);border-color:var(--monster-border)}
+.prog-team{border-top:6px solid var(--monster);box-shadow:4px 4px 0 var(--hard-shadow-m)}
+.prog-kicker{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.prog-cue{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-3);
+}
+.prog-price{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:23px;
+  line-height:1.1;
+  margin-top:4px;
+}
+.prog-sub{font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
+.prog-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-mono);
+  font-size:16px;
+  font-weight:600;
+  color:var(--text-2);
+}
+.paid-spec{
+  margin-top:16px;
+  padding:12px 16px;
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13.5px;
+  color:var(--text-2);
+}
+.paid-spec strong{color:var(--text);font-size:12px;text-transform:uppercase;margin-right:6px}
+.reassure-bar{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:2px solid var(--border-strong);
+  border-bottom:2px solid var(--border-strong);
+}
+.reassure-cell{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:12px 14px 12px 0;
+  font-size:14px;
+  line-height:1.4;
+}
+.reassure-cell + .reassure-cell{
+  padding-left:14px;
+  border-left:1.5px solid var(--border);
+}
+.reassure-cell .ic{color:var(--ok);margin-top:2px}
+.inline-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:600;
+}
+
+/* Section 5: Dark Ink IT Strip (zero card boxes!) */
+.it-band-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  padding-bottom:20px;
+  border-bottom:1.5px solid var(--term-border);
+}
+.it-brand-lock{display:flex;align-items:center;gap:14px}
+.it-band-top .sec-h2{color:var(--term-text);font-size:clamp(22px,2.6vw,30px)}
+.it-link{
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:600;
+  color:var(--monster);
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
+.it-facts-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  padding-top:18px;
+}
+.it-fact{padding-right:20px}
+.it-fact + .it-fact{
+  padding-left:20px;
+  border-left:1.5px solid var(--term-border);
+}
+.it-fact h3{
+  font-family:var(--font-mono);
+  font-weight:600;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  color:var(--monster);
+}
+.it-fact p{font-size:14px;color:var(--term-dim);margin-top:4px}
+
+/* Section 6 & Pilot Form */
+.form-split{
+  display:grid;
+  grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);
+  gap:32px;
+  align-items:start;
+}
+.form-card{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-top:6px solid var(--monster);
+  border-radius:var(--r-md);
+  box-shadow:6px 6px 0 var(--hard-shadow-m);
+  padding:22px;
+}
+.f-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f-label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  color:var(--text);
+}
+.f-input,.f-select{
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  background:var(--bg);
+  color:var(--text);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  font-size:15px;
+}
+.f-input::placeholder{color:var(--text-3)}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px}
+.chip-opt{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:8px 13px;
+  background:var(--bg);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:13px;
+  cursor:pointer;
+  user-select:none;
+}
+.chip-opt input{width:16px;height:16px;margin:0;accent-color:var(--ink-fixed);cursor:pointer}
+.chip-opt:has(input:checked),.chip-opt.is-checked{
+  background:var(--monster);
+  color:var(--ink-fixed);
+  border-color:var(--ink-fixed);
+  font-weight:600;
+}
+.f-submit-row{margin-top:6px;display:flex;flex-direction:column;gap:10px}
+.f-submit-row .brutal-btn{width:100%;font-size:14px;min-height:48px}
+.f-helper{font-size:13px;color:var(--text-2);line-height:1.45}
+.f-err{
+  padding:10px 12px;
+  background:var(--bite-bg);
+  color:var(--bite-text);
+  border:2px solid var(--bite-border);
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+/* Success state & review-only copy */
+.success-box{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:16px;
+  background:var(--monster-soft);
+  border:2px solid var(--monster-border);
+  border-radius:var(--r-sm);
+}
+.success-box strong{display:block;font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.2;margin-bottom:4px}
+.success-box p{font-size:14px;color:var(--text)}
+.success-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--font-mono);font-size:13px}
+.review-only{
+  margin-top:16px;
+  padding:14px;
+  border:2px dashed var(--border-strong);
+  border-radius:var(--r-sm);
+  background:var(--surface-2);
+}
+.review-only>.px-label{display:block;margin-bottom:10px;color:var(--text-2)}
+
+/* #pilot page layout: grid areas so form moves right below H1 on mobile */
+.pilot-hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);
+  grid-template-areas:"head form" "promises form";
+  gap:18px 32px;
+  align-items:start;
+}
+.pilot-hero-head{grid-area:head}
+.pilot-hero-promises{grid-area:promises}
+.pilot-hero-form{grid-area:form}
+.pilot-title-lock{display:flex;align-items:center;gap:12px}
+.promise-list{
+  list-style:none;
+  padding:0;
+  margin-top:6px;
+  border-top:2px solid var(--border-strong);
+}
+.promise-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1.5px solid var(--border);
+  font-size:15px;
+  line-height:1.45;
+}
+.promise-list .ic{color:var(--ok);margin-top:3px}
+.promise-list strong{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:-0.01em;
+}
+.need-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:2px solid var(--border-strong);
+  border-bottom:2px solid var(--border-strong);
+}
+.need-col{padding:18px 20px 18px 0}
+.need-col + .need-col{padding-left:20px;border-left:2px solid var(--border-strong)}
+.need-col h3{font-family:var(--font-display);font-weight:800;font-size:19px;margin-top:6px}
+.need-col p{font-size:14px;color:var(--text-2);margin-top:6px}
+.faq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.faq-card{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  padding:18px;
+}
+.faq-card h3{font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.2}
+.faq-card p{font-size:14px;color:var(--text-2);margin-top:8px}
+
+/* #pricing page */
+.pilot-banner{
+  margin-top:20px;
+  padding:18px 20px;
+  background:var(--monster-soft);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.pilot-banner-copy{max-width:650px}
+.pilot-banner-copy strong{display:block;font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1.2;margin-top:6px}
+.pilot-banner-copy p{font-size:14px;color:var(--text-2);margin-top:4px}
+.tier-grid{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.tier-card{
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+}
+.tier-featured{
+  border-top:8px solid var(--monster);
+  box-shadow:6px 6px 0 var(--hard-shadow-m);
+}
+.tier-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tier-price{margin-top:10px;font-family:var(--font-display);font-weight:800;font-size:32px;line-height:1.05}
+.tier-per{font-family:var(--font-mono);font-size:12px;color:var(--text-3);margin-top:4px}
+.tier-list{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  flex:1;
+}
+.tier-list li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4}
+.tier-list .ic{color:var(--ok);margin-top:2px}
+.tier-cta{margin-top:auto}
+.tier-cta .brutal-btn{width:100%}
+.vat-note{
+  margin-top:16px;
+  font-family:var(--font-sans);
+  font-size:12px;
+  line-height:1.45;
+  color:var(--text-3);
+  max-width:68ch;
+}
+.addon-list{
+  margin-top:14px;
+  border:2px solid var(--border-strong);
+  border-radius:var(--r-md);
+  background:var(--surface);
+  box-shadow:4px 4px 0 var(--hard-shadow);
+  overflow:hidden;
+}
+.addon-row{
+  display:grid;
+  grid-template-columns:210px 180px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:2px solid var(--border-strong);
+}
+.addon-row:last-child{border-bottom:none}
+.addon-name{font-family:var(--font-display);font-weight:800;font-size:18px}
+.addon-price{font-family:var(--font-mono);font-size:14px;font-weight:600}
+.addon-desc{font-size:14px;color:var(--text-2)}
+
+/* Footer */
+.web-foot{background:var(--paper-2);padding:24px}
+.web-foot-in{
+  max-width:1140px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.web-foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  font-family:var(--font-mono);
+  font-size:13px;
+}
+.web-foot-links a{text-decoration:none;color:var(--text-2)}
+.web-foot-links a:hover{color:var(--text);text-decoration:underline}
+
+/* Tablet */
+@media (max-width:980px){
+  .hero-grid-2,.pilot-split,.form-split,.pilot-hero-grid{grid-template-columns:1fr}
+  .pilot-hero-grid{grid-template-areas:"head" "form" "promises"}
+  .tl-item-report::before,.tl-item-report::after{display:none}
+  .tl-item-report{margin-right:0;padding-right:10px}
+  .prog-track{grid-template-columns:1fr;gap:4px}
+  .prog-arrow{height:22px;transform:rotate(90deg)}
+  .reassure-bar,.it-facts-row,.need-row,.faq-grid,.tier-grid{grid-template-columns:1fr}
+  .reassure-cell + .reassure-cell,.it-fact + .it-fact,.need-col + .need-col{
+    padding-left:0;
+    border-left:none;
+    border-top:1.5px solid var(--border);
+  }
+  .it-fact + .it-fact{border-top-color:var(--term-border);padding-top:14px}
+  .it-fact{padding-right:0;padding-bottom:14px}
+  .it-fact:last-child{padding-bottom:0}
+  .need-col{padding:14px 0}
+  .receipt-box{grid-template-columns:1fr}
+  .model-chips{justify-content:flex-start}
+  .addon-row{grid-template-columns:1fr;gap:6px}
+}
+
+/* Mobile 390px */
+@media (max-width:640px){
+  .web-nav-in{padding:7px 12px;gap:6px;flex-wrap:nowrap}
+  .sm-badge{font-size:14px;gap:6px}
+  .sm-badge .m-tile-xs{width:26px;height:26px}
+  .sm-badge .m-16{width:16px;height:16px}
+  .web-nav-links{display:none}
+  .menu-btn{display:inline-flex;padding:0}
+  .theme-txt{display:none}
+  .icon-btn{padding:0;min-width:44px}
+  .nav-actions{gap:5px}
+  .nav-cta{padding:0 10px;font-size:12px;box-shadow:2px 2px 0 var(--hard-shadow)}
+
+  .web-band,.web-band-compact,.web-band-ink{padding:32px 16px}
+  .hero-band{padding-top:24px;padding-bottom:32px}
+  .hero-h1{font-size:30px}
+  .hero-lead{font-size:15px}
+  .hero-cta-row{flex-direction:column;align-items:stretch}
+  .hero-cta-row .brutal-btn,.cmd-block,.cmd-inline{width:100%}
+  .cmd-inline{font-size:12.5px;padding:4px 5px 4px 10px}
+
+  /* Loop becomes vertical rail on left */
+  .loop-track{grid-template-columns:1fr;gap:0}
+  .loop-step{
+    display:grid;
+    grid-template-columns:64px minmax(0,1fr);
+    gap:14px;
+    padding-right:0;
+    padding-bottom:18px;
+    position:relative;
+  }
+  .loop-step:last-child{padding-bottom:0}
+  .loop-node-row{flex-direction:column;align-items:center}
+  .m-tile-lg,.m-tile-lg-w{width:56px;height:56px;box-shadow:3px 3px 0 var(--hard-shadow)}
+  .m-44{width:36px;height:36px}
+  .m-44-g{width:46px;height:32px}
+  .loop-rail{
+    width:2px;
+    height:22px;
+    flex:0 0 22px;
+    margin:6px 0 0;
+  }
+  .loop-rail::after{
+    right:auto;
+    top:auto;
+    bottom:-2px;
+    left:50%;
+    transform:translateX(-50%);
+    border-left:5px solid transparent;
+    border-right:5px solid transparent;
+    border-top:8px solid var(--border-strong);
+    border-bottom:none;
+  }
+  .loop-return{
+    margin:14px 0 0;
+    height:auto;
+    border:1.5px dashed var(--border-strong);
+    border-radius:var(--r-sm);
+    padding:8px 12px;
+    justify-content:flex-start;
+  }
+  .loop-return::before{display:none}
+  .loop-ret-tag{transform:none;padding:0;background:transparent}
+
+  .f-grid-2{grid-template-columns:1fr}
+  .timeline{padding:14px 14px 14px 14px}
+  .timeline::before{left:19px;top:24px;bottom:24px}
+  .tl-item{position:relative;grid-template-columns:1fr;gap:3px;padding:8px 0 8px 22px}
+  .tl-node{position:absolute;left:0;top:11px}
+  .tl-day{position:static}
+
+  .rep-row-head{display:none}
+  .rep-row{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"name met" "vals vals";
+    gap:5px 10px;
+    padding:11px 0;
+  }
+  .rep-name{grid-area:name;font-family:var(--font-display);font-weight:800;font-size:14px}
+  .rep-met{grid-area:met}
+  .rep-target,.rep-actual{display:none}
+  .rep-mob-vals{
+    grid-area:vals;
+    display:flex;
+    gap:14px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-2);
+  }
+  .bite-wrap,.bite-wrap-m{filter:drop-shadow(4px 4px 0 var(--hard-shadow))}
+  .form-card{padding:16px;box-shadow:4px 4px 0 var(--hard-shadow-m)}
+  .web-foot{padding:20px 16px}
+}
+@media (min-width:641px){
+  .rep-mob-vals,.mob-drawer{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="sr-svg" aria-hidden="true">
+<symbol id="m-hungry" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="var(--monster)" d="M2 0h1v2h-1zM3 1h1v1h-1zM8 1h2v1h-2zM1 2h10v8h-10zM2 10h2v2h-2zM8 10h2v2h-2zM5 4h1v1h-1zM3 7h1v1h-1zM5 7h2v1h-2zM8 7h1v1h-1z"/><path fill="var(--m-ink)" d="M4 3h4v3h-4zM2 7h8v2h-8z"/></symbol>
+<symbol id="m-chewing" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="var(--monster)" d="M2 0h1v2h-1zM3 1h1v1h-1zM8 1h2v1h-2zM1 2h10v8h-10zM2 10h2v2h-2zM8 10h2v2h-2zM6 4h1v1h-1zM3 7h1v1h-1zM5 7h2v1h-2zM8 7h1v1h-1z"/><path fill="var(--m-ink)" d="M4 3h4v3h-4zM2 7h8v1h-8zM4 8h4v1h-4z"/></symbol>
+<symbol id="m-full" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="var(--monster)" d="M2 0h1v2h-1zM3 1h1v1h-1zM8 1h2v1h-2zM1 2h10v8h-10zM2 10h2v2h-2zM8 10h2v2h-2z"/><path fill="var(--m-ink)" d="M5 3h2v1h-2zM4 4h1v1h-1zM7 4h1v1h-1zM3 8h6v1h-6zM2 7h1v1h-1zM9 7h1v1h-1z"/></symbol>
+<symbol id="m-guarding" viewBox="0 0 17 12" shape-rendering="crispEdges"><path fill="var(--monster)" d="M2 0h1v2h-1zM3 1h1v1h-1zM8 1h2v1h-2zM1 2h10v8h-10zM2 10h2v2h-2zM8 10h2v2h-2zM6 4h1v1h-1zM12 4h5v4h-5zM13 8h3v1h-3zM14 9h1v1h-1z"/><path fill="var(--m-ink)" d="M4 4h4v2h-4zM3 8h6v1h-6zM14 5h1v3h-1zM13 6h3v1h-3z"/></symbol>
+<symbol id="m-sick" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="var(--monster)" d="M2 0h1v2h-1zM3 1h1v1h-1zM8 1h2v1h-2zM1 2h10v8h-10zM2 10h2v2h-2zM8 10h2v2h-2z"/><path fill="var(--m-ink)" d="M4 3h1v1h-1zM7 3h1v1h-1zM5 4h2v1h-2zM4 5h1v1h-1zM7 5h1v1h-1zM2 8h1v1h-1zM3 7h2v1h-2zM5 8h2v1h-2zM7 7h2v1h-2zM9 8h1v1h-1z"/></symbol>
+<symbol id="ic-check" viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4 6.4 11.5 12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="5.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 16 16" fill="none"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="ic-theme" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.8A5.2 5.2 0 0 1 8 13.2Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="web-nav-bar">
+  <div class="web-nav-in">
+    <a class="sm-badge" href="#home" aria-label="Skill Monster home">
+      <span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+      <span class="disp">Skill Monster</span>
+    </a>
+    <nav class="web-nav-links" aria-label="Primary">
+      <a href="#pilot" data-nav="pilot">Pilot</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="/starters/" data-placeholder="1">Starter skills</a>
+      <a href="/it-review/" data-placeholder="1">IT review</a>
+      <a href="/install/" data-placeholder="1">Docs</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle color theme">
+        <svg class="ic" aria-hidden="true"><use href="#ic-theme"/></svg>
+        <span class="theme-txt" id="theme-txt">DARK</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu">
+        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+      </button>
+      <a class="brutal-btn nav-cta" href="#pilot">Start free pilot</a>
+    </div>
+  </div>
+  <nav class="mob-drawer" id="mob-drawer" aria-label="Mobile menu" hidden>
+    <div class="mob-drawer-links">
+      <a href="#home" data-nav="home">Overview</a>
+      <a href="#pilot" data-nav="pilot">Pilot</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="/starters/" data-placeholder="1">Starter skills</a>
+      <a href="/it-review/" data-placeholder="1">IT review</a>
+      <a href="/install/" data-placeholder="1">Docs</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ===================== #HOME ===================== -->
+<div data-page="home">
+
+  <!-- 1. THIS IS MY PROBLEM -->
+  <section class="web-band hero-band" aria-labelledby="home-h1">
+    <div class="web-in">
+      <div class="hero-grid-2">
+        <div>
+          <span class="px-label px-pill px-pill-ink">Wrong answers have a natural predator.</span>
+          <h1 id="home-h1" class="hero-h1">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
+          <p class="hero-lead">Stale knowledge repeats wrong answers to everyone. Prove the fix in 60 days.</p>
+          <div class="hero-cta-row">
+            <a class="brutal-btn" href="#pilot" data-scroll="home-pilot-form">Start free pilot</a>
+            <div class="cmd-block">
+              <span class="cmd-lbl">Try free core</span>
+              <div class="cmd-inline">
+                <span class="cmd-code"><span class="t-dim">$</span> npx skill-monster init</span>
+                <button class="cmd-copy-btn" type="button" data-copy="npx skill-monster init" aria-label="Copy npx skill-monster init">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure>
+          <div class="bite-wrap">
+            <div class="mock-frame bite-corner" aria-label="Example AI answer showing stale rule v1.9.1 with $418,920 struck out and replaced by signed fix v1.9.2 with $404,660">
+              <div class="mock-bar">
+                <div class="mock-bar-left">
+                  <span class="mock-dot" aria-hidden="true"></span>
+                  <span>ASSISTANT · metric-definitions</span>
+                </div>
+                <span class="px-label" style="color:var(--monster)">WRONG RULE CAUGHT</span>
+              </div>
+              <div class="mock-body">
+                <div class="chat-q">
+                  <span class="chat-q-who">Maya asks</span>
+                  What is October's running balance for self-serve?
+                </div>
+                <div class="ans-box ans-stale">
+                  <div class="ans-head">
+                    <span class="tag-stale">v1.9.1 · stale</span>
+                    <span class="num-big strike-bite">$418,920</span>
+                  </div>
+                  <p><span class="strike-bite">Pending refunds ($14,260) stay included until settled.</span></p>
+                </div>
+                <div class="monster-bite-row">
+                  <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+                  <div>
+                    <strong>MONSTER ATE THE STALE RULE</strong>
+                    <span>Flagged in chat, approved by owner, tested on Claude, GPT and Gemini.</span>
+                  </div>
+                </div>
+                <div class="ans-box ans-fixed">
+                  <div class="ans-head">
+                    <span class="tag-fixed">v1.9.2 · signed fix</span>
+                    <span class="num-big mark-hl">$404,660</span>
+                  </div>
+                  <p>Pending refunds ($14,260) are excluded as soon as issued.</p>
+                </div>
+              </div>
+              <div class="mock-foot">
+                <span>Before: repeated to 38 people</span>
+                <span>After: fixed once for every model</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="fig-cap">Sample.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THIS FIXES IT, AND I CAN PICTURE HOW -->
+  <section class="web-band web-band-alt" aria-labelledby="how-h2">
+    <div class="web-in">
+      <h2 id="how-h2" class="sec-h2">How a wrong answer gets eaten.</h2>
+
+      <div class="loop-wrap">
+        <ol class="loop-track">
+          <li class="loop-step">
+            <div class="loop-node-row">
+              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+              <span class="loop-rail" aria-hidden="true"></span>
+            </div>
+            <div class="loop-copy">
+              <span class="px-label">01 REPORT</span>
+              <h3>Flag from chat.</h3>
+              <p>Personal data stripped.</p>
+            </div>
+          </li>
+          <li class="loop-step">
+            <div class="loop-node-row">
+              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-chewing"/></svg></span>
+              <span class="loop-rail" aria-hidden="true"></span>
+            </div>
+            <div class="loop-copy">
+              <span class="px-label">02 APPROVE</span>
+              <h3>Owner approves</h3>
+              <p>and adds a guard test.</p>
+            </div>
+          </li>
+          <li class="loop-step">
+            <div class="loop-node-row">
+              <span class="m-tile m-tile-lg-w"><svg class="m-44-g" aria-hidden="true"><use href="#m-guarding"/></svg></span>
+              <span class="loop-rail" aria-hidden="true"></span>
+            </div>
+            <div class="loop-copy">
+              <span class="px-label">03 TEST</span>
+              <h3>Tested on</h3>
+              <p>Claude, GPT, Gemini, yours.</p>
+            </div>
+          </li>
+          <li class="loop-step">
+            <div class="loop-node-row">
+              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-full"/></svg></span>
+            </div>
+            <div class="loop-copy">
+              <span class="px-label">04 SHIP</span>
+              <h3>Everyone gets</h3>
+              <p>a signed fix and receipt.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="loop-return">
+          <span class="px-label loop-ret-tag">← Next wrong answer</span>
+        </div>
+      </div>
+
+      <div class="receipt-box" role="region" aria-label="Sample fix receipt">
+        <span class="m-tile m-tile-lg" style="border-color:var(--monster);box-shadow:none"><svg class="m-44" aria-hidden="true"><use href="#m-full"/></svg></span>
+        <div>
+          <span class="px-label t-m">RECEIPT · METRIC-DEFINITIONS 1.9.2</span>
+          <p class="receipt-quote">"Your fix is live for 38 people, and it works on Claude, GPT and Gemini. The other 5 get it once it passes on their model."</p>
+        </div>
+        <div class="model-chips" aria-label="Model pass status">
+          <span class="m-chip">Claude ✓</span>
+          <span class="m-chip">GPT ✓</span>
+          <span class="m-chip">Gemini ✓</span>
+          <span class="m-chip m-chip-wait">5 waiting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE PILOT IS LOW-RISK AND PROVES IT -->
+  <section class="web-band" aria-labelledby="pilot-sec-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <span class="px-label px-pill px-pill-monster">Free 60-day pilot</span>
+        <h2 id="pilot-sec-h2" class="sec-h2">Sixty days to prove it.</h2>
+        <p class="sec-lead">Agree criteria day 0. Share the report day 45.</p>
+      </div>
+
+      <div class="pilot-split">
+        <ol class="timeline" aria-label="60-day pilot timeline">
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 0</span>
+            <div class="tl-text"><strong>Agree criteria and price</strong></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Week 1</span>
+            <div class="tl-text"><strong>First skill live from a starter</strong></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Weeks 2-6</span>
+            <div class="tl-text"><strong>Fixes flow, 30-min weekly check-in</strong></div>
+          </li>
+          <li class="tl-item tl-item-report">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 45</span>
+            <div class="tl-text"><strong>Pilot report</strong></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 60</span>
+            <div class="tl-text"><strong>Decide: activate or walk away</strong></div>
+          </li>
+        </ol>
+
+        <div class="bite-wrap-m">
+          <div class="report-card bite-corner" role="region" aria-label="Sample pilot report">
+            <div class="report-head">
+              <span>$ skill-monster pilot report</span>
+              <span class="px-label px-pill-monster" style="padding:3px 8px;border-radius:2px">SAMPLE</span>
+            </div>
+            <div class="report-list">
+              <div class="rep-row rep-row-head" aria-hidden="true">
+                <span>Criterion</span>
+                <span class="rep-num">Target</span>
+                <span class="rep-num">Actual</span>
+                <span style="text-align:right">Status</span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Skills live</span>
+                <span class="rep-num rep-target">3</span>
+                <span class="rep-num rep-actual">4</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 3</span><span>Actual: <strong>4</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">People reached</span>
+                <span class="rep-num rep-target">25</span>
+                <span class="rep-num rep-actual">41</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 25</span><span>Actual: <strong>41</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Corrections closed</span>
+                <span class="rep-num rep-target">10</span>
+                <span class="rep-num rep-actual">17</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 10</span><span>Actual: <strong>17</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Median working days to close</span>
+                <span class="rep-num rep-target">&le; 5</span>
+                <span class="rep-num rep-actual">2.4</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: &le; 5</span><span>Actual: <strong>2.4</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Every latest release passes on every tested model</span>
+                <span class="rep-num rep-target">Yes</span>
+                <span class="rep-num rep-actual">Yes</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: Yes</span><span>Actual: <strong>Yes</strong></span></span>
+              </div>
+            </div>
+            <div class="report-foot">
+              <strong>5 / 5 CRITERIA MET</strong>
+              <span>Counts only · no names or content</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-bar">
+        <p class="commit-note">Your side: a sponsor, one owner per skill, 30 min/week.</p>
+        <a class="brutal-btn" href="#pilot" data-scroll="home-pilot-form">Start free pilot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. I KNOW WHAT IT COSTS AFTER, AND THERE'S NO TRAP -->
+  <section class="web-band web-band-alt" aria-labelledby="cost-h2">
+    <div class="web-in">
+      <h2 id="cost-h2" class="sec-h2">Clear pricing. No lock-in.</h2>
+
+      <div class="prog-track" role="list" aria-label="Pricing progression">
+        <div class="prog-step" role="listitem">
+          <div class="prog-kicker">
+            <span class="px-label">Community</span>
+            <span class="prog-cue">Start here</span>
+          </div>
+          <div class="prog-price">Free forever</div>
+          <div class="prog-sub">Apache-2.0</div>
+        </div>
+        <div class="prog-arrow" aria-hidden="true">→</div>
+        <div class="prog-step prog-pilot" role="listitem">
+          <div class="prog-kicker">
+            <span class="px-label">60-day pilot</span>
+            <span class="prog-cue">60 days</span>
+          </div>
+          <div class="prog-price">Free</div>
+          <div class="prog-sub">Full Team</div>
+        </div>
+        <div class="prog-arrow" aria-hidden="true">→</div>
+        <div class="prog-step prog-team" role="listitem">
+          <div class="prog-kicker">
+            <span class="px-label">Team</span>
+            <span class="prog-cue">If met</span>
+          </div>
+          <div class="prog-price">€9,000/yr</div>
+          <div class="prog-sub">Up to 100 people</div>
+        </div>
+        <div class="prog-arrow" aria-hidden="true">→</div>
+        <div class="prog-step" role="listitem">
+          <div class="prog-kicker">
+            <span class="px-label">Enterprise</span>
+            <span class="prog-cue">Scale</span>
+          </div>
+          <div class="prog-price">From €24,000/yr</div>
+          <div class="prog-sub">Up to 500</div>
+        </div>
+      </div>
+
+      <div class="paid-spec">
+        <div><strong>Team adds:</strong>strict privacy mode (works councils, GDPR), leadership reports, smart sorting, Teams &amp; Slack apps, email support next business day.</div>
+        <div><strong>Enterprise adds:</strong>SSO, audit log export, EU managed hosting, DPA &amp; security questionnaire, SLA.</div>
+      </div>
+
+      <div class="reassure-bar">
+        <div class="reassure-cell"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Price agreed on day 0.</span></div>
+        <div class="reassure-cell"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Criteria not met? Walk away and keep everything you built.</span></div>
+        <div class="reassure-cell"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Licence ends? It keeps running as Community, nothing locked or deleted.</span></div>
+      </div>
+
+      <div class="decision-bar">
+        <a class="brutal-btn" href="#pilot" data-scroll="home-pilot-form">Start free pilot</a>
+        <a class="inline-link" href="#pricing">Full pricing →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. IT AND THE WORKS COUNCIL WON'T BLOCK IT -->
+  <section class="web-band-ink" aria-labelledby="it-h2">
+    <div class="web-in">
+      <div class="it-band-top">
+        <div class="it-brand-lock">
+          <svg class="m-36-g" aria-hidden="true"><use href="#m-guarding"/></svg>
+          <h2 id="it-h2" class="sec-h2">IT and works councils won't block it.</h2>
+        </div>
+        <a class="it-link" href="/it-review/" data-placeholder="1">IT review →</a>
+      </div>
+
+      <div class="it-facts-row">
+        <div class="it-fact">
+          <h3>Runs inside your company</h3>
+          <p>Your laptops, repo or server.</p>
+        </div>
+        <div class="it-fact">
+          <h3>No new AI vendor</h3>
+          <p>Uses AI tools you already approve.</p>
+        </div>
+        <div class="it-fact">
+          <h3>Nothing leaves</h3>
+          <p>No telemetry; licence checked offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SIGNING UP IS EASY -->
+  <section class="web-band" id="home-pilot-form" aria-labelledby="home-form-h2">
+    <div class="web-in">
+      <div class="form-split">
+        <div>
+          <span class="px-label px-pill px-pill-monster">Start your pilot</span>
+          <h2 id="home-form-h2" class="sec-h2">Request a free 60-day pilot.</h2>
+          <p class="sec-lead">Two-page agreement. Reply within one working day.</p>
+        </div>
+        <div data-pilot-form-mount="home"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== #PILOT ===================== -->
+<div data-page="pilot" hidden>
+
+  <!-- HERO WITH FORM ABOVE THE FOLD -->
+  <section class="web-band hero-band" aria-labelledby="pilot-h1">
+    <div class="web-in">
+      <div class="pilot-hero-grid">
+        <div class="pilot-hero-head">
+          <div class="pilot-title-lock">
+            <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-chewing"/></svg></span>
+            <span class="px-label px-pill px-pill-monster">Free 60-day pilot</span>
+          </div>
+          <h1 id="pilot-h1" class="hero-h1">Prove it on your AI in 60 days.</h1>
+          <p class="hero-lead">Run Team inside your company against success criteria agreed on day 0.</p>
+        </div>
+
+        <div class="pilot-hero-form" data-pilot-form-mount="pilot"></div>
+
+        <ul class="promise-list pilot-hero-promises">
+          <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Price locked on day 0.</strong> No surprise quote after adoption.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Counts-only day-45 report.</strong> Safe for leadership and works councils.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Walk away, keep everything.</strong> Skills keep running as Community.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE + SAMPLE REPORT -->
+  <section class="web-band web-band-alt" aria-labelledby="pilot-plan-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="pilot-plan-h2" class="sec-h2">The 60-day schedule and proof.</h2>
+      </div>
+      <div class="pilot-split">
+        <ol class="timeline" aria-label="60-day pilot schedule">
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 0</span>
+            <div class="tl-text"><strong>Agree criteria and price</strong></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Week 1</span>
+            <div class="tl-text"><strong>First skill live from a starter</strong><span>In your repo, strict privacy on.</span></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Weeks 2-6</span>
+            <div class="tl-text"><strong>Fixes flow, 30-min weekly check-in</strong><span>Flagged, approved, tested across models.</span></div>
+          </li>
+          <li class="tl-item tl-item-report">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 45</span>
+            <div class="tl-text"><strong>Counts-only pilot report for leadership</strong></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 60</span>
+            <div class="tl-text"><strong>Decide: activate or stop</strong></div>
+          </li>
+        </ol>
+
+        <div class="bite-wrap-m">
+          <div class="report-card bite-corner" role="region" aria-label="Sample pilot report">
+            <div class="report-head">
+              <span>$ skill-monster pilot report</span>
+              <span class="px-label px-pill-monster" style="padding:3px 8px;border-radius:2px">SAMPLE</span>
+            </div>
+            <div class="report-list">
+              <div class="rep-row rep-row-head" aria-hidden="true">
+                <span>Criterion</span>
+                <span class="rep-num">Target</span>
+                <span class="rep-num">Actual</span>
+                <span style="text-align:right">Status</span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Skills live</span>
+                <span class="rep-num rep-target">3</span>
+                <span class="rep-num rep-actual">4</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 3</span><span>Actual: <strong>4</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">People reached</span>
+                <span class="rep-num rep-target">25</span>
+                <span class="rep-num rep-actual">41</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 25</span><span>Actual: <strong>41</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Corrections closed</span>
+                <span class="rep-num rep-target">10</span>
+                <span class="rep-num rep-actual">17</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: 10</span><span>Actual: <strong>17</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Median working days to close</span>
+                <span class="rep-num rep-target">&le; 5</span>
+                <span class="rep-num rep-actual">2.4</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: &le; 5</span><span>Actual: <strong>2.4</strong></span></span>
+              </div>
+              <div class="rep-row">
+                <span class="rep-name">Every latest release passes on every tested model</span>
+                <span class="rep-num rep-target">Yes</span>
+                <span class="rep-num rep-actual">Yes</span>
+                <span class="rep-met">✓ MET</span>
+                <span class="rep-mob-vals"><span>Target: Yes</span><span>Actual: <strong>Yes</strong></span></span>
+              </div>
+            </div>
+            <div class="report-foot">
+              <strong>5 / 5 CRITERIA MET</strong>
+              <span>Counts only · no names or content</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE NEED FROM YOU -->
+  <section class="web-band web-band-compact" aria-labelledby="need-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="need-h2" class="sec-h2">What we need from you.</h2>
+      </div>
+      <div class="need-row">
+        <div class="need-col">
+          <span class="px-label">01</span>
+          <h3>Sponsor</h3>
+          <p>Agrees criteria on day 0 and makes the day-60 call.</p>
+        </div>
+        <div class="need-col">
+          <span class="px-label">02</span>
+          <h3>Skill owners</h3>
+          <p>One owner per skill. Approves fixes in plain words.</p>
+        </div>
+        <div class="need-col">
+          <span class="px-label">03</span>
+          <h3>30 min a week</h3>
+          <p>Short weekly check-in during weeks 2 to 6.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SHORT FAQS -->
+  <section class="web-band web-band-alt" aria-labelledby="faq-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="faq-h2" class="sec-h2">Three questions.</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>What does it cost after?</h3>
+          <p>Team is €9,000/year up to 100 people; Enterprise from €24,000/year up to 500. Agreed on day 0. <a href="#pricing">Pricing →</a></p>
+        </article>
+        <article class="faq-card">
+          <h3>What if we stop?</h3>
+          <p>Walk away and keep every skill, test and release. Your workspace runs as Community, nothing locked.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Does anything leave our company?</h3>
+          <p>No. Even the paid licence key is verified offline on your machine. See every optional connection on the <a href="/it-review/" data-placeholder="1">IT review page</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== #PRICING ===================== -->
+<div data-page="pricing" hidden>
+  <section class="web-band hero-band" aria-labelledby="pricing-h1">
+    <div class="web-in">
+      <span class="px-label px-pill">Pricing</span>
+      <h1 id="pricing-h1" class="hero-h1">Free to try. Paid when your company relies on it.</h1>
+
+      <div class="pilot-banner">
+        <div class="pilot-banner-copy">
+          <span class="px-label px-pill px-pill-monster">Pilot first</span>
+          <strong>Start with a free 60-day pilot of Team.</strong>
+          <p>Price and criteria agreed on day 0. Criteria not met? Walk away and keep everything you built.</p>
+        </div>
+        <a class="brutal-btn" href="#pilot">Start free pilot</a>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card">
+          <span class="px-label">Community</span>
+          <div class="tier-price">Free</div>
+          <div class="tier-per">Forever · Apache-2.0 open source</div>
+          <ul class="tier-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>CLI, MCP connector and local Desk</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Starter skills and guard tests on every model</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Signed releases, corrections and receipts</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Weekly digest to team chat</span></li>
+          </ul>
+          <div class="tier-cta">
+            <button class="brutal-btn brutal-btn-sec" type="button" data-copy="npx skill-monster init">
+              <svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg>
+              <span>Copy: npx skill-monster init</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="tier-card tier-featured">
+          <div class="tier-top">
+            <span class="px-label px-pill px-pill-monster">Team · Most companies</span>
+            <span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-full"/></svg></span>
+          </div>
+          <div class="tier-price">€9,000<span style="font-size:16px;font-weight:400">/yr</span></div>
+          <div class="tier-per">Up to 100 people · Commercial licence</div>
+          <ul class="tier-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Everything in Community</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Strict privacy mode (works councils, GDPR)</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Pilot and quarterly reports for leadership</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Smart sorting of incoming corrections</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Microsoft Teams and Slack apps</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Email support, next business day</span></li>
+          </ul>
+          <div class="tier-cta">
+            <a class="brutal-btn" href="#pilot">Start free pilot</a>
+          </div>
+        </article>
+
+        <article class="tier-card">
+          <span class="px-label">Enterprise</span>
+          <div class="tier-price">From €24,000<span style="font-size:16px;font-weight:400">/yr</span></div>
+          <div class="tier-per">Up to 500 people · Custom contract</div>
+          <ul class="tier-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Everything in Team</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Single sign-on (SSO)</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Audit log export</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>EU managed hosting</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>DPA and security questionnaire</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>SLA</span></li>
+          </ul>
+          <div class="tier-cta">
+            <a class="brutal-btn brutal-btn-sec" href="#pilot">Start free pilot</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="vat-note">Prices exclude VAT. Some paid features are still being built: ask what's ready today before you sign, and pay only for what's in your order form.</p>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt web-band-compact" aria-labelledby="addons-h2">
+    <div class="web-in">
+      <h2 id="addons-h2" class="sec-h2">Add-ons</h2>
+      <div class="addon-list">
+        <div class="addon-row">
+          <div class="addon-name">Onboarding sprint</div>
+          <div class="addon-price">€6,000 fixed</div>
+          <div class="addon-desc">Two weeks, three skills from your real documents, curators trained.</div>
+        </div>
+        <div class="addon-row">
+          <div class="addon-name">Partner licence</div>
+          <div class="addon-price">Free for consultants</div>
+          <div class="addon-desc">Sandbox, reseller margin, and clean handover to your client's owner.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="web-foot">
+  <div class="web-foot-in">
+    <div class="web-foot-links">
+      <a href="#home">Home</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/starters/" data-placeholder="1">Starter skills</a>
+      <a href="/it-review/" data-placeholder="1">IT review</a>
+      <a href="/install/" data-placeholder="1">Docs</a>
+      <span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
+    </div>
+    <span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
+  </div>
+</footer>
+
+<template id="pilot-form-tpl">
+  <div>
+    <div class="form-card">
+      <form class="pilot-form" novalidate>
+        <div class="f-err" hidden role="alert"></div>
+        <div class="f-grid-2">
+          <div class="f-group">
+            <label class="f-label" data-for="name">Name *</label>
+            <input class="f-input" type="text" name="name" autocomplete="name" required placeholder="Alex Rivera">
+          </div>
+          <div class="f-group">
+            <label class="f-label" data-for="email">Work email *</label>
+            <input class="f-input" type="email" name="email" autocomplete="email" required placeholder="alex@company.com">
+          </div>
+        </div>
+        <div class="f-grid-2">
+          <div class="f-group">
+            <label class="f-label" data-for="company">Company *</label>
+            <input class="f-input" type="text" name="company" autocomplete="organization" required placeholder="Acme GmbH">
+          </div>
+          <div class="f-group">
+            <label class="f-label" data-for="size">Roughly how many people?</label>
+            <select class="f-select" name="size">
+              <option value="" selected>Choose...</option>
+              <option value="Under 25">Under 25</option>
+              <option value="25-100">25-100</option>
+              <option value="100-500">100-500</option>
+              <option value="500+">500+</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="f-group" style="border:0;padding:0">
+          <legend class="f-label" style="margin-bottom:6px">AI tools in use</legend>
+          <div class="chip-group">
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Claude"><span>Claude</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="ChatGPT"><span>ChatGPT</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Gemini"><span>Gemini</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Copilot"><span>Copilot</span></label>
+            <label class="chip-opt"><input type="checkbox" name="tools" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-group" style="border:0;padding:0">
+          <legend class="f-label" style="margin-bottom:6px">Team chat</legend>
+          <div class="chip-group">
+            <label class="chip-opt"><input type="radio" name="chat" value="Teams"><span>Teams</span></label>
+            <label class="chip-opt"><input type="radio" name="chat" value="Slack"><span>Slack</span></label>
+            <label class="chip-opt"><input type="radio" name="chat" value="Neither"><span>Neither</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f-group">
+          <label class="f-label" data-for="wrong">What does your AI get wrong most? (optional)</label>
+          <input class="f-input" type="text" name="wrong" placeholder="Metric definitions, refund rules, pricing tiers...">
+        </div>
+
+        <div class="f-submit-row">
+          <button class="brutal-btn" type="submit">Request my pilot</button>
+          <p class="f-helper">This opens an email to pilot@skillmonster.ai with your answers filled in. We reply within one working day.</p>
+        </div>
+      </form>
+
+      <div class="live-success" hidden>
+        <div class="success-box" role="status" aria-live="polite">
+          <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-full"/></svg></span>
+          <div>
+            <strong>Your email app should have opened.</strong>
+            <p>Didn't? Email <a href="mailto:pilot@skillmonster.ai">pilot@skillmonster.ai</a>.</p>
+            <div class="success-actions">
+              <a class="mailto-again" href="mailto:pilot@skillmonster.ai">Open draft again</a>
+              <button type="button" class="cmd-copy-btn reset-form-btn">Edit answers</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-only">
+      <span class="px-label">Review only: after you press the button</span>
+      <div class="success-box">
+        <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-full"/></svg></span>
+        <div>
+          <strong>Your email app should have opened.</strong>
+          <p>Didn't? Email <a href="mailto:pilot@skillmonster.ai">pilot@skillmonster.ai</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function(){
+  const PAGES = ['home', 'pilot', 'pricing'];
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeTxt = document.getElementById('theme-txt');
+  const menuBtn = document.getElementById('menu-toggle');
+  const mobDrawer = document.getElementById('mob-drawer');
+
+  function getEffectiveTheme(){
+    const explicit = root.getAttribute('data-theme');
+    if(explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncThemeLabel(){
+    const cur = getEffectiveTheme();
+    themeTxt.textContent = cur === 'dark' ? 'LIGHT' : 'DARK';
+    themeBtn.setAttribute('aria-label', cur === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  themeBtn.addEventListener('click', function(){
+    const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    syncThemeLabel();
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeLabel);
+  syncThemeLabel();
+
+  function setMenu(open){
+    mobDrawer.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  menuBtn.addEventListener('click', function(){
+    setMenu(mobDrawer.hidden);
+  });
+
+  // Mount pilot forms from template with unique IDs
+  const tpl = document.getElementById('pilot-form-tpl');
+  document.querySelectorAll('[data-pilot-form-mount]').forEach(function(mount){
+    const key = mount.getAttribute('data-pilot-form-mount');
+    const frag = tpl.content.cloneNode(true);
+    const form = frag.querySelector('.pilot-form');
+    const errBox = frag.querySelector('.f-err');
+    const liveSuccess = frag.querySelector('.live-success');
+    const mailtoAgain = frag.querySelector('.mailto-again');
+    const resetBtn = frag.querySelector('.reset-form-btn');
+
+    frag.querySelectorAll('[data-for]').forEach(function(lbl){
+      const name = lbl.getAttribute('data-for');
+      const id = 'f-' + key + '-' + name;
+      lbl.setAttribute('for', id);
+      const field = form.querySelector('[name="' + name + '"]');
+      if(field) field.id = id;
+    });
+
+    form.querySelectorAll('input[name="chat"]').forEach(function(r){
+      r.name = 'chat-' + key;
+    });
+
+    form.addEventListener('change', function(e){
+      if(e.target.type === 'checkbox' || e.target.type === 'radio'){
+        form.querySelectorAll('.chip-opt').forEach(function(lbl){
+          const inp = lbl.querySelector('input');
+          lbl.classList.toggle('is-checked', Boolean(inp && inp.checked));
+        });
+      }
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errBox.hidden = true;
+      const name = form.querySelector('[name="name"]').value.trim();
+      const email = form.querySelector('[name="email"]').value.trim();
+      const company = form.querySelector('[name="company"]').value.trim();
+      if(!name || !email || !company || email.indexOf('@') < 1){
+        errBox.textContent = 'Please fill in your name, work email and company.';
+        errBox.hidden = false;
+        return;
+      }
+      const size = form.querySelector('[name="size"]').value || 'Not specified';
+      const tools = Array.from(form.querySelectorAll('input[name="tools"]:checked')).map(function(c){ return c.value; });
+      const chatEl = form.querySelector('input[name="chat-' + key + '"]:checked');
+      const chat = chatEl ? chatEl.value : 'Not specified';
+      const wrong = form.querySelector('[name="wrong"]').value.trim();
+
+      const subject = 'Skill Monster 60-day pilot: ' + company;
+      const lines = [
+        'Hi Skill Monster team,',
+        '',
+        'We would like to request a free 60-day pilot.',
+        '',
+        'Name: ' + name,
+        'Work email: ' + email,
+        'Company: ' + company,
+        'People: ' + size,
+        'AI tools in use: ' + (tools.length ? tools.join(', ') : 'Not specified'),
+        'Team chat: ' + chat,
+        'What AI gets wrong most: ' + (wrong || 'Not specified'),
+        ''
+      ];
+      const href = 'mailto:pilot@skillmonster.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      mailtoAgain.href = href;
+      form.hidden = true;
+      liveSuccess.hidden = false;
+      window.location.href = href;
+    });
+
+    resetBtn.addEventListener('click', function(){
+      liveSuccess.hidden = true;
+      form.hidden = false;
+    });
+
+    mount.appendChild(frag);
+  });
+
+  // Hash routing
+  function getRoute(){
+    const raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    return PAGES.indexOf(raw) !== -1 ? raw : 'home';
+  }
+
+  function renderRoute(scrollTop){
+    const route = getRoute();
+    setMenu(false);
+    document.querySelectorAll('[data-page]').forEach(function(el){
+      el.hidden = el.getAttribute('data-page') !== route;
+    });
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      const on = a.getAttribute('data-nav') === route;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if(scrollTop) window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function(){ renderRoute(true); });
+  renderRoute(false);
+
+  // Interactions: placeholder nav links, smooth scroll to home form, copy command
+  document.addEventListener('click', function(e){
+    const ph = e.target.closest('[data-placeholder]');
+    if(ph){
+      e.preventDefault();
+      setMenu(false);
+      return;
+    }
+    const sc = e.target.closest('[data-scroll]');
+    if(sc){
+      const target = document.getElementById(sc.getAttribute('data-scroll'));
+      if(target && !target.closest('[hidden]')){
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const firstInput = target.querySelector('input[name="name"]');
+        if(firstInput) setTimeout(function(){ firstInput.focus({ preventScroll: true }); }, 300);
+        return;
+      }
+    }
+    const cp = e.target.closest('[data-copy]');
+    if(cp){
+      const txt = cp.getAttribute('data-copy');
+      const label = cp.querySelector('span');
+      const orig = label ? label.textContent : '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).catch(function(){});
+      }
+      if(label){
+        label.textContent = 'Copied';
+        setTimeout(function(){ label.textContent = orig; }, 1600);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
