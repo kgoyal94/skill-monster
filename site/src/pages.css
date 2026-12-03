@@ -129,3 +129,25 @@
 }
 .tab-txt{display:flex;flex-direction:column;gap:1px;line-height:1.25}
 .skill-file-body .strike-bite{background:transparent}
+
+/* Round 2 */
+.hero-facts span{white-space:nowrap}
+.hero-mascot-stage{position:relative}
+.hero-bubble{position:absolute;top:2px;left:-6px;z-index:1;background:var(--web-card);border:2px solid var(--web-border);padding:8px 26px 8px 12px;font-weight:700;font-size:var(--fs-md);display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 var(--hard-shadow)}
+.hero-bubble .xs-txt{font-weight:500;color:var(--text-3)}
+.wrong-tag{color:#FF8569;font-weight:700}
+.sub-h{margin:34px 0 14px;font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fits-row{border:2px solid var(--web-border);background:var(--web-card);padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.fits-row ul{margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;font-size:var(--fs-sm);color:var(--text-2);line-height:1.5}
+.fits-row strong{color:var(--text)}
+.tab-list{position:relative}
+@media (max-width:860px){
+  .fits-row ul{grid-template-columns:minmax(0,1fr)}
+  .hero-facts{flex-direction:column;align-items:flex-start;gap:3px}
+}
+@media (max-width:600px){
+  .install-hero-card{display:none}
+  .tab-list{flex-wrap:wrap}
+  .tab-btn{flex:1 1 40%;border-bottom:2px solid var(--web-border)}
+  .tab-btn:nth-child(2n){border-right:0}
+}

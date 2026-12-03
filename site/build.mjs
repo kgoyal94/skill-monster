@@ -189,7 +189,7 @@ const CMP = [
   ['An owner reviews every change', 'Review', 'xNo', '~Sometimes', '+Via PRs', '+Yes', '+Plain diff in Desk'],
   ["The mistake gets a test so it can't come back", 'Test', 'xNo', 'xNo', 'xRarely', 'xNo', '+Guard test on every fix'],
   ['You can see who has the latest version', 'Versions', '~Admin only', 'xUnknown', 'xLocal only', 'xUnknown', '+Rollout per model'],
-  ['Runs inside your company with no vendor review', 'No IT review', '~Tied to vendor', '+Existing tool', '+Your repo', '+Internal', '+Runs in your repo'],
+  ['Runs inside your company, with no new vendor to approve', 'No new vendor', '~Tied to vendor', '+Existing tool', '+Your repo', '+Internal', '+Local tool, IT can read it all'],
 ];
 const stamp = c => ({ '+': '<span class="stamp stamp-ok">✓ ', '~': '<span class="stamp stamp-warn">~ ', x: '<span class="stamp stamp-fail">✗ ' })[c[0]] + c.slice(1) + '</span>';
 
@@ -208,9 +208,9 @@ const mcpAdd = `claude mcp add skill-monster -e SKILL_MONSTER_ROOT="$PWD" -- ${i
 const INSTALL_STEPS = [
   {
     id: 'try', title: 'Try it', time: '5 min, no keys',
-    short: 'Hatch a sample skill and open the Desk. Nothing is sent anywhere.',
+    short: 'Create a sample skill and open the Desk, the owner\'s home page. Nothing is sent anywhere.',
     done: 'The Desk is open at <span class="mono">localhost:4747</span>, showing a skill with its blanks and test questions.',
-    html: () => `<p>Make an empty folder and hatch a sample skill. <span class="mono">--offline</span> skips every model call, so you don't need keys yet.</p>
+    html: () => `<p>Make an empty folder and create a sample skill. <span class="mono">--offline</span> skips every model call, so you don't need keys yet.</p>
 ${installLine ? cmdBox(installLine, `Not on npm yet, so this installs from the packed file <span class="mono">${TGZ}</span>.`) : ''}
 ${cmdBox('mkdir skill-monster-trial && cd skill-monster-trial')}
 ${cmdBox(cmd('init'), 'Writes <span class="mono">skill-monster.yaml</span>, makes your signing key and runs a free check-up.')}
@@ -242,13 +242,13 @@ ${cmdBox(`export ANTHROPIC_API_KEY=… OPENAI_API_KEY=… GEMINI_API_KEY=…\n${
 Claude   <span class="t-m">✓ GUARDING</span>   5 / 5   0.1.0
 GPT      <span class="t-m">✓ GUARDING</span>   5 / 5   0.1.0
 Gemini   <span class="t-b">✗ SICK</span>       4 / 5   held · test-02</pre></div></div>
-<p class="sm-txt muted">A model that fails stays on the last version it passed. No API keys? Tests can run through a login you already have, such as Claude Code, or through an answers file you fill in anywhere. The <a href="${config.repoPublic ? config.repoUrl + '#models' : '/it-review/'}">models section of the README</a> shows both.</p>`,
+<p class="sm-txt muted"><span class="mono">GUARDING</span> means the model passed every test question. A model that fails stays on the last version it passed. No API keys? Tests can run through a login you already have, such as Claude Code, or through an answers file you fill in anywhere. The <a href="${config.repoPublic ? config.repoUrl + '#models' : '/it-review/'}">models section of the README</a> shows both.</p>`,
   },
   {
     id: 'connect', tab: 'Connect assistants', title: 'Put it in people\'s assistants', time: '5 min',
     short: 'Add the connector so assistants answer from the skill and can file corrections.',
     done: 'Your assistant answers from the skill, and saying "that\'s wrong" files a correction you can see in the Desk.',
-    html: () => `<p>The connector (MCP) serves each assistant the right version of the skill and lets people report a wrong answer from chat. In Claude Code, run this from your skill folder:</p>
+    html: () => `<p>The connector (MCP, the standard way assistants plug into tools) serves each assistant the right version of the skill and lets people report a wrong answer from chat. In Claude Code, run this from your skill folder:</p>
 ${cmdBox(mcpAdd)}
 <p class="sm-txt muted">Claude Desktop, Cursor and other MCP clients take the same command, <span class="mono">${esc(isNpm ? 'npx -y skill-monster mcp' : 'skill-monster mcp')}</span>, with <span class="mono">SKILL_MONSTER_ROOT</span> set to your folder. For tools without MCP, export a released version as a plain skill file:</p>
 ${cmdBox(cmd('export metric-definitions --format agent-skill --out ./export'))}`,
@@ -259,7 +259,7 @@ ${cmdBox(cmd('export metric-definitions --format agent-skill --out ./export'))}`
     done: 'Teammates use the skill, corrections reach you every week, and you can send your sponsor the report.',
     html: () => `<ol class="sub-steps">
 <li><strong>Share the folder.</strong> Commit it to a repo your team can read. Each teammate adds the connector from step 4.</li>
-<li><strong>Check every change.</strong> Copy <span class="mono">templates/skill-monster-pr.yml</span> into <span class="mono">.github/workflows/</span>. Each pull request gets a check-up and a works-on table.</li>
+<li><strong>Check every change.</strong> Copy <span class="mono">templates/skill-monster-pr.yml</span>${config.repoPublic ? ` from <a href="${config.repoUrl}/blob/main/templates/skill-monster-pr.yml">the Skill Monster repo</a>` : ''} into <span class="mono">.github/workflows/</span>. Each pull request gets a check-up and a works-on table.</li>
 <li><strong>Post the weekly digest</strong> to Slack or Teams. Set <span class="mono">SKILL_MONSTER_CHAT_WEBHOOK</span>, then:${cmdBox(cmd('digest --post'))}</li>
 <li><strong>Send your sponsor the report.</strong> Counts only, no content or names, so it's safe to forward.${cmdBox(cmd('report --out report.md'))}</li>
 </ol>
@@ -294,7 +294,7 @@ ${isNpm ? '' : `<div class="callout callout-warn mt-md"><span class="dot dot-war
 </ul>
 </div>
 </div>
-<div class="bite-wrap-m">
+<div class="bite-wrap-m install-hero-card">
 <div class="specimen-box bite-corner">
 ${m('egg', 'm-88', 'A pixel monster hatching from an egg')}
 <span class="px-label px-pill px-pill-monster">READY TO HATCH</span>
@@ -325,7 +325,7 @@ const SRC = {
 const STAGES = [
   ['01', 'People chat with AI', 'Everyone prompts on their own.', 'Misleads one person, once.', 'Nobody needs to.', false],
   ['02', 'Teams teach AI the business', 'Shared skills: metric definitions, refund rules, pricing, code rules.', 'Misleads everyone who asks, every time.', 'Usually nobody.', true],
-  ['03', 'Agents act on it', 'Agents query data, answer customers and open pull requests from the same skills.', 'Becomes a wrong action, with no human in the loop.', 'Has to be someone, with a record.', false],
+  ['03', 'Agents act on it', 'Agents query data, answer customers and open pull requests from the same skills.', 'Becomes a wrong action, with no human in the loop.', 'Must be someone, with a record, before agents act alone.', false],
 ];
 
 // Role tabs at the bottom of the overview: each reader gets their own next step.
@@ -347,7 +347,7 @@ ${INSTALL_STEPS.map(s => `<li><strong>${s.title}</strong> <span class="muted">($
 <ul class="next-list">
 <li><strong>Runs on your machines.</strong> A command-line tool and a local web page. No Skill Monster server, account or telemetry.</li>
 <li><strong>Calls only what you configure:</strong> the model providers you list, with your keys, and Notion, Airtable, Confluence or a chat webhook only if you choose them.</li>
-<li><strong>Signed and scrubbed.</strong> Releases are signed, and corrections lose secrets and personal data before they're written.</li>
+<li><strong>Every change is on the record.</strong> Versions are signed, and reports of wrong answers lose secrets and personal data before they're saved.</li>
 </ul>
 <div class="flex-row mt-md"><a class="brutal-btn" href="/it-review/">Read the IT review page →</a>${config.repoPublic ? `<a class="brutal-btn brutal-btn-sec" href="${config.repoUrl}">Read the source</a>` : ''}</div>`],
   ];
@@ -377,17 +377,18 @@ function landing() {
 <span class="m-tile hero-mob-m">${m('hungry', 'm-48')}</span>
 <span class="px-label px-pill">FOR COMPANIES ROLLING OUT AI</span>
 <h1 class="hero-h1 mt-sm">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
-<p class="hero-lead">Your assistants answer from what your teams have taught them: what a metric means, which refunds are allowed, how you write code. When that's wrong, they repeat it to everyone, with total confidence. Skill Monster lets anyone flag a wrong answer, gets the fix approved by an owner, and tests it on every AI model you use before it ships.</p>
+<p class="hero-lead">Your AI assistants answer from what your teams have taught them, like what a metric means or which refunds are allowed. When that's wrong, they repeat it to everyone. Skill Monster lets anyone flag the wrong answer, has an owner approve the fix, and checks it on every AI model you use before everyone gets it.</p>
 <div class="flex-row">
 <a class="brutal-btn" href="#what-it-takes">See what it takes</a>
 <a class="brutal-btn brutal-btn-sec" href="/install/">Try it in 5 minutes →</a>
 </div>
 <div class="hero-facts">
-<span>Free and open source</span><span>·</span><span>Runs inside your company</span><span>·</span><span>No new vendor</span><span>·</span><span>Works with Claude, ChatGPT, Gemini and more</span>
+<span>✓ Free and open source</span><span>✓ Runs inside your company</span><span>✓ No new vendor</span><span>✓ Works with Claude, ChatGPT, Gemini and more</span>
 </div>
 </div>
 </div>
 <div class="hero-mascot-stage">
+<div class="hero-bubble bite-corner-sm" aria-hidden="true">"That's wrong."<span class="xs-txt">Feed it to the monster.</span></div>
 <div class="hero-mascot-fig">${m('hungry', 'm-220', 'Skill Monster, a one-eyed pixel monster, looking hungry')}</div>
 <span class="px-label px-pill px-pill-ink">WRONG ANSWERS HAVE A NATURAL PREDATOR</span>
 </div>
@@ -400,8 +401,8 @@ function landing() {
 <h2 id="tldr-h" class="section-label">The 30-second version</h2>
 <div class="tldr-grid">
 <div class="tldr-item"><span class="spec-num">THE PROBLEM</span><strong>Nobody owns what your AI knows.</strong><p>Company knowledge in AI tools has no owner and no tests. When an answer is wrong, the person who noticed has nowhere to send it, so the same mistake reaches everyone.</p></div>
-<div class="tldr-item"><span class="spec-num">WHAT IT DOES</span><strong>Wrong answers get reported, fixed and tested.</strong><p>Anyone says "that's wrong" from chat. The knowledge's owner approves the fix. It's tested on every model, then every assistant gets it.</p></div>
-<div class="tldr-item"><span class="spec-num">WHAT IT TAKES</span><strong>One owner per topic. No budget, no vendor.</strong><p>Free and open source. It runs on your own laptops and repo with the AI tools you already approve. A trial takes 5 minutes.</p></div>
+<div class="tldr-item"><span class="spec-num">WHAT IT DOES</span><strong>Wrong answers get reported, fixed and checked.</strong><p>Anyone says "that's wrong" from chat. The owner of that knowledge approves the fix. It's checked on every AI model, then every assistant gets it.</p></div>
+<div class="tldr-item"><span class="spec-num">WHAT IT TAKES</span><strong>One owner per topic. No licence, no new vendor.</strong><p>Free and open source. It runs on your own laptops and repo with the AI tools you already approve. A trial takes 5 minutes.</p></div>
 </div>
 </div>
 </section>
@@ -423,14 +424,14 @@ function landing() {
 <span class="t-dim">Owner: nobody listed</span>
 
 Active customer: paid in the last 30 days.
-<span class="strike-bite">Running balance: pending refunds stay
-included until they settle.</span></pre>
+Running balance: pending refunds stay
+included until they settle.  <span class="wrong-tag">← wrong</span></pre>
 </div>
 <div class="skill-arrow mono" aria-hidden="true">↓ every assistant reads this</div>
 <div class="skill-answer">
 <div class="xs-txt muted"><strong>Maya asks:</strong> What is October's running balance for self-serve?</div>
 <div class="sm-txt"><strong>Assistant:</strong> $418,920, with pending refunds included.</div>
-<div class="xs-txt bite-note">Wrong, and the next 42 people get the same number.</div>
+<div class="xs-txt bite-note">Wrong, and everyone else who asks gets the same number.</div>
 </div>
 <figcaption class="xs-txt muted">Maya, Priya and the numbers on this page are an example.</figcaption>
 </figure>
@@ -442,10 +443,19 @@ included until they settle.</span></pre>
 <div class="web-in">
 <span class="px-label px-pill">WHY NOW</span>
 <h2 id="why-h" class="web-sec-h mt-sm">Why this becomes your problem this year.</h2>
-<p class="web-sec-lead">Company AI grows up in three stages. Governance turns urgent at stage two, because that's when one wrong document starts answering for everyone.</p>
+<p class="web-sec-lead">You're already rolling AI out. The moment teams start sharing what AI knows, someone has to own it. Today, almost nobody does.</p>
+
+<div class="pull-grid">
+<div class="pull-card"><span class="spec-num">01 · THE PROJECT</span><strong>You're rolling AI out to every team.</strong><p>It only pays off if people act on its answers without double-checking each one. Once teams share skills, one wrong rule answers for everyone.</p></div>
+<div class="pull-card"><span class="spec-num">02 · WHY IT CAN'T WAIT</span><strong>Adoption is outrunning ownership.</strong><p>87% of organisations encourage AI agents, but only 47% have governance behind them (<a href="${SRC.onetrust}">OneTrust survey, 1,200 leaders</a>). Only 7% can name who is responsible when an agent acts (<a href="${SRC.gravitee}">Gravitee survey, 750 leaders</a>).</p></div>
+<div class="pull-card"><span class="spec-num">03 · WHAT TEAMS TRY</span><strong>Four things, usually all at once.</strong><p>The AI vendor's built-in projects, a wiki page, prompt files in a repo, or one person who keeps it all updated by hand.</p></div>
+<div class="pull-card pull-card-bite"><span class="spec-num">04 · WHERE THEY BREAK</span><strong>No owner, no feedback, no checks.</strong><p>Each works for one vendor or one team. None tells the owner an answer was wrong, and none checks that a fix still holds after a model update.</p></div>
+</div>
+
+<h3 class="sub-h">How company AI grows up, and where ownership breaks</h3>
 <ol class="stage-ladder">
 ${STAGES.map(([n, h, what, wrong, owner, here]) => `<li class="stage${here ? ' stage-here' : ''}">
-<div class="stage-top"><span class="px-label">STAGE ${n}</span>${here ? '<span class="px-label px-pill px-pill-monster">MOST COMPANIES ARE HERE</span>' : ''}</div>
+<div class="stage-top"><span class="px-label">STAGE ${n}</span>${here ? '<span class="px-label px-pill px-pill-monster">THE TURNING POINT</span>' : ''}</div>
 <h3>${h}</h3>
 <p>${what}</p>
 <dl class="stage-dl"><dt>A wrong answer</dt><dd>${wrong}</dd><dt>Who owns the knowledge</dt><dd>${owner}</dd></dl>
@@ -453,15 +463,17 @@ ${STAGES.map(([n, h, what, wrong, owner, here]) => `<li class="stage${here ? ' s
 </ol>
 <div class="stage-span"><span class="stage-span-line" aria-hidden="true"></span><span class="sm-badge">${tile('guarding', 'm-16-g')}<strong>Skill Monster governs stages 2 and 3</strong></span></div>
 
-<div class="pull-grid">
-<div class="pull-card"><span class="spec-num">01 · THE JOB</span><strong>Make company AI something people can trust.</strong><p>Leaders want AI in every team. It only pays off if people act on its answers without double-checking every one.</p></div>
-<div class="pull-card"><span class="spec-num">02 · WHY IT CAN'T WAIT</span><strong>Adoption is outrunning ownership.</strong><p>87% of organisations encourage AI agents, but only 47% have governance behind them (<a href="${SRC.onetrust}">OneTrust, 1,200 leaders</a>). Only 7% can name the person responsible when an agent acts (<a href="${SRC.gravitee}">Gravitee, 750 leaders</a>).</p></div>
-<div class="pull-card"><span class="spec-num">03 · WHAT TEAMS TRY</span><strong>Four things, usually all at once.</strong><p>The AI vendor's built-in projects, a wiki page, prompt files in a repo, or one person who keeps it all updated by hand.</p></div>
-<div class="pull-card pull-card-bite"><span class="spec-num">04 · WHERE THEY BREAK</span><strong>No owner, no feedback, no tests.</strong><p>Each works for one vendor or one team. None tells the owner an answer was wrong, and none checks that a fix still holds after a model update.</p></div>
+<div class="fits-row">
+<span class="spec-num">WHERE IT FITS IN YOUR AI SETUP</span>
+<ul>
+<li><strong>Your AI council or leadership</strong> sets policy and picks which areas matter.</li>
+<li><strong>IT</strong> approves the AI tools. Skill Monster uses those, and adds no new vendor.</li>
+<li><strong>Skill Monster</strong> gives each knowledge area a named owner, a record of every change and a pass-rate report leadership can read.</li>
+</ul>
 </div>
 
 <details class="more">
-<summary>Compare the four options with Skill Monster</summary>
+<summary>How the options compare on the six things governance needs</summary>
 <div class="more-body">
 <div class="alt-grid">
 ${ALTS.map((a, i) => `<div class="alt-card">
@@ -470,7 +482,7 @@ ${ALTS.map((a, i) => `<div class="alt-card">
 <div class="alt-punch">${a[2]}</div>
 <div class="alt-mob-crit crit-grid">${CMP.map(r => `<div class="crit-item"><span>${r[1]}</span>${stamp(r[2 + i])}</div>`).join('')}</div>
 </div>`).join('\n')}
-<div class="sm-mob-card"><div class="flex-between"><span class="sm-badge">${tile('guarding', 'm-16-g')}<strong>Skill Monster</strong></span><span class="px-label px-pill px-pill-monster">ALL 6 MET</span></div><div class="crit-grid">${CMP.map(r => `<div class="crit-item"><span>${r[1]}</span>${stamp(r[6])}</div>`).join('')}</div></div>
+<div class="sm-mob-card"><div class="flex-between"><span class="sm-badge">${tile('guarding', 'm-16-g')}<strong>Skill Monster</strong></span><span class="px-label px-pill px-pill-monster">BUILT FOR ALL 6</span></div><div class="crit-grid">${CMP.map(r => `<div class="crit-item"><span>${r[1]}</span>${stamp(r[6])}</div>`).join('')}</div></div>
 </div>
 <div class="cmp-desk">
 <div class="table-box-brutal">
@@ -502,10 +514,10 @@ ${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<
 <h2 id="how-h" class="web-sec-h mt-sm">How a wrong answer gets eaten.</h2>
 <p class="web-sec-lead">Four steps, and the person who spotted the mistake hears back when it's fixed.</p>
 <ol class="loop-strip">
-<li><span class="m-tile">${m('hungry', 'm-48')}</span><span class="px-label">1 · REPORT</span><strong>Anyone says "that's wrong"</strong><p>From their AI assistant or Slack. Names, keys and amounts are scrubbed before it's sent to the skill's owner.</p></li>
+<li><span class="m-tile">${m('hungry', 'm-48')}</span><span class="px-label">1 · REPORT</span><strong>Anyone says "that's wrong"</strong><p>From their AI assistant or Slack. Names, passwords and amounts are removed before it goes to the skill's owner.</p></li>
 <li><span class="m-tile">${m('chewing', 'm-48')}</span><span class="px-label">2 · REVIEW</span><strong>The owner approves the fix</strong><p>They see the change in plain words and add a test question so the mistake can't come back.</p></li>
 <li><span class="m-tile">${m('guarding', 'm-48-g')}</span><span class="px-label">3 · TEST</span><strong>Every model is checked</strong><p>Claude, GPT, Gemini or your own. A model that fails keeps the last version it passed.</p></li>
-<li><span class="m-tile">${m('full', 'm-48')}</span><span class="px-label">4 · RELEASE</span><strong>Everyone gets it, signed</strong><p>Every assistant picks up the fix, and there's a record of who changed what and why.</p></li>
+<li><span class="m-tile">${m('full', 'm-48')}</span><span class="px-label">4 · RELEASE</span><strong>Everyone gets it, on the record</strong><p>Every assistant picks up the fix. Each version is signed: a tamper-proof record of who approved what, and why.</p></li>
 </ol>
 <details class="more">
 <summary>See the example from start to finish</summary>
@@ -517,7 +529,7 @@ ${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<
 <div class="prob-body">
 <div class="prob-q">Maya asks: "What is October's running balance for the self-serve tier?"</div>
 <div>Through October 28, the self-serve running balance is <strong>$418,920</strong>. <span class="strike-bite">The 31 refunds currently marked pending ($14,260) remain included until settled.</span></div>
-<div class="xs-txt muted">Maya fixes the number in her own deck. The assistant tells the next 42 people the same wrong number.</div>
+<div class="xs-txt muted">Maya fixes the number in her own deck. The assistant keeps giving everyone else the same wrong number.</div>
 </div>
 </div>
 </div>
@@ -526,7 +538,7 @@ ${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<
 <div class="prob-body">
 <div class="prob-q">Maya says "That's wrong, pending refunds shouldn't count." Priya, the owner, approves the fix.</div>
 <div>Through October 28, the self-serve running balance is <strong>$404,660</strong>. <span class="mark-hl">Pending refunds ($14,260) are excluded as soon as issued.</span></div>
-<div class="xs-txt muted">Signed by Priya · test question added · checked on Claude, GPT and Gemini.</div>
+<div class="xs-txt muted">Approved and signed by Priya · test question added · checked on Claude, GPT and Gemini.</div>
 </div>
 </div>
 </div>
@@ -547,11 +559,11 @@ ${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<
 <div class="table-box-brutal">
 <table class="takes-table">
 <tbody>
-<tr><th scope="row">Cost</th><td><strong>Free.</strong> Open source under Apache-2.0. No seats, no account, no sign-up.</td></tr>
-<tr><th scope="row">People</th><td><strong>One owner per skill,</strong> usually the person colleagues already ask. Approving a fix takes a few minutes in the Desk, a local web page.</td></tr>
+<tr><th scope="row">Cost</th><td><strong>Free software.</strong> Open source under Apache-2.0, with no seats or account. The only running cost is a little of your existing AI usage when it checks a fix.</td></tr>
+<tr><th scope="row">People</th><td><strong>One owner per skill</strong> (we call them the curator), usually the person colleagues already ask. Approving a fix takes a few minutes in the Desk, a web page that runs on their own laptop.</td></tr>
 <tr><th scope="row">IT and security</th><td><strong>No new vendor.</strong> It runs on your laptops and repo, with the AI tools you already approve. No hosted service and no telemetry. <a href="/it-review/">IT review page →</a></td></tr>
 <tr><th scope="row">Time</th><td><strong>5 minutes</strong> to try it with no keys. A real first skill in one sitting, starting from a <a href="/starters/">starter</a>.</td></tr>
-<tr><th scope="row">AI models</th><td>Claude, GPT, Gemini, or any OpenAI-compatible model. Each model only gets versions it passed.</td></tr>
+<tr><th scope="row">AI models</th><td>Claude, GPT, Gemini, or a model your company hosts itself. Each model only gets versions it passed.</td></tr>
 <tr><th scope="row">Where knowledge lives</th><td>Where it is today: Git, a shared folder, Notion, Airtable or Confluence.</td></tr>
 <tr><th scope="row">What you see</th><td>A counts-only report: corrections filed, fixes shipped, pass rate per model. Safe to share with leadership.</td></tr>
 </tbody>
