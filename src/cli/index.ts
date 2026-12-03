@@ -35,7 +35,8 @@ const { values: o, positionals: pos } = parseArgs({
     question: { type: 'string' }, pasted: { type: 'string' }, page: { type: 'string' }, answer: { type: 'string' }, wrong: { type: 'string' }, rule: { type: 'string' }, role: { type: 'string' },
     section: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' }, test: { type: 'string' }, expect: { type: 'string' }, exclude: { type: 'string' },
     reason: { type: 'string' }, post: { type: 'boolean' }, format: { type: 'string' }, out: { type: 'string' }, port: { type: 'string' },
-    date: { type: 'string' }, 'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    date: { type: 'string' }, 'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' },
+    check: { type: 'string' }, golden: { type: 'string' }, 'test-file': { type: 'string' }, code: { type: 'boolean' }, junit: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   },
 });
 const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : undefined);
@@ -94,7 +95,7 @@ ${c.hi('Start')}
   new <starter>            Hatch a starter: short interview, visible blanks, seeded guard tests, signed 0.1.0
 ${c.hi('Every day')}
   check [skill]            Free check-up: passwords, personal data, versions, owner
-  test [skill] [--out f.md] Run guard tests on every configured model (your keys)
+  test [skill] [--out f.md] [--junit f.xml] Run guard tests on every configured model (your keys)
   test <skill> --emit-prompts f.yaml   Write the questions for answering elsewhere (no keys)
   test <skill> --emit-prompts dir/     The same, one file per test (answers saved as test-NN.answer.md)
   test <skill> --answers f.yaml|dir/   Grade those answers, rubric verdicts included
@@ -113,6 +114,7 @@ ${c.hi('Corrections')}
   correct <skill> --question "…" --wrong "…" [--rule "…"] [--role Growth]
   inbox                    Open corrections, grouped when they look like the same problem
   approve <COR…> --section <id> [--old "…"] --new "…" --test "question" --expect "a|b;c"
+           or, for code and config skills: --test-file input.sql --check <name> | --golden <file> [--code]
   decline <COR> --reason "…"
   digest [--post]          Monday digest (posts to SKILL_MONSTER_CHAT_WEBHOOK with --post)
 ${c.hi('Licence and pilot')} ${c.dim('(checked offline; nothing is sent anywhere)')}
@@ -127,7 +129,7 @@ ${c.hi('Surfaces')}
 
 Flags: --offline skips model calls · --yes accepts defaults · NO_COLOR=1 for plain output`;
 
-/** The paid edition's commands, when @skill-monster/enterprise is installed. Never fatal. */
+/** The paid edition's commands, when @reborn-industries/skill-monster-enterprise is installed. Never fatal. */
 async function extension(): Promise<Extension | undefined> {
   try { return await loadExtension([process.cwd()]); }
   catch (e) { console.error(warn(`Paid edition not loaded: ${(e as Error).message}`)); return undefined; }
@@ -244,6 +246,7 @@ async function main() {
   }
 
   if (cmd === 'test') {
+    const junitRows: Parameters<typeof junit>[0] = [];
     const md: string[] = ['### 👾 Skill Monster works-on check', '', '| Skill | Model | Status | Tests | Failing |', '|---|---|---|---|---|'];
     for (const n of pos[0] ? [pos[0]] : ws.listSkills()) {
       const meta = loadSkill(ws, n);
@@ -255,8 +258,10 @@ async function main() {
       for (const r of results) for (const x of r.outcomes.filter(x => !x.pass)) console.log(fail(`${r.model} ${x.id}: ${x.reason}`));
       for (const r of results.filter(r => r.note)) console.log(c.dim(`  ${r.model}: ${r.note}`));
       if (results.some(r => r.failed.length)) process.exitCode = 1;
+      junitRows.push({ skill: n, version: meta.version, results });
       for (const r of results) md.push(`| ${n} ${meta.version} | ${r.model} | ${r.skipped ? 'not run' : r.failed.length ? '✗ sick' : '✓ guarding'} | ${r.skipped ? '–' : `${r.pass} / ${r.total}`} | ${r.skipped ? r.skipped.replace(/^skipped: /, '') : r.failed.join(', ') || '–'} |`);
     }
+    if (str('junit')) fs.writeFileSync(str('junit')!, junit(junitRows));
     if (str('out')) {
       md.push('', '_A model that fails stays on its last passing version. Nothing was sent anywhere except to your own model providers._');
       fs.writeFileSync(str('out')!, md.join('\n') + '\n');
@@ -438,10 +443,11 @@ async function main() {
   }
 
   if (cmd === 'approve') {
-    if (!pos.length || !str('section') || !str('new') || !str('test') || !str('expect')) throw new Error('skill-monster approve <COR…> --section <id> [--old "…"] --new "…" --test "question" --expect "a|b;c" [--exclude "x;y"]');
-    const include = str('expect')!.split(';').map(g => g.split('|').map(s => s.trim()).filter(Boolean)).filter(g => g.length);
+    if (!pos.length || !str('section') || !str('new') || !(str('test') || str('test-file')) || !(str('expect') || str('check') || str('golden'))) throw new Error('skill-monster approve <COR…> --section <id> [--old "…"] --new "…" --test "question" | --test-file <file> --expect "a|b;c" [--exclude "x;y"] | --check <name> | --golden <file> [--code]');
+    const include = (str('expect') ?? '').split(';').map(g => g.split('|').map(s => s.trim()).filter(Boolean)).filter(g => g.length);
+    const question = str('test') ?? fs.readFileSync(str('test-file')!, 'utf8');
     const stop = chew('Changing the rule, adding the guard test, testing on every model');
-    const out = await approve(ws, { ids: pos, section: str('section')!, old_text: str('old'), new_text: str('new')!, test: { question: str('test')!, include, exclude: str('exclude')?.split(';').map(s => s.trim()) }, curator: str('curator') ?? ws.config.curator, offline: !!o.offline });
+    const out = await approve(ws, { ids: pos, section: str('section')!, old_text: str('old'), new_text: str('new')!, test: { question, include, exclude: str('exclude')?.split(';').map(s => s.trim()), check: str('check'), golden: str('golden'), extract: o.code ? 'code' : undefined }, curator: str('curator') ?? ws.config.curator, offline: !!o.offline });
     stop();
     console.log(worksOnTable(out.results, out.record.version));
     console.log(ok(c.hi(`${out.record.skill} ${out.record.version} signed and released.`)) + c.dim(' The monster ate the old rule.'));
@@ -519,3 +525,15 @@ function parseStore(s: string) {
 
 main().catch(e => { console.error(bad(e.message ?? String(e))); process.exitCode = 1; });
 void getCorrection; void RECORDS_DIR;
+
+/** JUnit XML so CI dashboards (GitHub, GitLab, Jenkins) show each guard test on each model. */
+function junit(rows: { skill: string; version: string; results: ModelResult[] }[]) {
+  const x = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const suites = rows.flatMap(({ skill, version, results }) => results.map(r => {
+    const name = `${skill} ${version} on ${r.model}`;
+    if (r.skipped) return `  <testsuite name="${x(name)}" tests="1" skipped="1"><testcase classname="${x(skill)}" name="${x(r.model)}"><skipped message="${x(r.skipped)}"/></testcase></testsuite>`;
+    const cases = r.outcomes.map(t => `    <testcase classname="${x(`${skill}.${r.model}`)}" name="${x(t.id)}">${t.pass ? '' : `<failure message="${x(t.reason)}"/>`}</testcase>`);
+    return `  <testsuite name="${x(name)}" tests="${r.total}" failures="${r.total - r.pass}">\n${cases.join('\n')}\n  </testsuite>`;
+  }));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites name="skill-monster">\n${suites.join('\n')}\n</testsuites>\n`;
+}

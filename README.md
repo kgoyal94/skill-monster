@@ -137,6 +137,10 @@ Share the Notion root page with your integration (••• → Connections). Sk
 
 No token for your wiki, or an agent that can't reach the wiki's API? Use any store (a `folder` works well) and mirror it yourself: `skill-monster read <skill> --dir mirror` writes one Markdown file per section plus page titles, an agent with a Notion or Confluence connector copies them across, and `skill-monster write <skill> --dir mirror` brings edits back. For Confluence add `--wiki confluence`: page titles become unique in the space, and a `confluence/` folder holds each section in storage format (XHTML) for connectors that only take that. Storage format saved back into the `.md` files is converted to Markdown, and unchanged pages are not counted as edits.
 
+## Skills that write code or config
+
+A skill that translates SQL, writes config or generates migration steps can be tested on the code, not the wording. A guard test can load its input from a file (`question_file`), grade only the code block (`extract: code`), compare it with a known-good file (`golden`), and run your own validator (`check`, a program you name under `checks:` in `skill-monster.yaml`). The input that went wrong becomes the test when you approve the fix: `approve COR-014 --section functions --new "…" --test-file input.sql --code --check parses`. `test --junit guard-tests.xml` writes a report your CI shows next to your other tests. See [docs/CODE-SKILLS.md](docs/CODE-SKILLS.md).
+
 ## Report a run
 
 `skill-monster report --out report.md` writes counts only: sections, blanks, tests, releases and pass rates per model. It never includes skill content, questions, answers, names or page ids, so you can share it outside the company.

@@ -85,7 +85,7 @@ export interface ApproveInput {
   section: string;
   old_text?: string;
   new_text: string;
-  test: { question: string; include: string[][]; exclude?: string[]; rubric?: string };
+  test: { question: string; include: string[][]; exclude?: string[]; rubric?: string; check?: string; golden?: string; extract?: 'code' };
   curator: string;
   bump?: 'patch' | 'minor';
   offline?: boolean;
@@ -99,13 +99,19 @@ export interface ApproveInput {
 export async function approve(ws: Workspace, input: ApproveInput): Promise<ReleaseOutcome & { receipts: Receipt[] }> {
   const cors = input.ids.map(id => getCorrection(ws, id));
   const skill = cors[0].skill;
+  if (!input.test.include.length && !input.test.check && !input.test.golden && !input.test.rubric) throw new Error('The new guard test needs something to check: expected phrases, a check, a golden file or a rubric.');
+  if (input.test.check && !ws.config.checks?.[input.test.check]) throw new Error(`No check called "${input.test.check}" under checks: in skill-monster.yaml.`);
+  if (input.test.golden && !fs.existsSync(path.join(ws.skillDir(skill), 'tests', input.test.golden))) throw new Error(`Put the golden file in skills/${skill}/tests/${input.test.golden} first.`);
   if (cors.some(c => c.skill !== skill)) throw new Error('All corrections in one approval must be for the same skill.');
   const meta = loadSkill(ws, skill);
   if (!meta.sections.includes(input.section)) throw new Error(`Section "${input.section}" is not in ${skill}.`);
   await openStore(ws).applyChange(meta, input.section, input.old_text ?? '', input.new_text);
   const test: GuardTest = {
     id: nextTestId(ws, skill), question: input.test.question,
-    expect: { include: input.test.include, exclude: input.test.exclude, rubric: input.test.rubric },
+    expect: Object.fromEntries(Object.entries({
+      include: input.test.include.length ? input.test.include : undefined, exclude: input.test.exclude, rubric: input.test.rubric,
+      extract: input.test.extract, golden: input.test.golden, check: input.test.check,
+    }).filter(([, v]) => v !== undefined)) as GuardTest['expect'],
     added_from: cors.map(c => c.id).join(', '), verified_on: nowIso().slice(0, 10),
   };
   saveTest(ws, skill, test);

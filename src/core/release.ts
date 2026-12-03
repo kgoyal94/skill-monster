@@ -6,7 +6,7 @@ import type { ModelResult, ReleaseRecord, SkillMeta } from './types.js';
 import { nowIso, readJson, writeJson, type Workspace } from './workspace.js';
 import { compareVersions, loadSkill, loadTests, readContent, renderBundle, saveSkill, trustFooterInstruction } from './skill.js';
 import { checkSkill, type Finding } from './checkup.js';
-import { runTests } from './guard.js';
+import { runTests, type GradeContext } from './guard.js';
 import { gradeAnswers } from './external.js';
 import { sha256, signRecord, verifyRecord } from './sign.js';
 import { openStore } from '../stores/index.js';
@@ -54,7 +54,7 @@ export async function testSkill(ws: Workspace, meta: SkillMeta, opts: { offline?
     if (m.provider === 'answers') { results.push({ model: m.name, provider: m.provider, pass: 0, total: tests.length, failed: [], outcomes: [], skipped: 'skipped: needs an answers file (test --emit-prompts, then --answers)' }); continue; }
     if (opts.offline && m.provider !== 'offline') { results.push({ model: m.name, provider: m.provider, pass: 0, total: tests.length, failed: [], outcomes: [], skipped: 'skipped: offline run' }); continue; }
     opts.onProgress?.(`Testing on ${m.name}…`);
-    results.push(await runTests(bundle, trustFooterInstruction(meta), tests, m));
+    results.push(await runTests(bundle, trustFooterInstruction(meta), tests, m, { grade: gradeContext(ws, meta.name) }));
   }
   return { results, bundle, entry, sections, tests };
 }
@@ -167,3 +167,5 @@ function gitTag(ws: Workspace, tag: string, msg: string): GitOutcome {
     return { done: false, note: `Couldn't commit or tag the release (${err}). The signed record in the folder is complete.` };
   }
 }
+
+export const gradeContext = (ws: Workspace, skill: string): GradeContext => ({ checks: ws.config.checks, cwd: ws.root, skill });

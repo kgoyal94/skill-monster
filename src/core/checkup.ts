@@ -23,6 +23,9 @@ export async function checkSkill(ws: Workspace, name: string): Promise<Finding[]
   const tests = loadTests(ws, name);
   if (tests.length === 0) out.push({ level: 'warn', message: `${name} has no guard tests yet. Add at least one so mistakes can't come back.` });
   for (const t of tests) for (const f of findSensitive(JSON.stringify(t))) out.push({ level: 'block', message: `${aOrAn(f.kind)} ${f.kind} in tests/${t.id}.yaml. Guard tests use made-up values only.` });
+  for (const t of tests.filter(t => t.expect?.check)) {
+    if (!ws.config.checks?.[t.expect.check!]?.length) out.push({ level: 'block', message: `tests/${t.id}.yaml uses check "${t.expect.check}", which is not listed under checks: in skill-monster.yaml.` });
+  }
   const blanks = findBlanks(sections);
   for (const t of tests.filter(t => t.blank)) {
     const topic = t.blank!.toLowerCase();
