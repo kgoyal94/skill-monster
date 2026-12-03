@@ -430,66 +430,93 @@ Gemini   <span class="t-b">✗ SICK</span>       4 / 5   held · test-02
 }
 
 function itReview() {
+  const src = config.repoPublic
+    ? `<a href="${esc(config.repoUrl)}">${esc(config.repoUrl.replace(/^https:\/\//, ''))}</a>, and the published package is <a href="https://www.npmjs.com/package/skill-monster">skill-monster on npm</a>`
+    : 'Shared with you as a packed file while the repo is private';
   const body = `
 <section class="web-band">
 <div class="web-in stack-md">
 <div class="web-title-rule">
-<span class="px-label px-pill">IT SHEET</span>
+<span class="px-label px-pill">FOR IT AND SECURITY</span>
 <h1 class="brand-h1">Does this need an IT review?</h1>
-<p class="brand-lead">Short answer: usually not. Skill Monster is a command-line tool and a local web page. It runs on your machines, with your keys, and has no server of its own. Forward this page to your IT or security team.</p>
-</div>
-<div class="callout callout-warn">
-<span class="dot dot-warn mt-sm"></span>
-<div><strong>No SOC 2, because there's no service to certify.</strong> Everything runs on your laptop, in your CI or in a container you host, under Apache-2.0. The only thing that would ever be hosted by us is optional public skill pages, and those aren't live yet.</div>
+<p class="brand-lead">Probably not a long one. Skill Monster is a free, open-source command-line tool, like <span class="mono">git</span>. It runs on your own computer, has no account and no server, and sends nothing to us. Everything a reviewer needs is on this page.</p>
 </div>
 
-<div>
-<div class="section-label">Where it runs</div>
+<div class="it-sec">
+<h2 class="web-sec-h">The short version</h2>
+<dl class="it-facts">
+<div><dt>What it is</dt><dd>A Node.js command-line tool plus a small web page that opens on your own computer. It keeps your team's AI skills as plain files and tests them before release.</dd></div>
+<div><dt>Where it runs</dt><dd>On your laptop. Teams can also run it in their own CI or on a server they host.</dd></div>
+<div><dt>What it sends to us</dt><dd><strong>Nothing.</strong> No telemetry, no analytics, no sign-up. There's no Skill Monster server for it to talk to.</dd></div>
+<div><dt>What leaves your computer</dt><dd><strong>Nothing by default.</strong> Only the connections you switch on, listed below, and each one goes to a service you already use.</dd></div>
+<div><dt>Credentials it needs</dt><dd><strong>None to install or run.</strong> Model API keys are optional. Without them, tests can run through an assistant you're already signed in to, or you paste the prompts into your approved assistant yourself. Keys are read from environment variables and never saved.</dd></div>
+<div><dt>Where your data lives</dt><dd>As plain files in your own folder or repo, which you can read, review and delete with the tools you already have.</dd></div>
+<div><dt>Licence and cost</dt><dd>Apache-2.0. Free, with no licence key.</dd></div>
+<div><dt>Source code</dt><dd>${src}. It has three dependencies: <span class="mono">@modelcontextprotocol/sdk</span>, <span class="mono">yaml</span> and <span class="mono">zod</span>.</dd></div>
+<div><dt>Certifications</dt><dd>No SOC 2, because there's no hosted service to certify.</dd></div>
+</dl>
+</div>
+
+<div class="it-sec">
+<h2 class="web-sec-h">What can leave your computer, and when</h2>
+<p class="web-sec-lead">Each of these is off until someone sets it up. Nothing else makes a network call.</p>
 <div class="table-box-brutal">
 <table class="resp-table">
-<thead><tr><th>Setup</th><th>What's installed</th><th>What it touches</th><th>Where data goes</th><th>IT review needed</th></tr></thead>
+<thead><tr><th>Only if you</th><th>It connects to</th><th>Using</th></tr></thead>
 <tbody>
-<tr><td data-label="Setup"><strong>0 · One laptop</strong></td><td data-label="What's installed">CLI and the Desk (<span class="mono">127.0.0.1:4747</span>)</td><td data-label="What it touches">One local folder</td><td data-label="Where data goes">Stays on the laptop, plus the model APIs you list</td><td data-label="IT review needed"><span class="stamp stamp-ok">None (local tool)</span></td></tr>
-<tr><td data-label="Setup"><strong>1 · Team repo + CI</strong></td><td data-label="What's installed">MCP connector, plus a CI workflow in your repo</td><td data-label="What it touches">Your Git repo and your existing assistants</td><td data-label="Where data goes">Your Git host and your model providers only</td><td data-label="IT review needed"><span class="stamp stamp-ok">Uses existing tools</span></td></tr>
-<tr><td data-label="Setup"><strong>2 · Company server</strong></td><td data-label="What's installed">The Desk in a container you host, behind your SSO proxy</td><td data-label="What it touches">Git repos, your sign-in proxy, a chat webhook</td><td data-label="Where data goes">Your own network</td><td data-label="IT review needed"><span class="stamp stamp-warn">Standard internal deploy</span></td></tr>
-<tr><td data-label="Setup"><strong>3 · Public pages</strong></td><td data-label="What's installed">Opt-in publishing to <span class="mono">skillmonster.ai</span></td><td data-label="What it touches">Only skills you explicitly publish</td><td data-label="Where data goes">The public web</td><td data-label="IT review needed"><span class="stamp stamp-fail">Vendor review · not live yet</span></td></tr>
+<tr><td data-label="Only if you"><strong>Test skills with model API keys</strong></td><td data-label="It connects to">The model providers you list, such as Anthropic, OpenAI or Google</td><td data-label="Using">Your own API keys</td></tr>
+<tr><td data-label="Only if you"><strong>Test skills through an assistant you already use</strong></td><td data-label="It connects to">Nothing itself. It hands the prompt to that program, for example Claude Code, which works as it always does</td><td data-label="Using">The login you already have</td></tr>
+<tr><td data-label="Only if you"><strong>Keep skills in Notion, Airtable or Confluence</strong></td><td data-label="It connects to">Your own workspace</td><td data-label="Using">Your own access token</td></tr>
+<tr><td data-label="Only if you"><strong>Post a digest to team chat</strong></td><td data-label="It connects to">The webhook address you give it</td><td data-label="Using">That webhook</td></tr>
+<tr><td data-label="Only if you"><strong>Run the Slack app</strong></td><td data-label="It connects to">Slack, outbound only. No public address or firewall change</td><td data-label="Using">An app you create in your own Slack workspace</td></tr>
 </tbody>
 </table>
 </div>
+<p class="sm-txt muted mt-sm">Installing it downloads the package from npm, like any other npm package. The Desk has a usage-count switch that's off by default, and version ${esc(VERSION)} sends nothing even when it's on.</p>
 </div>
 
-<div>
-<div class="section-label">Every network call it can make</div>
-<div class="table-box-brutal">
-<table class="resp-table">
-<thead><tr><th>Call</th><th>When</th><th>Where to</th></tr></thead>
-<tbody>
-<tr><td data-label="Call"><strong>Model provider API</strong></td><td data-label="When" class="mono">test · release · approve</td><td data-label="Where to">Only the providers listed in <span class="mono">skill-monster.yaml</span>, with keys from your environment variables</td></tr>
-<tr><td data-label="Call"><strong>A local program you name</strong></td><td data-label="When" class="mono">test · release · approve</td><td data-label="Where to">Whatever that program calls, for example Claude Code with your existing login. The skill is passed in a temporary file that's deleted afterwards</td></tr>
-<tr><td data-label="Call"><strong>Notion or Airtable API</strong></td><td data-label="When">Only if you pick that store</td><td data-label="Where to">Your workspace, with your token</td></tr>
-<tr><td data-label="Call"><strong>Chat webhook</strong></td><td data-label="When" class="mono">digest --post</td><td data-label="Where to">The URL in <span class="mono">SKILL_MONSTER_CHAT_WEBHOOK</span></td></tr>
-</tbody>
-</table>
-</div>
-<p class="sm-txt muted mt-sm">That's the complete list. There's no telemetry. The monthly-count switch in the Desk is off by default, and version ${esc(VERSION)} sends nothing even when it's on.</p>
-</div>
-
+<div class="it-sec">
+<h2 class="web-sec-h">Built-in safeguards</h2>
 <div class="spec-grid it-grid">
 <div class="spec-item">
-<span class="spec-num">DATA</span>
-<strong>Scrubbed before it's written</strong>
-<p>Corrections lose passwords, API keys, tokens, private keys, emails, phone numbers, card numbers, money amounts, record counts and any names you list. The person filing one sees exactly what will be written first. Everything is plain files in your repo or folder.</p>
+<span class="spec-num">PRIVACY</span>
+<strong>Sensitive details are removed first</strong>
+<p>When someone reports a wrong answer, passwords, keys, tokens, emails, phone numbers, card numbers, money amounts and any names you list are removed before it's saved. They see exactly what will be saved.</p>
 </div>
 <div class="spec-item">
 <span class="spec-num">INTEGRITY</span>
-<strong>Signed releases</strong>
-<p>Every release is signed with Ed25519 and stores a SHA-256 hash of every file. <span class="mono">skill-monster verify</span> checks both. The private key stays on your machine or in a CI secret. The check-up blocks a release that contains a secret or personal data.</p>
+<strong>Every release is signed</strong>
+<p>Releases are signed (Ed25519) and fingerprinted file by file, and <span class="mono">skill-monster verify</span> checks both. A release that contains a secret or personal data is blocked.</p>
 </div>
 <div class="spec-item">
 <span class="spec-num">THE DESK</span>
-<strong>Local by default</strong>
-<p>Listens on <span class="mono">127.0.0.1</span> only. Write requests need a custom header and the same origin. It sends a strict Content-Security-Policy, with no inline scripts or styles. Behind a proxy, the user comes from <span class="mono">X-Forwarded-User</span>.</p>
+<strong>The web page stays on your computer</strong>
+<p>It only accepts connections from the same computer (<span class="mono">127.0.0.1</span>), refuses changes sent from other websites, and loads no outside scripts, fonts or trackers.</p>
 </div>
+</div>
+</div>
+
+<div class="it-sec">
+<h2 class="web-sec-h">If your team wants to share it</h2>
+<div class="table-box-brutal">
+<table class="resp-table">
+<thead><tr><th>Setup</th><th>What a reviewer looks at</th></tr></thead>
+<tbody>
+<tr><td data-label="Setup"><strong>One person on a laptop</strong></td><td data-label="What a reviewer looks at">A local developer tool. Nothing new to approve beyond what's above.</td></tr>
+<tr><td data-label="Setup"><strong>A shared Git repo</strong></td><td data-label="What a reviewer looks at">Skills are files in your existing repo, and an optional check runs in your existing CI. No new vendor.</td></tr>
+<tr><td data-label="Setup"><strong>A server you host</strong></td><td data-label="What a reviewer looks at">A normal internal deploy: the Desk in your own container, behind your own sign-in.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="it-sec">
+<h2 class="web-sec-h">How to remove it</h2>
+<ol class="install-steps">
+<li><strong>Remove the tool.</strong>Only needed if it was installed globally. With <span class="mono">npx</span>, there's nothing installed to remove.<pre class="mono mono-box">npm uninstall -g skill-monster</pre></li>
+<li><strong>Remove it from your assistant.</strong>Only needed if you added it.<pre class="mono mono-box">claude mcp remove skill-monster</pre></li>
+<li><strong>Delete its files.</strong> In your folder or repo: <span class="mono">skill-monster.yaml</span>, <span class="mono">skills/</span> and <span class="mono">.skill-monster/</span>. On your computer: <span class="mono">~/.config/skill-monster/</span>, which holds the signing key.</li>
+</ol>
 </div>
 
 <div class="share-line">
@@ -498,7 +525,7 @@ function itReview() {
 </div>
 </div>
 </section>`;
-  return layout({ path: '/it-review/', title: 'Does this need an IT review?', description: 'Skill Monster runs on your machines with your keys and has no server of its own. Every network call it can make, how data is scrubbed, and how releases are signed.', body, note: 'Apache-2.0 · No telemetry' });
+  return layout({ path: '/it-review/', title: 'Does this need an IT review?', description: 'Skill Monster is a free, open-source command-line tool that runs on your own computer. No account, no server, nothing sent to us. What can leave your computer, what credentials it needs, and how to remove it.', body, note: 'Apache-2.0 · No telemetry' });
 }
 
 function install() {
