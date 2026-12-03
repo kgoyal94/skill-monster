@@ -185,10 +185,10 @@ const ALTS = [
 // [criterion, short label, vendor, wiki, diy, manual, skill monster, note]; first char of a cell: + ok, ~ warn, x fail
 const CMP = [
   ['Works on every model your company uses', 'Models', 'xOne vendor', '~If pasted', '~Manual copy', '~Slowly', '+Checks every model', '(a model that fails waits)'],
-  ['Colleagues can report a wrong answer from chat', 'Chat fix', 'xNo', 'xNo', 'xEngineers only', '~Ad-hoc DMs', '+1 message, scrubbed'],
-  ['An owner reviews every change', 'Review', 'xNo', '~Sometimes', '+Via PRs', '+Yes', '+Plain diff in Desk'],
+  ['Colleagues can report a wrong answer from chat', 'Report from chat', 'xNo', 'xNo', 'xEngineers only', '~Ad-hoc DMs', '+One message, personal data removed'],
+  ['An owner reviews every change', 'Review', 'xNo', '~Sometimes', '+Via PRs', '+Yes', '+Owner sees the change in plain words'],
   ["The mistake gets a test so it can't come back", 'Test', 'xNo', 'xNo', 'xRarely', 'xNo', '+Guard test on every fix'],
-  ['You can see who has the latest version', 'Versions', '~Admin only', 'xUnknown', 'xLocal only', 'xUnknown', '+Rollout per model'],
+  ['You can see who has the latest version', 'Who has the latest', '~Admin only', 'xUnknown', 'xLocal only', 'xUnknown', '+Shown per model'],
   ['Runs inside your company, with no new vendor to approve', 'No new vendor', '~Tied to vendor', '+Existing tool', '+Your repo', '+Internal', '+Local tool, IT can read it all'],
 ];
 const stamp = c => ({ '+': '<span class="stamp stamp-ok">✓ ', '~': '<span class="stamp stamp-warn">~ ', x: '<span class="stamp stamp-fail">✗ ' })[c[0]] + c.slice(1) + '</span>';
@@ -382,6 +382,7 @@ function landing() {
 <a class="brutal-btn" href="#what-it-takes">See what it takes</a>
 <a class="brutal-btn brutal-btn-sec" href="/install/">Try it in 5 minutes →</a>
 </div>
+<p class="sponsor-ask"><strong>Sponsoring this?</strong> One owner, one topic, two weeks. Then read the report. <a href="#role-sponsor" data-tab-go="role-sponsor">What to ask for →</a></p>
 <div class="hero-facts">
 <span>✓ Free and open source</span><span>✓ Runs inside your company</span><span>✓ No new vendor</span><span>✓ Works with Claude, ChatGPT, Gemini and more</span>
 </div>
@@ -414,7 +415,7 @@ function landing() {
 <span class="px-label px-pill">NEW TO SKILLS?</span>
 <h2 id="skill-h" class="web-sec-h mt-sm">A skill is onboarding docs for AI.</h2>
 <p class="web-sec-lead">A skill is a short written brief that teaches an AI assistant how your company does one thing. The assistant reads it before it answers.</p>
-<p class="sm-txt">Skills became an <a href="${SRC.standard}">open standard</a> in late 2025, so one skill now works in Claude, ChatGPT, Codex, GitHub Copilot, Cursor, Gemini CLI and dozens of other tools. Teams are writing them fast.</p>
+<p class="sm-txt">Skills became an <a href="${SRC.standard}">open standard</a> in late 2025, so one skill works across Claude, OpenAI's Codex, GitHub Copilot, Cursor, Gemini CLI and more. Teams are writing them fast.</p>
 <p class="sm-txt">Like onboarding docs, skills go stale, get copied and start to contradict each other, unless someone owns them. Unlike onboarding docs, an AI never says "I'm not sure this is still right."</p>
 </div>
 <figure class="skill-fig" aria-label="An example skill and the answer it produces">

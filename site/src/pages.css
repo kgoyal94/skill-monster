@@ -151,3 +151,5 @@
   .tab-btn{flex:1 1 40%;border-bottom:2px solid var(--web-border)}
   .tab-btn:nth-child(2n){border-right:0}
 }
+.sponsor-ask{margin:14px 0 0;font-size:var(--fs-md);color:var(--text-2);padding-left:10px;border-left:4px solid var(--monster)}
+@media (max-width:600px){.tab-panel .mono-box{white-space:pre-wrap;word-break:break-all}}
