@@ -19,6 +19,7 @@ import { parseConfluenceLink } from '../stores/confluence.js';
 import { activateLicense, licenseStatus, editionName, LICENSE_FILE } from '../core/license.js';
 import { privacyWarning } from '../core/privacy.js';
 import { buildPilotReport, pilotMarkdown, DEFAULT_CRITERIA } from '../core/pilot.js';
+import { loadExtension, type Extension } from '../core/extension.js';
 import type { ModelResult, ReleaseRecord } from '../core/types.js';
 
 import { VERSION, versionLine } from '../core/version.js';
@@ -131,8 +132,19 @@ ${c.hi('Surfaces')}
 
 Flags: --offline skips model calls · --yes accepts defaults · NO_COLOR=1 for plain output`;
 
+/** The paid edition's commands, when @skill-monster/enterprise is installed. Never fatal. */
+async function extension(): Promise<Extension | undefined> {
+  try { return await loadExtension([process.cwd()]); }
+  catch (e) { console.error(warn(`Paid edition not loaded: ${(e as Error).message}`)); return undefined; }
+}
+
+function extensionHelp(ext?: Extension) {
+  if (!ext) return `\n${c.hi('Paid edition')} ${c.dim('(not installed)')}\n  ${c.dim('Smart sorting of corrections, Microsoft Teams app, quarterly reports: skillmonster.ai/pricing')}`;
+  return `\n${c.hi('Paid edition')} ${c.dim(`(${ext.name} ${ext.version})`)}\n${Object.values(ext.commands).map(x => `  ${x.help}`).join('\n')}`;
+}
+
 async function main() {
-  if (!cmd || cmd === 'help' || o.help || cmd === '--help' || cmd === '-h') { console.log(HELP); return; }
+  if (!cmd || cmd === 'help' || o.help || cmd === '--help' || cmd === '-h') { console.log(HELP + extensionHelp(await extension())); return; }
   if (cmd === '--version' || cmd === '-v') { console.log(versionLine()); return; }
 
   if (cmd === 'init') {
@@ -484,6 +496,10 @@ async function main() {
     await runMcp(ws);
     return;
   }
+
+  const ext = await extension();
+  const xc = ext?.commands[cmd];
+  if (xc) { await xc.run({ workspace: () => ws, args: argv.slice(1), coreVersion: VERSION }); return; }
 
   console.log(bad(`Unknown command "${cmd}".`) + c.dim(' Run skill-monster help.'));
   process.exitCode = 1;
