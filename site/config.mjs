@@ -15,6 +15,10 @@ export default {
   // Where pilot and pricing requests go. Needs Cloudflare Email Routing (or a mailbox) for this address.
   contactEmail: 'pilot@skillmonster.ai',
 
+  // Illustrative pattern pages (src/v5/pattern-*.html), e.g. the AI-run data migration use case.
+  // Off until each story is cleared to publish. Off also hides that use case on the home page and /use-cases/.
+  patterns: false,
+
   // List prices, in US dollars. Pages show these; the tooltip on each price shows the other currencies.
   // Change a price here and every page, meta description and tooltip follows.
   prices: { team: 10000, enterprise: 25000, sprint: 7000 },

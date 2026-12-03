@@ -1,0 +1,108 @@
+<!-- /use-cases/: where a company's AI is confidently wrong, who owns the truth, what it costs. Rows and cards come from USE_CASES in build.mjs. -->
+  <section class="web-band hero-band" aria-labelledby="uc-h1">
+    <div class="web-in">
+      <div class="uc-hero-grid">
+        <div>
+          <div class="pilot-title-lock">
+            <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+            <span class="px-label px-pill px-pill-ink">Use cases</span>
+          </div>
+          <h1 id="uc-h1" class="hero-h1">Where your AI is confidently wrong today.</h1>
+          <p class="hero-lead">Pick one or two for a free 60-day pilot. The first is live in week 1.</p>
+          <div class="hero-cta-row">
+            <a class="brutal-btn" href="#start">Start free pilot</a>
+          </div>
+        </div>
+        <div class="bite-wrap">
+          <div class="uc-hero-viz bite-corner" aria-label="Sample wrong answers eaten by Skill Monster">
+            <div class="uc-viz-bar">
+              <span class="px-label t-monster">{{UC_COUNT}} USE CASES</span>
+              <span class="px-label">SAMPLE</span>
+            </div>
+            <div class="uc-viz-body">
+              <div class="uc-viz-row">
+                <div class="uc-viz-row-text">
+                  <s class="strike-bite">"Active users: 48,200"</s>
+                  <span class="uc-viz-row-sub">Flagged by staff</span>
+                </div>
+                <span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+              </div>
+              <div class="uc-viz-row">
+                <div class="uc-viz-row-text">
+                  <s class="strike-bite">"Pro is $49 a seat."</s>
+                  <span class="uc-viz-row-sub">Owner approved</span>
+                </div>
+                <span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-chewing"/></svg></span>
+              </div>
+              <div class="uc-viz-row">
+                <div class="uc-viz-row-text">
+                  <s class="strike-bite">"Use the v1 payments client."</s>
+                  <span class="uc-viz-row-sub">Tested on every model</span>
+                </div>
+                <span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-full"/></svg></span>
+              </div>
+            </div>
+            <div class="uc-viz-foot">
+              <span>Fixed once, for every model</span>
+              <span aria-hidden="true">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt" id="answers" aria-labelledby="uc-g1-h2">
+    <div class="web-in">
+      <div class="uc-group-head">
+        <div>
+          <div class="uc-pill-row">
+            <span class="px-label px-pill">01 · Answers people ask</span>
+            <span class="px-label t-dim">Sample numbers</span>
+          </div>
+          <h2 id="uc-g1-h2" class="sec-h2">Answers for staff and customers.</h2>
+        </div>
+        <span class="stamp-starter">Ready-made starter included</span>
+      </div>
+      <div class="uc-ledger" role="list">
+        <div class="uc-ledger-head" aria-hidden="true">
+          <span>Use case</span>
+          <span>Wrong answer</span>
+          <span>Owner &amp; cost</span>
+          <span class="ta-r">Details</span>
+        </div>
+{{UC_ROWS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band uc-agents-band" id="agents" aria-labelledby="uc-g2-h2">
+    <div class="web-in">
+      <div class="uc-group-head">
+        <div>
+          <div class="uc-pill-row">
+            <span class="px-label px-pill px-pill-ink">02 · Work AI agents do</span>
+            <span class="px-label t-dim">Illustrative</span>
+          </div>
+          <h2 id="uc-g2-h2" class="sec-h2">Agents following a rulebook.</h2>
+        </div>
+      </div>
+      <div class="uc-agents-stack">
+{{UC_AGENTS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt web-band-compact" aria-labelledby="uc-pilot-h2">
+    <div class="web-in">
+      <div class="pilot-banner">
+        <div class="pilot-banner-copy">
+          <span class="px-label px-pill px-pill-monster">Free pilot</span>
+          <strong id="uc-pilot-h2">Start with one or two use cases.</strong>
+          <p>60 days free, criteria and price agreed on day 0.</p>
+        </div>
+        <a class="brutal-btn" href="#start">Start free pilot</a>
+      </div>
+      <p class="uc-hub-eng">Skill owner or engineer? <a href="/starters/">See every starter's sections, interview and tests →</a></p>
+    </div>
+  </section>
