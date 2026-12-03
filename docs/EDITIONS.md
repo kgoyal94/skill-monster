@@ -48,3 +48,13 @@ Some paid features are still being built. Ask what is ready today before you sig
 5. On day 60, if the criteria are met, the order form you signed at the start takes effect unless you cancel in writing. If they are not met, we extend once by 30 days or part ways. Either way you keep everything you built.
 
 Start a pilot: [skillmonster.ai/pilot](https://skillmonster.ai/pilot/).
+
+## Installing the paid edition
+
+The paid features ship as a separate package, `@skill-monster/enterprise`, which you get with your licence. Install it in the same folder as your workspace:
+
+```sh
+npm install skill-monster @skill-monster/enterprise
+```
+
+The `skill-monster` command finds it on its own and lists its commands under **Paid edition** in `skill-monster help`. Remove the package and the free core runs exactly as before.
