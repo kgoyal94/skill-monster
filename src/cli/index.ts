@@ -16,6 +16,9 @@ import { buildDigest, postDigest } from '../core/digest.js';
 import { exportSkill } from '../core/export.js';
 import { openStore } from '../stores/index.js';
 import { parseConfluenceLink } from '../stores/confluence.js';
+import { activateLicense, licenseStatus, editionName, LICENSE_FILE } from '../core/license.js';
+import { privacyWarning } from '../core/privacy.js';
+import { buildPilotReport, pilotMarkdown, DEFAULT_CRITERIA } from '../core/pilot.js';
 import type { ModelResult, ReleaseRecord } from '../core/types.js';
 
 import { VERSION, versionLine } from '../core/version.js';
@@ -31,7 +34,7 @@ const { values: o, positionals: pos } = parseArgs({
     question: { type: 'string' }, pasted: { type: 'string' }, page: { type: 'string' }, answer: { type: 'string' }, wrong: { type: 'string' }, rule: { type: 'string' }, role: { type: 'string' },
     section: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' }, test: { type: 'string' }, expect: { type: 'string' }, exclude: { type: 'string' },
     reason: { type: 'string' }, post: { type: 'boolean' }, format: { type: 'string' }, out: { type: 'string' }, port: { type: 'string' },
-    'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    date: { type: 'string' }, 'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   },
 });
 const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : undefined);
@@ -116,6 +119,11 @@ ${c.hi('Slack')} ${c.dim('(your own app, on your own server; nothing is sent to 
   slack check              Check tokens and slack: settings
   slack run [--offline]    Run the app (Socket Mode): flag wrong answers, receipts, digest, approvals
   slack note <skill> [--post]  Draft the release note; --post sends it to slack.release_channel or the webhook
+${c.hi('Licence and pilot')} ${c.dim('(checked offline; nothing is sent anywhere)')}
+  license status           Which edition this workspace runs: Community (free), Pilot, Team or Enterprise
+  license activate <key>   Check a licence key and save it to ${LICENSE_FILE} (or set SKILL_MONSTER_LICENSE)
+  pilot start [--date YYYY-MM-DD]  Record day 0 and the default success criteria in skill-monster.yaml
+  pilot report [--out f.md] [--json]  Measure the pilot against its agreed criteria (counts only)
 ${c.hi('Surfaces')}
   desk [--port 4747]       Open the Desk in your browser (runs on this machine)
   mcp                      Run the assistant connector (MCP, stdio)
@@ -269,7 +277,8 @@ async function main() {
 
   if (cmd === 'status') {
     const open = listCorrections(ws, 'open');
-    console.log(banner(VERSION, [c.dim(`${ws.config.org} · rung ${ws.config.rung} · store: ${openStore(ws).describe()}`)]));
+    console.log(banner(VERSION, [c.dim(`${ws.config.org} · ${editionName(licenseStatus(ws).edition)} edition · rung ${ws.config.rung} · store: ${openStore(ws).describe()}`)]));
+    const pw = privacyWarning(ws); if (pw) console.log(warn(pw));
     const rows: string[][] = [];
     for (const n of ws.listSkills()) {
       const m = loadSkill(ws, n); const rel = listReleases(ws, n)[0];
@@ -279,6 +288,53 @@ async function main() {
     }
     console.log(rows.length ? table(rows, ['SKILL', 'RELEASED', 'OWNER', 'OPEN', 'BLANKS']) : c.dim('No skills yet. Run skill-monster starters, then skill-monster new <starter>.'));
     return;
+  }
+
+  if (cmd === 'license') {
+    const sub = pos[0] ?? 'status';
+    if (sub === 'activate') {
+      const key = pos[1] ?? (str('file') ? fs.readFileSync(str('file')!, 'utf8') : undefined);
+      if (!key) throw new Error('skill-monster license activate <key>   (or --file key.txt)');
+      const p = activateLicense(ws, key);
+      console.log(ok(`${editionName(p.edition)} licence for ${p.org} activated, up to ${p.users} people, valid until ${p.expires}.`));
+      console.log(c.dim(`  Saved to ${LICENSE_FILE}. Checked on this machine; nothing was sent anywhere.`));
+      return;
+    }
+    if (sub === 'status') {
+      const st = licenseStatus(ws);
+      if (o.json) { console.log(JSON.stringify(st, null, 2)); return; }
+      console.log(st.valid ? ok(st.reason) : warn(st.reason));
+      if (st.edition === 'community') console.log(c.dim('  Everything in the open-source core keeps working. Pricing and pilots: https://skillmonster.ai/pricing/'));
+      else if ((st.days_left ?? 99) <= 14) console.log(warn(`Ends in ${st.days_left} days. After that the workspace runs as Community; nothing is locked or deleted.`));
+      const pw = privacyWarning(ws); if (pw) console.log(warn(pw));
+      return;
+    }
+    throw new Error('skill-monster license status|activate <key>');
+  }
+
+  if (cmd === 'pilot') {
+    const sub = pos[0] ?? 'report';
+    if (sub === 'start') {
+      const start = str('date') ?? new Date().toISOString().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) throw new Error('--date should look like 2026-12-07');
+      if (ws.config.pilot && !o.yes) throw new Error(`A pilot already started on ${ws.config.pilot.start}. Add --yes to start over.`);
+      ws.config.pilot = { start, days: 60, criteria: { ...DEFAULT_CRITERIA } };
+      ws.saveConfig();
+      console.log(ok(`Pilot day 0 is ${start}. Default success criteria written to skill-monster.yaml (pilot:).`));
+      console.log(c.dim('  Change them to match what you agreed in writing, and set audience: so "people reached" counts. Then run skill-monster pilot report.'));
+      return;
+    }
+    if (sub === 'report') {
+      const r = buildPilotReport(ws);
+      if (o.json) { console.log(JSON.stringify(r, null, 2)); return; }
+      const md = pilotMarkdown(r);
+      if (str('out')) { fs.writeFileSync(str('out')!, md); console.log(ok(`Wrote ${str('out')}`)); }
+      console.log(banner(VERSION, [`${c.hi('Pilot report')} ${c.dim(`${r.org} · day ${r.day} of ${r.days}`)}`]));
+      console.log(table(r.lines.map(l => [l.criterion, l.target, l.actual, l.met ? c.monster('✓ MET') : c.bite('NOT YET')]), ['CRITERION', 'TARGET', 'NOW', '']));
+      console.log(`\n  ${r.all_met ? ok(c.hi(`All ${r.total} criteria met.`)) : warn(`${r.met} of ${r.total} criteria met.`)}`);
+      return;
+    }
+    throw new Error('skill-monster pilot start|report');
   }
 
   if (cmd === 'read') {

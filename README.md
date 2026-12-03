@@ -2,7 +2,7 @@
 
 <h1 align="center">Skill Monster</h1>
 <p align="center"><b>Wrong answers have a natural predator.</b></p>
-<p align="center"><a href="https://skillmonster.ai">skillmonster.ai</a> · <code>npx skill-monster init</code> · Apache-2.0</p>
+<p align="center"><a href="https://skillmonster.ai">skillmonster.ai</a> · <code>npx skill-monster init</code> · Apache-2.0 core · <a href="docs/EDITIONS.md">Editions and pilots</a></p>
 
 Your team's AI assistants answer from shared "skills": metric definitions, refund rules, pricing, house rules. When an answer is wrong, the fix usually dies in a chat thread. Skill Monster catches it.
 
@@ -32,6 +32,10 @@ A model that fails a guard test stays on the last version that passed, so a fix 
 - **Signed releases.** Every release is signed with an Ed25519 key. The private half stays on your machine or in your CI secret.
 
 That means most teams can start without a security review. If yours needs one, [docs/SECURITY.md](docs/SECURITY.md) answers the usual questions.
+
+## Free core, paid edition
+
+The core in this repo is free and open source (Apache-2.0), and stays that way. Companies that roll Skill Monster out across teams can buy the paid edition: strict privacy mode for works councils and GDPR, pilot and quarterly reports, smart sorting of corrections, a Microsoft Teams app, support, and for Enterprise SSO, audit export, EU hosting and a DPA. It starts with a free 60-day pilot. See [docs/EDITIONS.md](docs/EDITIONS.md) and [skillmonster.ai/pricing](https://skillmonster.ai/pricing/).
 
 ## Start in two minutes
 

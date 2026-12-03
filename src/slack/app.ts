@@ -16,6 +16,8 @@ import { BlockedError, listReleases } from '../core/release.js';
 import type { SlackCall } from './api.js';
 import * as M from './messages.js';
 
+import { strictPrivacy } from '../core/privacy.js';
+
 export const FLAG_SHORTCUT = 'flag_wrong_answer';
 const PENDING_TTL_MS = 15 * 60 * 1000;
 
@@ -301,6 +303,8 @@ export class SlackApp {
   /** Sends receipts (and decline notes) for corrections flagged from Slack, whichever surface approved them. */
   async deliverReceipts(): Promise<number> {
     const st = loadState(this.ws);
+    // Strict privacy: forget which Slack user reported it as soon as they have their answer.
+    const strict = strictPrivacy(this.ws);
     const want = new Set(Object.keys(st.receipts).filter(t => !st.delivered[t]));
     if (!want.size) return 0;
     let sent = 0;
@@ -308,12 +312,12 @@ export class SlackApp {
     const receipts = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => readJson<Receipt>(path.join(dir, f))) : [];
     for (const r of receipts) {
       if (!want.has(r.receipt_token)) continue;
-      try { await this.dm(st.receipts[r.receipt_token], M.receiptMessage(this.cfg, r)); st.delivered[r.receipt_token] = nowIso(); want.delete(r.receipt_token); sent++; }
+      try { await this.dm(st.receipts[r.receipt_token], M.receiptMessage(this.cfg, r)); st.delivered[r.receipt_token] = nowIso(); if (strict) delete st.receipts[r.receipt_token]; want.delete(r.receipt_token); sent++; }
       catch (e) { this.log(`Receipt for ${r.correction} not delivered yet: ${(e as Error).message}`); }
     }
     for (const c of listCorrections(this.ws, 'declined')) {
       if (!want.has(c.receipt_token)) continue;
-      try { await this.dm(st.receipts[c.receipt_token], M.declinedMessage(c)); st.delivered[c.receipt_token] = nowIso(); sent++; }
+      try { await this.dm(st.receipts[c.receipt_token], M.declinedMessage(c)); st.delivered[c.receipt_token] = nowIso(); if (strict) delete st.receipts[c.receipt_token]; sent++; }
       catch (e) { this.log(`Decline note for ${c.id} not delivered yet: ${(e as Error).message}`); }
     }
     saveState(this.ws, st);

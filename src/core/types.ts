@@ -43,6 +43,29 @@ export interface WorkspaceConfig {
   allow_untested?: boolean;
   /** The self-hosted Slack app (rung 2). Tokens come from SLACK_BOT_TOKEN and SLACK_APP_TOKEN, never this file. */
   slack?: SlackConfig;
+  /** Paid edition. "strict" keeps corrections from pointing at a person, for works councils and GDPR. */
+  privacy?: { mode: 'standard' | 'strict' };
+  /** A pilot's dates and the success criteria both sides agreed in writing. Read by "pilot report". */
+  pilot?: PilotConfig;
+}
+
+export interface PilotConfig {
+  /** YYYY-MM-DD, day 0 of the pilot. */
+  start: string;
+  /** Length in days. Default 60. */
+  days?: number;
+  criteria: {
+    /** Skills with a release that at least one model passes. */
+    skills_live?: number;
+    /** People the skills reach, summed from audience:. */
+    users?: number;
+    /** Corrections approved or declined since day 0. */
+    corrections_closed?: number;
+    /** Median working days from a correction being filed to it being closed. */
+    median_days_to_close?: number;
+    /** Every skill's latest release passes its guard tests on every model it was tested on. */
+    all_models_passing?: boolean;
+  };
 }
 
 export interface SlackConfig {
