@@ -38,10 +38,12 @@ export interface LicenseStatus {
 
 /**
  * Public halves of Skill Monster's licence-issuing keys (Ed25519, SPKI PEM). The private
- * half never enters this repo. Empty until the first issuing key is created with
- * scripts/license.mjs keygen; until then every key reads as "not issued by Skill Monster".
+ * half never enters this repo. To add or rotate one, run scripts/license.mjs keygen and add its public key here.
  */
-export const ISSUER_KEYS: string[] = [];
+export const ISSUER_KEYS: string[] = [
+  // Issuing key 1, created 2026-12-03.
+  '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU0UVgBCzEL/8iLZvlFyNDDkkwzndhvE1hKVEh131c4Y=\n-----END PUBLIC KEY-----\n',
+];
 
 export const LICENSE_FILE = 'skill-monster.license';
 export const LICENSE_ENV = 'SKILL_MONSTER_LICENSE';
