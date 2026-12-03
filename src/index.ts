@@ -13,7 +13,7 @@ export { strictPrivacy } from './core/privacy.js';
 export { buildPilotReport, pilotMarkdown, workingDays, type PilotReport } from './core/pilot.js';
 export { buildReport } from './core/report.js';
 export { VERSION } from './core/version.js';
-export { loadExtension, resolveExtension, EXTENSION_PACKAGE, type Extension, type ExtensionCommand, type ExtensionContext } from './core/extension.js';
+export { loadExtension, resolveExtension, EXTENSION_PACKAGE, EXTENSION_PACKAGES, type Extension, type ExtensionCommand, type ExtensionContext } from './core/extension.js';
 export { monsterIcon } from './core/icon.js';
 export { buildDigest, postDigest, mrkdwn } from './core/digest.js';
 export { grid as monsterGrid } from './cli/ui.js';

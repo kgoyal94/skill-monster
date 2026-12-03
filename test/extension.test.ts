@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadExtension, resolveExtension, EXTENSION_ENV } from '../src/core/extension.js';
+import { loadExtension, resolveExtension, EXTENSION_ENV, EXTENSION_PACKAGES } from '../src/core/extension.js';
 import { Workspace, defaultConfig } from '../src/core/workspace.js';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sm-ext-'));
@@ -28,4 +28,17 @@ test('an installed extension adds its commands to the CLI', () => {
   assert.match(execFileSync(tsx, [cli, 'help'], { cwd: wsDir, env, encoding: 'utf8' }), /Paid edition \(test-ext 9\.9\.9\)[\s\S]*Say hello/);
   const plain = { ...process.env, NO_COLOR: '1' }; delete plain[EXTENSION_ENV];
   assert.match(execFileSync(tsx, [cli, 'help'], { cwd: wsDir, env: plain, encoding: 'utf8' }), /Paid edition \(not installed\)/);
+});
+
+test('the paid package is found under its GitHub Packages name and its older name', async () => {
+  delete process.env[EXTENSION_ENV];
+  for (const name of EXTENSION_PACKAGES) {
+    const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'sm-extpkg-'));
+    const pkg = path.join(ws, 'node_modules', ...name.split('/'));
+    fs.mkdirSync(pkg, { recursive: true });
+    fs.writeFileSync(path.join(pkg, 'package.json'), JSON.stringify({ name, version: '0.1.0', type: 'module', exports: { '.': './index.js' } }));
+    fs.writeFileSync(path.join(pkg, 'index.js'), `export const extension = { name: ${JSON.stringify(name)}, version: '0.1.0', commands: {} };\n`);
+    assert.equal(resolveExtension([ws]), path.join(pkg, 'index.js'));
+    assert.equal((await loadExtension([ws]))?.name, name);
+  }
 });
