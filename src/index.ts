@@ -14,6 +14,8 @@ export { buildPilotReport, pilotMarkdown, workingDays, type PilotReport } from '
 export { buildReport } from './core/report.js';
 export { VERSION } from './core/version.js';
 export { loadExtension, resolveExtension, EXTENSION_PACKAGE, type Extension, type ExtensionCommand, type ExtensionContext } from './core/extension.js';
+export { monsterIcon } from './slack/manifest.js';
+export { grid as monsterGrid } from './cli/ui.js';
 export { buildServer } from './mcp/server.js';
 export { startDesk } from './desk/server.js';
 export type * from './core/types.js';
