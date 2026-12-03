@@ -6,7 +6,7 @@ import type { Workspace } from './workspace.js';
 
 /**
  * The seam between the free core and the paid edition. The paid edition is a separate,
- * privately licensed package (@skill-monster/enterprise). When it is installed next to a
+ * privately licensed package (@reborn-industries/skill-monster-enterprise). When it is installed next to a
  * workspace, the CLI picks up its commands. Without it the core runs exactly as before.
  * The package decides for itself which commands need a licence key.
  */
@@ -31,7 +31,7 @@ export interface Extension {
   commands: Record<string, ExtensionCommand>;
 }
 
-export const EXTENSION_PACKAGE = '@skill-monster/enterprise';
+export const EXTENSION_PACKAGE = '@reborn-industries/skill-monster-enterprise';
 /** Path to an extension module, for development and tests. Overrides the package lookup. */
 export const EXTENSION_ENV = 'SKILL_MONSTER_EXTENSION';
 

@@ -52,10 +52,10 @@ Start a pilot: [skillmonster.ai/pilot](https://skillmonster.ai/pilot/).
 
 ## Installing the paid edition
 
-The paid features ship as a separate package, `@skill-monster/enterprise`, which you get with your licence. It is served from GitHub Packages, so you need a read-only GitHub token and a two-line `.npmrc` first. [Installing the paid edition](INSTALL-PAID.md) walks through it in about ten minutes. Then, in the same folder as your workspace:
+The paid features ship as a separate package, `@reborn-industries/skill-monster-enterprise`, which you get with your licence. It is served from GitHub Packages, so you need a read-only GitHub token and a two-line `.npmrc` first. [Installing the paid edition](INSTALL-PAID.md) walks through it in about ten minutes. Then, in the same folder as your workspace:
 
 ```sh
-npm install skill-monster @skill-monster/enterprise
+npm install skill-monster @reborn-industries/skill-monster-enterprise
 ```
 
 The `skill-monster` command finds it on its own and lists its commands under **Paid edition** in `skill-monster help`. Remove the package and the free core runs exactly as before.
