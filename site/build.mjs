@@ -51,7 +51,7 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 }
 
 // ---------- layout ----------
-const NAV = [['/', 'Overview'], ['/pricing/', 'Pricing'], ['/install/', 'Get started'], ['/starters/', 'Starter skills'], ['/it-review/', 'IT review']];
+const NAV = [['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/starters/', 'Starter skills'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
 const pilotMail = `mailto:${config.contactEmail}?subject=${encodeURIComponent('Skill Monster pilot')}`;
 
 function layout({ path: p, title, description, body, note, full = false, active }) {
@@ -94,7 +94,7 @@ ${sprite}
 <nav class="web-nav-links" aria-label="Site">
 ${nav}
 </nav>
-<div class="web-nav-meta mono"><span>Open-source core</span><span>Free 60-day pilot</span></div>
+<div class="web-nav-meta"><a class="brutal-btn btn-sm" href="/pilot/#start">Start free pilot</a></div>
 </div>
 </header>
 <main id="main">
@@ -176,22 +176,6 @@ function testExpectation(s, t) {
 }
 
 // ---------- pages ----------
-// Alternatives and the comparison table (one source for the desktop table and the phone cards).
-const ALTS = [
-  ["Your AI vendor's built-in projects or instructions", "Works inside one vendor's app. Your company uses more than one model, people on other models get nothing, and nobody can prove the instructions still work after a model update. There's no way for a colleague to report a wrong answer to the owner.", '"Great until someone uses a different assistant. So, Tuesday."'],
-  ['A wiki or shared doc (the "AI knowledge base" page)', "The assistant may or may not read it, it can't tell you which version an answer came from, and nobody is told when an answer is wrong. It goes stale quietly.", '"Last edited 14 months ago by someone who left."'],
-  ['DIY prompt files in a repo', "Fine for one engineer. Non-engineers can't fix them, there are no tests, no review, and no idea who has the latest version.", '"Works on my machine."'],
-  ['One person keeping it all updated by hand', "Doesn't scale past one team, and they don't hear about wrong answers either. There's no record of who changed what, or why.", '"They\'re on PTO."'],
-];
-// [criterion, short label, vendor, wiki, diy, manual, skill monster, note]; first char of a cell: + ok, ~ warn, x fail
-const CMP = [
-  ['Works on every model your company uses', 'Models', 'xOne vendor', '~If pasted', '~Manual copy', '~Slowly', '+Checks every model', '(a model that fails waits)'],
-  ['Colleagues can report a wrong answer from chat', 'Report from chat', 'xNo', 'xNo', 'xEngineers only', '~Ad-hoc DMs', '+One message, personal data removed'],
-  ['An owner reviews every change', 'Review', 'xNo', '~Sometimes', '+Via PRs', '+Yes', '+Owner sees the change in plain words'],
-  ["The mistake gets a test so it can't come back", 'Test', 'xNo', 'xNo', 'xRarely', 'xNo', '+Guard test on every fix'],
-  ['You can see who has the latest version', 'Who has the latest', '~Admin only', 'xUnknown', 'xLocal only', 'xUnknown', '+Shown per model'],
-  ['Runs inside your company, with no new vendor to approve', 'No new vendor', '~Tied to vendor', '+Existing tool', '+Your repo', '+Internal', '+Local tool, IT can read it all'],
-];
 const stamp = c => ({ '+': '<span class="stamp stamp-ok">✓ ', '~': '<span class="stamp stamp-warn">~ ', x: '<span class="stamp stamp-fail">✗ ' })[c[0]] + c.slice(1) + '</span>';
 
 const STEPS = `<div class="steps-7">
@@ -315,47 +299,6 @@ ${tabBlock('step', items, 'Setup steps')}
   return layout({ path: '/install/', title: 'Get started', description: `Set up Skill Monster ${VERSION} in five steps: try it with no keys, build a skill, test it on your models, connect assistants, roll out. Free, open source, no sign-up.`, body });
 }
 
-// Sources behind the numbers on the overview. Vendor surveys, so the copy says who ran them.
-const SRC = {
-  standard: 'https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation',
-  onetrust: 'https://www.onetrust.com/resources/onetrust-2026-ai-ready-governance-report/',
-  gravitee: 'https://techcrunch.com/sponsor/gravitee/ai-agents-just-doubled-inside-the-enterprise-confidence-rose-faster-than-control-did/',
-};
-
-// How company AI grows up. The overview's "why now" rests on this ladder.
-const STAGES = [
-  ['01', 'People chat with AI', 'Everyone prompts on their own.', 'Misleads one person, once.', 'Nobody needs to.', false],
-  ['02', 'Teams teach AI the business', 'Shared skills: metric definitions, refund rules, pricing, code rules.', 'Misleads everyone who asks, every time.', 'Usually nobody.', true],
-  ['03', 'Agents act on it', 'Agents query data, answer customers and open pull requests from the same skills.', 'Becomes a wrong action, with no human in the loop.', 'Must be someone, with a record, before agents act alone.', false],
-];
-
-// Role tabs at the bottom of the overview: each reader gets their own next step.
-function roleTabs() {
-  const tabs = [
-    ['sponsor', 'I sponsor AI rollout', `<h3>Start with one skill, one owner, a 60-day pilot.</h3>
-<ol class="next-list">
-<li><strong>Pick one area where AI answers matter and are often wrong.</strong> Metric definitions, support answers and pricing rules are the usual first picks.</li>
-<li><strong>Name its owner:</strong> the person people already ask when the numbers look odd. They become the skill's curator.</li>
-<li><strong>Agree what success looks like before day 0,</strong> for example three skills live and fixes closed within a week. <span class="mono">skill-monster pilot report</span> measures exactly that, in counts only, so it's safe to forward.</li>
-</ol>
-<div class="flex-row mt-md"><a class="brutal-btn" href="/pilot/">Start a pilot →</a><button class="brutal-btn brutal-btn-sec" type="button" data-copy="${config.origin}/install/"><span>Copy the setup link for your curator</span></button><a class="brutal-btn brutal-btn-sec" href="/it-review/">Send IT the review page →</a></div>`],
-    ['curator', 'I own a skill', `<h3>Five steps. Each one ends with something working.</h3>
-<ol class="next-list">
-${INSTALL_STEPS.map(s => `<li><strong>${s.title}</strong> <span class="muted">(${s.time})</span> ${s.short}</li>`).join('\n')}
-</ol>
-<div class="flex-row mt-md"><a class="brutal-btn" href="/install/">Start step 1 →</a><a class="brutal-btn brutal-btn-sec" href="/starters/">Browse starter skills</a></div>`],
-    ['it', 'I review it for IT', `<h3>A local tool, not a new vendor.</h3>
-<ul class="next-list">
-<li><strong>Runs on your machines.</strong> A command-line tool and a local web page. No Skill Monster server, account or telemetry.</li>
-<li><strong>Calls only what you configure:</strong> the model providers you list, with your keys, and Notion, Airtable, Confluence or a chat webhook only if you choose them.</li>
-<li><strong>Every change is on the record.</strong> Versions are signed, and reports of wrong answers lose secrets and personal data before they're saved.</li>
-</ul>
-<div class="flex-row mt-md"><a class="brutal-btn" href="/it-review/">Read the IT review page →</a>${config.repoPublic ? `<a class="brutal-btn brutal-btn-sec" href="${config.repoUrl}">Read the source</a>` : ''}</div>`],
-  ];
-  return tabBlock('role', tabs.map(([id, label, html]) => ({ id, label, html })), 'Your next step, by role');
-}
-
-// Accessible tabs. Without JavaScript every panel shows, stacked, with its own heading.
 function tabBlock(name, items, label) {
   return `<div class="tabs" data-tabs="${name}">
 <div class="tab-list" role="tablist" aria-label="${esc(label)}" hidden>
@@ -368,221 +311,79 @@ ${t.html}
 </div>`;
 }
 
-function landing() {
-  const body = `
-<div class="web-band hero-grid">
-<div class="web-in">
-<div class="hero-layout">
-<div class="bite-wrap">
-<div class="hero-panel bite-corner">
-<span class="m-tile hero-mob-m">${m('hungry', 'm-48')}</span>
-<span class="px-label px-pill">FOR COMPANIES ROLLING OUT AI</span>
-<h1 class="hero-h1 mt-sm">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
-<p class="hero-lead">Your AI assistants answer from what your teams have taught them, like what a metric means or which refunds are allowed. When that's wrong, they repeat it to everyone. Skill Monster lets anyone flag the wrong answer, has an owner approve the fix, and checks it on every AI model you use before everyone gets it.</p>
-<div class="flex-row">
-<a class="brutal-btn" href="/pilot/">Start a free 60-day pilot</a>
-<a class="brutal-btn brutal-btn-sec" href="/install/">Try it in 5 minutes →</a>
-</div>
-<p class="sponsor-ask"><strong>Sponsoring this?</strong> One owner, one topic, goals agreed up front. After 60 days, read the pilot report. <a href="#role-sponsor" data-tab-go="role-sponsor">What to ask for →</a></p>
-<div class="hero-facts">
-<span>✓ Free 60-day pilot</span><span>✓ Runs inside your company</span><span>✓ Open-source core</span><span>✓ Works with Claude, ChatGPT, Gemini and more</span>
-</div>
-</div>
-</div>
-<div class="hero-mascot-stage">
-<div class="hero-bubble bite-corner-sm" aria-hidden="true">"That's wrong."<span class="xs-txt">Feed it to the monster.</span></div>
-<div class="hero-mascot-fig">${m('hungry', 'm-220', 'Skill Monster, a one-eyed pixel monster, looking hungry')}</div>
-<span class="px-label px-pill px-pill-ink">WRONG ANSWERS HAVE A NATURAL PREDATOR</span>
-</div>
-</div>
-</div>
-</div>
+// ---------- overview, pilot and pricing ----------
+// These three pages sell one thing: the free 60-day pilot. They came out of the Gemini/Opus design loop
+// (Gemini Neon builds, Opus critiques) and use their own stylesheet, v5.css. Copy lives in src/v5/*.html.
+const V5 = {
+  home: { path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: 'Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free 60-day pilot, then from €9,000 a year. Open-source core.' },
+  pilot: { path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria and a price you agree on day 0. Counts-only day-45 report. Walk away and keep everything you built.' },
+  pricing: { path: '/pricing/', title: 'Pricing', description: 'Skill Monster pricing: a free open-source core, Team at €9,000 a year for up to 100 people, Enterprise from €24,000 a year. Every company starts with a free 60-day pilot.' },
+};
+const V5_NAV = [['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/starters/', 'Starter skills'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
+const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
+const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
 
-<section class="web-band web-band-alt" aria-labelledby="tldr-h">
-<div class="web-in">
-<h2 id="tldr-h" class="section-label">The 30-second version</h2>
-<div class="tldr-grid">
-<div class="tldr-item"><span class="spec-num">THE PROBLEM</span><strong>Nobody owns what your AI knows.</strong><p>Company knowledge in AI tools has no owner and no tests. When an answer is wrong, the person who noticed has nowhere to send it, so the same mistake reaches everyone.</p></div>
-<div class="tldr-item"><span class="spec-num">WHAT IT DOES</span><strong>Wrong answers get reported, fixed and checked.</strong><p>Anyone says "that's wrong" from chat. The owner of that knowledge approves the fix. It's checked on every AI model, then every assistant gets it.</p></div>
-<div class="tldr-item"><span class="spec-num">WHAT IT TAKES</span><strong>One owner per topic and a 60-day pilot.</strong><p>It runs on your own laptops, repo or server, with the AI tools you already approve. The core is free and open source; companies pay for the edition with privacy mode, reports and support. <a href="/pricing/">Pricing</a></p></div>
+function v5Page(id) {
+  const meta = V5[id];
+  const body = v5Src(`${id}.html`).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
+  const navLink = ([key, href, label]) => `<a href="${href}"${key === id ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
+  const fullTitle = id === 'home' ? meta.title : `${meta.title} · Skill Monster`;
+  const source = config.repoPublic ? `<a href="${config.repoUrl}">Source on GitHub</a>` : '';
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(meta.description)}">
+<link rel="canonical" href="${config.origin}${meta.path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skill Monster">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(meta.description)}">
+<meta property="og:url" content="${config.origin}${meta.path}">
+<meta name="theme-color" content="#16140F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/v5.css">
+<script src="/assets/v5.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+${sprite}
+<header class="web-nav-bar">
+<div class="web-nav-in">
+<a class="sm-badge" href="/" aria-label="Skill Monster home"><span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-hungry"/></svg></span><span class="disp">Skill Monster</span></a>
+<nav class="web-nav-links" aria-label="Site">
+${V5_NAV.map(navLink).join('\n')}
+</nav>
+<div class="nav-actions">
+<button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu" hidden><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+<a class="brutal-btn nav-cta" href="${id === 'pricing' ? '/pilot/#start' : '#start'}">Start free pilot</a>
 </div>
 </div>
-</section>
-
-<section class="web-band" aria-labelledby="skill-h">
-<div class="web-in">
-<div class="explain-grid">
-<div>
-<span class="px-label px-pill">NEW TO SKILLS?</span>
-<h2 id="skill-h" class="web-sec-h mt-sm">A skill is onboarding docs for AI.</h2>
-<p class="web-sec-lead">A skill is a short written brief that teaches an AI assistant how your company does one thing. The assistant reads it before it answers.</p>
-<p class="sm-txt">Skills became an <a href="${SRC.standard}">open standard</a> in late 2025, so one skill works across Claude, OpenAI's Codex, GitHub Copilot, Cursor, Gemini CLI and more. Teams are writing them fast.</p>
-<p class="sm-txt">Like onboarding docs, skills go stale, get copied and start to contradict each other, unless someone owns them. Unlike onboarding docs, an AI never says "I'm not sure this is still right."</p>
+<nav class="mob-drawer" id="mob-drawer" aria-label="Menu" hidden>
+<div class="mob-drawer-links">
+<a href="/"${id === 'home' ? ' class="active"' : ''}>Overview</a>
+${V5_NAV.map(navLink).join('\n')}
 </div>
-<figure class="skill-fig" aria-label="An example skill and the answer it produces">
-<div class="skill-file">
-<div class="skill-file-bar mono"><span>skills/metric-definitions/SKILL.md</span><span class="stamp">1.9.1</span></div>
-<pre class="skill-file-body mono"><span class="t-dim"># Metric definitions</span>
-<span class="t-dim">Owner: nobody listed</span>
-
-Active customer: paid in the last 30 days.
-Running balance: pending refunds stay
-included until they settle.  <span class="wrong-tag">← wrong</span></pre>
+</nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="web-foot">
+<div class="web-foot-in">
+<div class="web-foot-links">
+<a href="/">Overview</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a>${source}
+<span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
 </div>
-<div class="skill-arrow mono" aria-hidden="true">↓ every assistant reads this</div>
-<div class="skill-answer">
-<div class="xs-txt muted"><strong>Maya asks:</strong> What is October's running balance for self-serve?</div>
-<div class="sm-txt"><strong>Assistant:</strong> $418,920, with pending refunds included.</div>
-<div class="xs-txt bite-note">Wrong, and everyone else who asks gets the same number.</div>
+<span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
 </div>
-<figcaption class="xs-txt muted">Maya, Priya and the numbers on this page are an example.</figcaption>
-</figure>
-</div>
-</div>
-</section>
-
-<section class="web-band web-band-alt" aria-labelledby="why-h">
-<div class="web-in">
-<span class="px-label px-pill">WHY NOW</span>
-<h2 id="why-h" class="web-sec-h mt-sm">Why this becomes your problem this year.</h2>
-<p class="web-sec-lead">You're already rolling AI out. The moment teams start sharing what AI knows, someone has to own it. Today, almost nobody does.</p>
-
-<div class="pull-grid">
-<div class="pull-card"><span class="spec-num">01 · THE PROJECT</span><strong>You're rolling AI out to every team.</strong><p>It only pays off if people act on its answers without double-checking each one. Once teams share skills, one wrong rule answers for everyone.</p></div>
-<div class="pull-card"><span class="spec-num">02 · WHY IT CAN'T WAIT</span><strong>Adoption is outrunning ownership.</strong><p>87% of organisations encourage AI agents, but only 47% have governance behind them (<a href="${SRC.onetrust}">OneTrust survey, 1,200 leaders</a>). Only 7% can name who is responsible when an agent acts (<a href="${SRC.gravitee}">Gravitee survey, 750 leaders</a>).</p></div>
-<div class="pull-card"><span class="spec-num">03 · WHAT TEAMS TRY</span><strong>Four things, usually all at once.</strong><p>The AI vendor's built-in projects, a wiki page, prompt files in a repo, or one person who keeps it all updated by hand.</p></div>
-<div class="pull-card pull-card-bite"><span class="spec-num">04 · WHERE THEY BREAK</span><strong>No owner, no feedback, no checks.</strong><p>Each works for one vendor or one team. None tells the owner an answer was wrong, and none checks that a fix still holds after a model update.</p></div>
-</div>
-
-<h3 class="sub-h">How company AI grows up, and where ownership breaks</h3>
-<ol class="stage-ladder">
-${STAGES.map(([n, h, what, wrong, owner, here]) => `<li class="stage${here ? ' stage-here' : ''}">
-<div class="stage-top"><span class="px-label">STAGE ${n}</span>${here ? '<span class="px-label px-pill px-pill-monster">THE TURNING POINT</span>' : ''}</div>
-<h3>${h}</h3>
-<p>${what}</p>
-<dl class="stage-dl"><dt>A wrong answer</dt><dd>${wrong}</dd><dt>Who owns the knowledge</dt><dd>${owner}</dd></dl>
-</li>`).join('\n')}
-</ol>
-<div class="stage-span"><span class="stage-span-line" aria-hidden="true"></span><span class="sm-badge">${tile('guarding', 'm-16-g')}<strong>Skill Monster governs stages 2 and 3</strong></span></div>
-
-<div class="fits-row">
-<span class="spec-num">WHERE IT FITS IN YOUR AI SETUP</span>
-<ul>
-<li><strong>Your AI council or leadership</strong> sets policy and picks which areas matter.</li>
-<li><strong>IT</strong> approves the AI tools. Skill Monster uses those, and adds no new vendor.</li>
-<li><strong>Skill Monster</strong> gives each knowledge area a named owner, a record of every change and a pass-rate report leadership can read.</li>
-</ul>
-</div>
-
-<details class="more">
-<summary>How the options compare on the six things governance needs</summary>
-<div class="more-body">
-<div class="alt-grid">
-${ALTS.map((a, i) => `<div class="alt-card">
-<h3>${a[0]}</h3>
-<p>${a[1]}</p>
-<div class="alt-punch">${a[2]}</div>
-<div class="alt-mob-crit crit-grid">${CMP.map(r => `<div class="crit-item"><span>${r[1]}</span>${stamp(r[2 + i])}</div>`).join('')}</div>
-</div>`).join('\n')}
-<div class="sm-mob-card"><div class="flex-between"><span class="sm-badge">${tile('guarding', 'm-16-g')}<strong>Skill Monster</strong></span><span class="px-label px-pill px-pill-monster">BUILT FOR ALL 6</span></div><div class="crit-grid">${CMP.map(r => `<div class="crit-item"><span>${r[1]}</span>${stamp(r[6])}</div>`).join('')}</div></div>
-</div>
-<div class="cmp-desk">
-<div class="table-box-brutal">
-<table class="cmp-col-table">
-<thead>
-<tr>
-<th class="col-crit">What your team needs</th>
-<th>Vendor projects</th>
-<th>Wiki / shared doc</th>
-<th>DIY repo files</th>
-<th>Manual keeper</th>
-<th class="col-sm"><span class="flex-row">${m('guarding', 'm-16-g')}<span>Skill Monster</span></span></th>
-</tr>
-</thead>
-<tbody>
-${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<td>${stamp(c)}</td>`).join('')}<td class="col-sm">${stamp(r[6])}${r[7] ? `<div class="xs-txt muted">${r[7]}</div>` : ''}</td></tr>`).join('\n')}
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</details>
-</div>
-</section>
-
-<section class="web-band" aria-labelledby="how-h">
-<div class="web-in">
-<span class="px-label px-pill">HOW IT WORKS</span>
-<h2 id="how-h" class="web-sec-h mt-sm">How a wrong answer gets eaten.</h2>
-<p class="web-sec-lead">Four steps, and the person who spotted the mistake hears back when it's fixed.</p>
-<ol class="loop-strip">
-<li><span class="m-tile">${m('hungry', 'm-48')}</span><span class="px-label">1 · REPORT</span><strong>Anyone says "that's wrong"</strong><p>From their AI assistant or Slack. Names, passwords and amounts are removed before it goes to the skill's owner.</p></li>
-<li><span class="m-tile">${m('chewing', 'm-48')}</span><span class="px-label">2 · REVIEW</span><strong>The owner approves the fix</strong><p>They see the change in plain words and add a test question so the mistake can't come back.</p></li>
-<li><span class="m-tile">${m('guarding', 'm-48-g')}</span><span class="px-label">3 · TEST</span><strong>Every model is checked</strong><p>Claude, GPT, Gemini or your own. A model that fails keeps the last version it passed.</p></li>
-<li><span class="m-tile">${m('full', 'm-48')}</span><span class="px-label">4 · RELEASE</span><strong>Everyone gets it, on the record</strong><p>Every assistant picks up the fix. Each version is signed: a tamper-proof record of who approved what, and why.</p></li>
-</ol>
-<details class="more">
-<summary>See the example from start to finish</summary>
-<div class="more-body">
-<div class="problem-grid">
-<div class="bite-wrap">
-<div class="prob-card bite-corner">
-<div class="prob-head prob-head-bite"><span>BEFORE · UNGUARDED</span><span class="mono">NO OWNER · NO TEST</span></div>
-<div class="prob-body">
-<div class="prob-q">Maya asks: "What is October's running balance for the self-serve tier?"</div>
-<div>Through October 28, the self-serve running balance is <strong>$418,920</strong>. <span class="strike-bite">The 31 refunds currently marked pending ($14,260) remain included until settled.</span></div>
-<div class="xs-txt muted">Maya fixes the number in her own deck. The assistant keeps giving everyone else the same wrong number.</div>
-</div>
-</div>
-</div>
-<div class="prob-card">
-<div class="prob-head prob-head-monster"><span>AFTER · GUARDED</span><span class="mono">metric-definitions 1.9.2</span></div>
-<div class="prob-body">
-<div class="prob-q">Maya says "That's wrong, pending refunds shouldn't count." Priya, the owner, approves the fix.</div>
-<div>Through October 28, the self-serve running balance is <strong>$404,660</strong>. <span class="mark-hl">Pending refunds ($14,260) are excluded as soon as issued.</span></div>
-<div class="xs-txt muted">Approved and signed by Priya · test question added · checked on Claude, GPT and Gemini.</div>
-</div>
-</div>
-</div>
-<div class="beat-quote bite-corner-sm mt-md">
-<span class="px-label">MAYA'S RECEIPT · 1.9.2</span>
-"Your fix to the running balance rule is live for 38 people, and it works on Claude, GPT and Gemini. The other 5 get it once it passes on their model."
-</div>
-</div>
-</details>
-</div>
-</section>
-
-<section class="web-band web-band-alt" id="what-it-takes" aria-labelledby="takes-h">
-<div class="web-in">
-<span class="px-label px-pill">WHAT IT TAKES</span>
-<h2 id="takes-h" class="web-sec-h mt-sm">What you'd be signing up for.</h2>
-<p class="web-sec-lead">No new data store, and nothing leaves your company. Here's the whole list.</p>
-<div class="table-box-brutal">
-<table class="takes-table">
-<tbody>
-<tr><th scope="row">Cost</th><td><strong>A free 60-day pilot, then a yearly licence</strong> from €9,000 for up to 100 people, agreed before the pilot starts. The open-source core stays free for anyone. Running it uses a little of your existing AI usage when it checks a fix. <a href="/pricing/">Pricing →</a></td></tr>
-<tr><th scope="row">People</th><td><strong>One owner per skill</strong> (we call them the curator), usually the person colleagues already ask. Approving a fix takes a few minutes in the Desk, a web page that runs on their own laptop.</td></tr>
-<tr><th scope="row">IT and security</th><td><strong>No new vendor.</strong> It runs on your laptops and repo, with the AI tools you already approve. No hosted service and no telemetry. <a href="/it-review/">IT review page →</a></td></tr>
-<tr><th scope="row">Time</th><td><strong>5 minutes</strong> to try it with no keys. A real first skill in one sitting, starting from a <a href="/starters/">starter</a>.</td></tr>
-<tr><th scope="row">AI models</th><td>Claude, GPT, Gemini, or a model your company hosts itself. Each model only gets versions it passed.</td></tr>
-<tr><th scope="row">Where knowledge lives</th><td>Where it is today: Git, a shared folder, Notion, Airtable or Confluence.</td></tr>
-<tr><th scope="row">What you see</th><td>A pilot report against the goals you agreed, and a counts-only run report: corrections filed, fixes shipped, pass rate per model. Safe to share with leadership.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<section class="web-band" aria-labelledby="next-h">
-<div class="web-in">
-<span class="px-label px-pill px-pill-monster">NEXT STEP</span>
-<h2 id="next-h" class="web-sec-h mt-sm">What to do next depends on your role.</h2>
-${roleTabs()}
-<div class="share-line mt-md"><span>Starting points: ${starters.map(s => `<a href="/starters/${s.id}/">${esc(s.title)}</a>`).join(' · ')}</span></div>
-</div>
-</section>`;
-  return layout({ path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: 'Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Runs inside your company. Free 60-day pilot, open-source core.', body, full: true });
+</footer>
+</body>
+</html>
+`;
 }
 
 function itReview() {
@@ -703,105 +504,6 @@ function itReview() {
 </div>
 </section>`;
   return layout({ path: '/it-review/', title: 'Does this need an IT review?', description: 'Skill Monster is a free, open-source command-line tool that runs on your own computer. No account, no server, nothing sent to us. What can leave your computer, what credentials it needs, and how to remove it.', body, note: 'Apache-2.0 · No telemetry' });
-}
-
-const TIERS = [
-  { name: 'Community', price: 'Free', per: 'forever', who: 'Trying it, or one team running it themselves', lic: 'Apache-2.0', items: ['CLI, assistant connector and the local Desk', 'Starter skills and guard tests on every model', 'Signed releases, corrections and receipts', 'Weekly digest to any team chat', 'Help from the community on GitHub'], cta: ['Get started', '/install/'] },
-  { name: 'Team', price: '€9,000', per: 'a year, up to 100 people', who: 'A company or business unit rolling AI out', lic: 'Commercial licence', featured: true, items: ['Everything in Community', 'Strict privacy mode for works councils and GDPR', 'Pilot and quarterly reports against agreed goals', 'Smart sorting of incoming corrections', 'Slack and Microsoft Teams apps', 'Email support, next business day'], cta: ['Start a free 60-day pilot', '/pilot/'] },
-  { name: 'Enterprise', price: 'From €24,000', per: 'a year, up to 500 people', who: 'Larger or regulated companies', lic: 'Commercial licence and contract', items: ['Everything in Team', 'Single sign-on and user sync', 'Audit log export', 'Managed hosting in the EU', 'Data processing agreement and your security questionnaire, filled in', 'IP indemnity and 99.5% uptime SLA on hosting'], cta: ['Talk to us', null] },
-];
-
-function pricing() {
-  const card = t => `<div class="spec-item">
-<span class="spec-num">${esc(t.name.toUpperCase())}${t.featured ? ' · MOST COMPANIES' : ''}</span>
-<strong class="disp">${esc(t.price)}</strong>
-<p class="sm-txt muted">${esc(t.per)} · ${esc(t.lic)}</p>
-<p>${esc(t.who)}</p>
-<ul class="next-list">${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-<div class="flex-row mt-md"><a class="brutal-btn${t.featured ? '' : ' brutal-btn-sec'}" href="${t.cta[1] ?? pilotMail}">${esc(t.cta[0])}</a></div>
-</div>`;
-  const body = `
-<section class="web-band">
-<div class="web-in stack-md">
-<div class="web-title-rule">
-<span class="px-label px-pill">PRICING</span>
-<h1 class="brand-h1">Free to try. Paid when your company relies on it.</h1>
-<p class="brand-lead">The core is open source and free for anyone. Companies that roll it out across teams buy the paid edition, after a free 60-day pilot with goals you agree up front.</p>
-</div>
-<div class="spec-grid it-grid">
-${TIERS.map(card).join('\n')}
-</div>
-<p class="sm-txt muted">Prices exclude VAT. Some paid features are still being built: ask what's ready today before you sign, and pay only for what's in your order form.</p>
-
-<div>
-<div class="section-label">Add-ons</div>
-<div class="table-box-brutal">
-<table class="resp-table">
-<thead><tr><th>Add-on</th><th>Price</th><th>What you get</th></tr></thead>
-<tbody>
-<tr><td data-label="Add-on"><strong>Onboarding sprint</strong></td><td data-label="Price">€6,000, fixed</td><td data-label="What you get">Two weeks: three skills built from your real documents, guard tests on your models, and your curators trained.</td></tr>
-<tr><td data-label="Add-on"><strong>Partner licence</strong></td><td data-label="Price">Free for consultants</td><td data-label="What you get">A sandbox, a margin on licences you resell, and a clean handover to your client's named curator.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div>
-<div class="section-label">Fair questions</div>
-<div class="spec-grid it-grid">
-<div class="spec-item"><span class="spec-num">WHY PAY FOR OPEN SOURCE?</span><strong>You pay for what a company needs</strong><p>The free core is enough for one team. The paid edition adds what a whole company needs: privacy mode, reports for leadership, Teams, support, and a vendor who stands behind it.</p></div>
-<div class="spec-item"><span class="spec-num">WHAT IF WE STOP PAYING?</span><strong>You keep everything</strong><p>When a licence ends, your workspace runs as Community. No skill, test, release or correction is locked or deleted. Your knowledge stays in your own repo or wiki.</p></div>
-<div class="spec-item"><span class="spec-num">WHAT LEAVES OUR COMPANY?</span><strong>Nothing</strong><p>The paid edition runs where the free one does: your laptops, repo or server. The licence key is checked offline. <a href="/it-review/">IT review page →</a></p></div>
-</div>
-</div>
-</div>
-</section>`;
-  return layout({ path: '/pricing/', title: 'Pricing', description: 'Skill Monster pricing: a free open-source core, Team at €9,000 a year for up to 100 people, Enterprise from €24,000 a year. Every company starts with a free 60-day pilot.', body, note: 'Open-source core (Apache-2.0) · Prices exclude VAT' });
-}
-
-function pilot() {
-  const body = `
-<section class="web-band">
-<div class="web-in stack-md">
-<div class="web-title-rule">
-<span class="px-label px-pill px-pill-monster">FREE 60-DAY PILOT</span>
-<h1 class="brand-h1">Prove it on your own AI, in 60 days.</h1>
-<p class="brand-lead">You agree what success looks like before you start. Skill Monster measures it for you. If it's met, the price you agreed on day 0 applies; if not, you walk away and keep everything.</p>
-</div>
-<div class="table-box-brutal">
-<table class="resp-table">
-<thead><tr><th>When</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td data-label="When"><strong>Before day 0</strong></td><td data-label="What happens">A two-page pilot agreement: free evaluation licence, confidentiality, your data stays in your systems, and the price of the paid year written in. We agree three to five success criteria with you.</td></tr>
-<tr><td data-label="When"><strong>Week 1</strong></td><td data-label="What happens">Set up inside your company. You name a sponsor and a curator for each skill. Your first skill goes live from a <a href="/starters/">starter</a>.</td></tr>
-<tr><td data-label="When"><strong>Weeks 2 to 6</strong></td><td data-label="What happens">People flag wrong answers, curators approve fixes, every model is checked. A 30-minute check-in each week.</td></tr>
-<tr><td data-label="When"><strong>Day 45</strong></td><td data-label="What happens"><span class="mono">skill-monster pilot report</span> measures the pilot against your criteria. Counts only, safe to forward.</td></tr>
-<tr><td data-label="When"><strong>Day 60</strong></td><td data-label="What happens">Criteria met: the paid year starts at the agreed price unless you cancel in writing. Not met: extend once by 30 days, or part ways and keep everything you built.</td></tr>
-</tbody>
-</table>
-</div>
-
-<div>
-<div class="section-label">Typical success criteria</div>
-<ul class="next-list">
-<li>Three skills live, passing on every AI model you use</li>
-<li>At least 25 people using them</li>
-<li>Ten or more wrong answers fixed, with a median under five working days</li>
-</ul>
-</div>
-
-<div class="callout">
-<span class="dot dot-ok mt-sm"></span>
-<div><strong>German company?</strong> Strict privacy mode is on for pilots, and there's a page for your works council: no record points at a person, and nothing ranks employees. <a href="/it-review/">How it handles data →</a></div>
-</div>
-
-<div class="share-line">
-<span>Email <a href="${pilotMail}">${esc(config.contactEmail)}</a> with your company, roughly how many people would use it, which AI models you use, and whether you chat in Slack or Teams.</span>
-<div class="flex-row"><a class="brutal-btn" href="${pilotMail}">Start a pilot</a><a class="brutal-btn brutal-btn-sec" href="/pricing/">See pricing</a></div>
-</div>
-</div>
-</section>`;
-  return layout({ path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria you agree up front. Counts-only pilot report, works-council-ready privacy mode, keep everything you build.', body, note: 'Open-source core (Apache-2.0) · No cookies or tracking scripts' });
 }
 
 function startersIndex() {
@@ -1020,7 +722,9 @@ function assets() {
   const fonts = fs.readFileSync(path.join(repo, 'desk-ui/fonts.css'), 'utf8').replace(/url\(fonts\//g, 'url(/assets/fonts/');
   const css = [fonts, ...['design.css', 'site.css', 'pages.css'].map(f => fs.readFileSync(path.join(here, 'src', f), 'utf8'))].join('\n');
   fs.writeFileSync(path.join(out, 'assets/site.css'), css);
+  fs.writeFileSync(path.join(out, 'assets/v5.css'), [fonts, fs.readFileSync(path.join(here, 'src/v5.css'), 'utf8')].join('\n'));
   fs.copyFileSync(path.join(here, 'src/site.js'), path.join(out, 'assets/site.js'));
+  fs.copyFileSync(path.join(here, 'src/v5.js'), path.join(out, 'assets/v5.js'));
   fs.copyFileSync(path.join(repo, 'desk-ui/mascot.svg'), path.join(out, 'favicon.svg'));
   for (const f of ['_headers', 'robots.txt']) fs.copyFileSync(path.join(here, 'src', f), path.join(out, f));
 }
@@ -1030,10 +734,10 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 assets();
 const pages = {
-  'index.html': landing(),
+  'index.html': v5Page('home'),
   'it-review/index.html': itReview(),
-  'pricing/index.html': pricing(),
-  'pilot/index.html': pilot(),
+  'pricing/index.html': v5Page('pricing'),
+  'pilot/index.html': v5Page('pilot'),
   'install/index.html': install(),
   'starters/index.html': startersIndex(),
   'skills/metric-definitions/index.html': publicSkillSample(),
