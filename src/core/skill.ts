@@ -19,10 +19,23 @@ export function saveSkill(ws: Workspace, meta: SkillMeta) {
 export function loadTests(ws: Workspace, name: string): GuardTest[] {
   const d = path.join(ws.skillDir(name), 'tests');
   if (!fs.existsSync(d)) return [];
-  return fs.readdirSync(d).filter(f => f.endsWith('.yaml')).sort().map(f => readYaml<GuardTest>(path.join(d, f)));
+  return fs.readdirSync(d).filter(f => f.endsWith('.yaml')).sort().map(f => {
+    const t = readYaml<GuardTest>(path.join(d, f));
+    const file = (rel: string) => {
+      const p = path.resolve(d, rel);
+      if (path.relative(d, p).startsWith('..')) throw new Error(`tests/${f}: "${rel}" must be inside the skill's tests folder.`);
+      if (!fs.existsSync(p)) throw new Error(`tests/${f}: "${rel}" is missing from the skill's tests folder.`);
+      return fs.readFileSync(p, 'utf8');
+    };
+    if (t.question_file && !t.question) t.question = file(t.question_file);
+    if (t.expect?.golden) t.golden_text = file(t.expect.golden);
+    return t;
+  });
 }
 
 export function saveTest(ws: Workspace, skill: string, t: GuardTest) {
+  const { golden_text: _g, ...rest } = t;
+  t = rest as GuardTest;
   writeYaml(path.join(ws.skillDir(skill), 'tests', `${t.id}.yaml`), t);
 }
 

@@ -1341,3 +1341,34 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .mock-h{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-0.015em;margin-top:6px}
 .mock-sub{font-size:14px;color:var(--text-2);margin-top:4px}
 @media (max-width:860px){.hero-fig{margin-top:12px;padding-top:24px;border-top:2px solid var(--border-strong)}}
+
+/* Pattern pages (illustrative case studies) */
+.cs-page .hero-lead{max-width:680px}
+.cs-page .hero-h1{max-width:820px}
+.cs-page .pilot-title-lock{margin-bottom:14px}
+.cs-note{margin-top:14px;font-size:13.5px;color:var(--text-3);font-style:italic}
+.cs-quote{margin-top:22px;max-width:720px;padding:14px 16px;border-left:4px solid var(--monster-border);background:var(--surface);font-size:15px;line-height:1.5;color:var(--text-2)}
+.cs-grid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cs-grid li{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);box-shadow:3px 3px 0 var(--hard-shadow)}
+.cs-grid strong{font-size:16px}
+.cs-grid span{font-size:15px;line-height:1.45;color:var(--text-2)}
+.cs-table{margin-top:18px;border:2px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);overflow:hidden}
+.cs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--border)}
+.cs-row:first-child{border-top:0}
+.cs-row span{padding:11px 14px;font-size:15px;line-height:1.45}
+.cs-row span:first-child{color:var(--text-3)}
+.cs-row span:last-child{border-left:1px solid var(--border)}
+.cs-row-head span{font-family:var(--font-pixel);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text)!important;background:var(--surface-2)}
+.cs-row-head span:last-child{background:var(--monster);color:var(--ink-fixed)!important}
+.cs-code{margin-top:22px}
+.cs-code pre{margin-top:8px;padding:16px;background:var(--term-bg);color:var(--term-text);border:2px solid var(--term-border);border-radius:var(--r-sm);overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.55}
+.cs-code .t-dim{color:var(--term-dim)}
+.cs-cta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.cs-link{font-weight:600;color:var(--text)}
+@media (max-width:640px){
+  .cs-grid{grid-template-columns:1fr}
+  .cs-row{grid-template-columns:1fr}
+  .cs-row span:last-child{border-left:0;padding-top:0}
+  .cs-row-head span:first-child{display:none}
+  .cs-row-head span:last-child{padding-top:11px}
+}

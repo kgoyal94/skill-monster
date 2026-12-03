@@ -1,0 +1,106 @@
+  <!-- ILLUSTRATIVE PATTERN: SQL MIGRATION SKILL PIPELINE. Names, numbers and code are made up. -->
+  <section class="web-band hero-band" aria-labelledby="cs-h1">
+    <div class="web-in">
+      <div class="pilot-title-lock">
+        <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-chewing"/></svg></span>
+        <span class="px-label px-pill px-pill-monster">Pattern · engineering</span>
+      </div>
+      <h1 id="cs-h1" class="hero-h1">Hundreds of SQL jobs to migrate. One skill that has to stay right.</h1>
+      <p class="hero-lead">Data teams now move legacy pipelines to a new warehouse with a Claude skill and a crew of subagents. Every wrong translation teaches the skill a new rule. Skill Monster makes each of those rules owned, tested and signed, so job 200 doesn't undo what job 20 fixed.</p>
+      <p class="cs-note">An illustrative pattern, not a customer story. The team, numbers and code below are made up.</p>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt" aria-labelledby="cs-pipe-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="cs-pipe-h2" class="sec-h2">The pipeline teams build.</h2>
+        <p class="sec-lead">Each old job is a chain of SQL steps that only lives in the database. The goal is lift and shift: same input, same output, new engine.</p>
+      </div>
+      <ol class="timeline" aria-label="Migration pipeline">
+        <li class="tl-item">
+          <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Step 1</span>
+          <div class="tl-text"><strong>Export the job to git</strong><span>One file per step, plus a known-good run on the old system to compare against.</span></div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Step 2</span>
+          <div class="tl-text"><strong>Translate with the skill</strong><span>One subagent per step file applies the translation rules. A validator sends errors back until the file is clean.</span></div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Step 3</span>
+          <div class="tl-text"><strong>Review the whole job</strong><span>A separate reviewer subagent checks all the files together.</span></div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Step 4</span>
+          <div class="tl-text"><strong>Compare with the old system</strong><span>Row counts and sums, table by table. A difference goes back to step 2.</span></div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Step 5</span>
+          <div class="tl-text"><strong>An engineer reviews the pull request</strong><span>Then it runs for real, side by side, one last time.</span></div>
+        </li>
+      </ol>
+      <p class="cs-quote">"When a wrong translation slips through, the fix goes into the rules, so the next job gets it right." That sentence is the whole value of the pipeline. It's also a correction loop with no owner, no version and no test.</p>
+    </div>
+  </section>
+
+  <section class="web-band" aria-labelledby="cs-break-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="cs-break-h2" class="sec-h2">Where it starts to hurt.</h2>
+      </div>
+      <ul class="cs-grid">
+        <li><strong>A fix for one job breaks another.</strong><span>A rule added for job 140 quietly changes how job 30 would translate. Nobody finds out until the numbers differ.</span></li>
+        <li><strong>The rules file has no history.</strong><span>Dozens of edits from people and agents, and no one can say which version translated which job.</span></li>
+        <li><strong>A new family of jobs needs new rules.</strong><span>Changing the rules for it is risky, because the old jobs' rules aren't written down as tests.</span></li>
+        <li><strong>The model changes.</strong><span>A new model version or a second vendor reads the same rules differently. Nothing checks it before the next batch.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt" aria-labelledby="cs-with-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="cs-with-h2" class="sec-h2">Keep the pipeline. Give the rules an owner.</h2>
+        <p class="sec-lead">Skill Monster wraps the skill your subagents already read. The pipeline doesn't change.</p>
+      </div>
+      <div class="cs-table" role="table" aria-label="By hand compared with Skill Monster">
+        <div class="cs-row cs-row-head" role="row"><span role="columnheader">By hand</span><span role="columnheader">With Skill Monster</span></div>
+        <div class="cs-row" role="row"><span role="cell">The reviewer edits the rules file.</span><span role="cell">The reviewer files a correction. The skill's owner approves it.</span></div>
+        <div class="cs-row" role="row"><span role="cell">"The next job gets it right", hopefully.</span><span role="cell">The input that went wrong becomes a guard test, run before every release.</span></div>
+        <div class="cs-row" role="row"><span role="cell">The validator runs inside the pipeline.</span><span role="cell">The same validator runs on every guard test, so a rule change that breaks it can't ship.</span></div>
+        <div class="cs-row" role="row"><span role="cell">Known-good output sits in a folder.</span><span role="cell">Golden files: the translation must match, whitespace aside.</span></div>
+        <div class="cs-row" role="row"><span role="cell">Subagents read whatever the file says today.</span><span role="cell">Each batch reads a signed release, and the release notes say which corrections it holds.</span></div>
+        <div class="cs-row" role="row"><span role="cell">One model, tested by running jobs.</span><span role="cell">Every guard test on every model you use, before the change reaches a batch.</span></div>
+      </div>
+
+      <div class="cs-code">
+        <span class="px-label">A wrong translation, now a test</span>
+<pre><code><span class="t-dim"># skills/sql-migration/tests/test-07.yaml</span>
+id: test-07
+question_file: inputs/orders-step-3.sql   <span class="t-dim"># the step that went wrong</span>
+expect:
+  extract: code                           <span class="t-dim"># grade the SQL, not the prose</span>
+  golden: expected/orders-step-3.sql      <span class="t-dim"># known-good output</span>
+  check: parses                           <span class="t-dim"># your validator, named in config</span>
+added_from: COR-014</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band" aria-labelledby="cs-takes-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <h2 id="cs-takes-h2" class="sec-h2">What it takes.</h2>
+      </div>
+      <ul class="cs-grid">
+        <li><strong>Do a few jobs by hand first.</strong><span>The skill is only as good as the team's agreement on what a correct migration looks like and how to measure it.</span></li>
+        <li><strong>Turn past fixes into tests.</strong><span>Each input that once went wrong, with its known-good output. An afternoon for the first twenty.</span></li>
+        <li><strong>Name your validator.</strong><span>Point Skill Monster at the parser or checks you already run. Nothing new to build.</span></li>
+        <li><strong>Run it in CI.</strong><span>A pull request that changes a rule runs every guard test on every model, with a report your CI already shows.</span></li>
+      </ul>
+      <div class="cs-cta">
+        <a class="brutal-btn" href="/pilot/">Start a free 60-day pilot</a>
+        <a class="cs-link" href="https://github.com/kgoyal94/skill-monster/blob/main/docs/CODE-SKILLS.md">Read the guide for code skills →</a>
+      </div>
+    </div>
+  </section>

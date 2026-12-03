@@ -43,6 +43,14 @@ export interface WorkspaceConfig {
   allow_untested?: boolean;
   /** The self-hosted Slack app (paid edition, @skill-monster/enterprise). Tokens come from SLACK_BOT_TOKEN and SLACK_APP_TOKEN, never this file. */
   slack?: SlackConfig;
+  /**
+   * Named check programs that guard tests can call with expect.check, e.g. a SQL parser or a
+   * linter: { sql-parses: ["python3", "checks/sql_parses.py"] }. The answer arrives on stdin;
+   * "{answer_file}" and "{golden_file}" are replaced with file paths. Exit 0 passes; anything
+   * else fails, with the last line of output as the reason. Only programs named here can run,
+   * so a test file in a shared store can't start one on its own. Runs from the workspace folder.
+   */
+  checks?: Record<string, string[]>;
   /** Paid edition. "strict" keeps corrections from pointing at a person, for works councils and GDPR. */
   privacy?: { mode: 'standard' | 'strict' };
   /** A pilot's dates and the success criteria both sides agreed in writing. Read by "pilot report". */
@@ -102,7 +110,15 @@ export interface SkillMeta {
 export interface GuardTest {
   id: string;
   question: string;
+  /** Load the question from this file in the skill's tests/ folder instead, e.g. a real input to translate. */
+  question_file?: string;
   expect: {
+    /** "code": grade only the first fenced code block of the answer (for skills that write code or config). */
+    extract?: 'code';
+    /** A known-good output in the skill's tests/ folder. The answer must match it, ignoring whitespace differences. */
+    golden?: string;
+    /** Name of a program under checks: in skill-monster.yaml that must accept the answer, e.g. a validator. */
+    check?: string;
     /** Every group must match: each group is a list of acceptable phrasings (any one counts). */
     include?: string[][];
     /** None of these may appear in the answer. */
@@ -110,6 +126,8 @@ export interface GuardTest {
     /** Optional plain-language rubric checked by the same model as a judge. */
     rubric?: string;
   };
+  /** Filled in when tests load: the golden file's text. Never written back. */
+  golden_text?: string;
   added_from?: string;
   /** The test checks that this topic is still a visible blank. Check-up warns once the content defines it. */
   blank?: string;

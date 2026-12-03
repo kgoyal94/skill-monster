@@ -14,4 +14,7 @@ export default {
 
   // Where pilot and pricing requests go. Needs Cloudflare Email Routing (or a mailbox) for this address.
   contactEmail: 'pilot@skillmonster.ai',
+
+  // Illustrative pattern pages (src/v5/pattern-*.html). Off until each story is cleared to publish.
+  patterns: false,
 };
