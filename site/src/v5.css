@@ -1337,3 +1337,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .web-band-ink{border-top:2px solid var(--monster);border-bottom-color:var(--monster)}}
 :root[data-theme="dark"] .web-band-ink{border-top:2px solid var(--monster);border-bottom-color:var(--monster)}
 @media (max-width:560px){.mock-bar-left .mock-skill{display:none}}
+.mock-head{margin-bottom:14px}
+.mock-h{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-0.015em;margin-top:6px}
+.mock-sub{font-size:14px;color:var(--text-2);margin-top:4px}
+@media (max-width:860px){.hero-fig{margin-top:12px;padding-top:24px;border-top:2px solid var(--border-strong)}}
