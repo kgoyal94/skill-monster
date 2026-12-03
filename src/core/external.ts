@@ -123,7 +123,7 @@ export async function gradeAnswers(ws: Workspace, meta: SkillMeta, file: string)
     const a = given.get(t.id);
     const answer = String(a?.answer ?? '').trim();
     if (!answer) return { id: t.id, pass: false, reason: asDir ? `No answer: save the reply to ${t.id}.question.md as ${t.id}.answer.md` : 'No answer in the file' };
-    let g = gradeDeterministic(t, answer);
+    let g = gradeDeterministic(t, answer, { checks: ws.config.checks, cwd: ws.root, skill: meta.name });
     if (g.pass && t.expect.rubric) {
       const v = String(a?.verdict ?? '').trim();
       if (!v && asDir) {

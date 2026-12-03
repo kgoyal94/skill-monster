@@ -5,7 +5,7 @@
 name: Skill Monster
 on:
   pull_request:
-    paths: ['skills/**', 'skill-monster.yaml']
+    paths: ['skills/**', 'skill-monster.yaml', 'checks/**']
 permissions:
   contents: read
   pull-requests: write
@@ -24,7 +24,11 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: skill-monster test --out works-on.md
+        run: skill-monster test --out works-on.md --junit guard-tests.xml
+      - name: Keep the guard-test report (one case per test per model)
+        if: always() && hashFiles('guard-tests.xml') != ''
+        uses: actions/upload-artifact@v4
+        with: { name: guard-tests, path: guard-tests.xml }
       - name: Post the works-on table
         if: always() && hashFiles('works-on.md') != ''
         env: { GH_TOKEN: '${{ github.token }}' }

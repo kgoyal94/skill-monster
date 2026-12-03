@@ -318,6 +318,7 @@ const listPrice = k => '$' + config.prices[k].toLocaleString('en-US');
 const V5 = {
   home: { path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: `Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free 60-day pilot, then from ${listPrice('team')} a year. Open-source core.` },
   pilot: { path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria and a price you agree on day 0. Counts-only day-45 report. Walk away and keep everything you built.' },
+  'pattern-migration': { path: '/patterns/sql-migration/', title: 'Pattern: AI-run data migration', description: 'Teams use AI agents to migrate hundreds of data jobs. Skill Monster makes sure every fix to the rules the AI follows is approved, tested on every model and recorded, so later work cannot quietly break earlier work. An illustrative pattern.', wrap: 'cs-page' },
   pricing: { path: '/pricing/', title: 'Pricing', description: `Skill Monster pricing: a free open-source core, Team at ${listPrice('team')} a year for up to 100 people, Enterprise from ${listPrice('enterprise')} a year. Every company starts with a free 60-day pilot.` },
 };
 const V5_NAV = [['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/starters/', 'Starter skills'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
@@ -374,7 +375,7 @@ ${V5_NAV.map(navLink).join('\n')}
 </nav>
 <div class="nav-actions">
 <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu" hidden><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
-<a class="brutal-btn nav-cta" href="${id === 'pricing' ? '/pilot/#start' : '#start'}">Start free pilot</a>
+<a class="brutal-btn nav-cta" href="${id === 'home' || id === 'pilot' ? '#start' : '/pilot/#start'}">Start free pilot</a>
 </div>
 </div>
 <nav class="mob-drawer" id="mob-drawer" aria-label="Menu" hidden>
@@ -384,7 +385,7 @@ ${V5_NAV.map(navLink).join('\n')}
 </div>
 </nav>
 </header>
-<main id="main">
+<main id="main"${meta.wrap ? ` class="${meta.wrap}"` : ''}>
 ${body}
 </main>
 <footer class="web-foot">
@@ -758,6 +759,8 @@ const pages = {
   '404.html': notFound(),
 };
 for (const s of starters) pages[`starters/${s.id}/index.html`] = starterPage(s);
+// Pattern pages go live only when config.patterns is on (needs sign-off on each story first).
+if (config.patterns) pages['patterns/sql-migration/index.html'] = v5Page('pattern-migration');
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
 
 const urls = Object.keys(pages).filter(p => p !== '404.html').map(p => `${config.origin}/${p.replace(/index\.html$/, '')}`);
