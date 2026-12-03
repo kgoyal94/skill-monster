@@ -387,9 +387,6 @@ ${body}
 }
 
 function itReview() {
-  const src = config.repoPublic
-    ? `<a href="${esc(config.repoUrl)}">${esc(config.repoUrl.replace(/^https:\/\//, ''))}</a>, and the published package is <a href="https://www.npmjs.com/package/skill-monster">skill-monster on npm</a>`
-    : 'Shared with you as a packed file while the repo is private';
   const body = `
 <section class="web-band">
 <div class="web-in stack-md">
@@ -400,22 +397,24 @@ function itReview() {
 </div>
 
 <div class="it-sec">
-<h2 class="web-sec-h">The short version</h2>
-<dl class="it-facts">
-<div><dt>What it is</dt><dd>A Node.js command-line tool plus a small web page that opens on your own computer. It keeps your team's AI skills as plain files and tests them before release.</dd></div>
-<div><dt>Where it runs</dt><dd>On your laptop. Teams can also run it in their own CI or on a server they host.</dd></div>
-<div><dt>What it sends to us</dt><dd><strong>Nothing.</strong> No telemetry, no analytics, no sign-up. There's no Skill Monster server for it to talk to.</dd></div>
-<div><dt>What leaves your computer</dt><dd><strong>Nothing by default.</strong> Only the connections you switch on, listed below, and each one goes to a service you already use.</dd></div>
-<div><dt>Credentials it needs</dt><dd><strong>None to install or run.</strong> Model API keys are optional. Without them, tests can run through an assistant you're already signed in to, or you paste the prompts into your approved assistant yourself. Keys are read from environment variables and never saved.</dd></div>
-<div><dt>Where your data lives</dt><dd>As plain files in your own folder or repo, which you can read, review and delete with the tools you already have.</dd></div>
-<div><dt>Licence and cost</dt><dd>The core is Apache-2.0 and free. Companies can buy a paid edition (<a href="/pricing/">pricing</a>); its licence key is checked on your computer, with no network call.</dd></div>
-<div><dt>Source code</dt><dd>${src}. It has three dependencies: <span class="mono">@modelcontextprotocol/sdk</span>, <span class="mono">yaml</span> and <span class="mono">zod</span>.</dd></div>
-<div><dt>Certifications</dt><dd>No SOC 2, because there's no hosted service to certify. Managed hosting is a future Enterprise option and would get its own review.</dd></div>
-</dl>
+<h2 class="web-sec-h">At a glance</h2>
+<div class="fact-grid">
+${[
+  ['What it is', 'A command-line tool', 'Plus a small web page on your own computer. Keeps AI skills as plain files and tests them.'],
+  ['Where it runs', 'Your laptop', 'Or your own CI, or a server you host.'],
+  ['Sends to us', 'Nothing', 'No telemetry, analytics or sign-up. There is no Skill Monster server.'],
+  ['What leaves', 'Nothing by default', 'Only connections you switch on, <a href="#connections">listed below</a>.'],
+  ['Credentials', 'None to run it', 'Model API keys are optional, read from environment variables, never saved.'],
+  ['Your data', 'Your own files', 'Plain files in your folder or repo. Read or delete them with your usual tools.'],
+  ['Licence', 'Apache-2.0, free', 'The <a href="/pricing/">paid edition</a> checks its key offline.'],
+  ['Source', 'Open, 3 dependencies', `${config.repoPublic ? `On <a href="${esc(config.repoUrl)}">GitHub</a> and <a href="https://www.npmjs.com/package/skill-monster">npm</a>. ` : ''}Depends on the MCP SDK, <span class="mono">yaml</span> and <span class="mono">zod</span>.`],
+  ['Certifications', 'No SOC 2', 'There is no hosted service to certify.'],
+].map(([k, v, d]) => `<div class="fact"><span class="px-label">${k}</span><strong>${v}</strong><p>${d}</p></div>`).join('\n')}
+</div>
 </div>
 
 <div class="it-sec">
-<h2 class="web-sec-h">What can leave your computer, and when</h2>
+<h2 class="web-sec-h" id="connections">What can leave your computer, and when</h2>
 <p class="web-sec-lead">Each of these is off until someone sets it up. Nothing else makes a network call.</p>
 <div class="table-box-brutal">
 <table class="resp-table">
