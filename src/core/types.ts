@@ -41,7 +41,7 @@ export interface WorkspaceConfig {
   keys_dir?: string;
   /** Serve a version to a model that was never tested on it. Default false. */
   allow_untested?: boolean;
-  /** The self-hosted Slack app (paid edition, @skill-monster/enterprise). Tokens come from SLACK_BOT_TOKEN and SLACK_APP_TOKEN, never this file. */
+  /** The self-hosted Slack app (paid edition, @reborn-industries/skill-monster-enterprise). Tokens come from SLACK_BOT_TOKEN and SLACK_APP_TOKEN, never this file. */
   slack?: SlackConfig;
   /**
    * Named check programs that guard tests can call with expect.check, e.g. a SQL parser or a

@@ -17,4 +17,12 @@ export default {
 
   // Illustrative pattern pages (src/v5/pattern-*.html). Off until each story is cleared to publish.
   patterns: false,
+
+  // List prices, in US dollars. Pages show these; the tooltip on each price shows the other currencies.
+  // Change a price here and every page, meta description and tooltip follows.
+  prices: { team: 10000, enterprise: 25000, sprint: 7000 },
+
+  // Approximate rates for the tooltip (1 USD = x). Conversions round to the nearest 100.
+  // Update these and `asOf` now and then; they are a guide, not a quote.
+  fx: { asOf: 'Dec 2026', EUR: 0.87, GBP: 0.75 },
 };

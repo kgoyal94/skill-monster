@@ -35,7 +35,7 @@ That means most teams can start without a security review. If yours needs one, [
 
 ## Free core, paid edition
 
-The core in this repo is free and open source (Apache-2.0), and stays that way. Companies that roll Skill Monster out across teams can buy the paid edition: strict privacy mode for works councils and GDPR, pilot and quarterly reports, smart sorting of corrections, a Microsoft Teams app, support, and for Enterprise SSO, audit export, EU hosting and a DPA. It starts with a free 60-day pilot. See [docs/EDITIONS.md](docs/EDITIONS.md) and [skillmonster.ai/pricing](https://skillmonster.ai/pricing/).
+The core in this repo is free and open source (Apache-2.0), and stays that way. Companies that roll Skill Monster out across teams can buy the paid edition: strict privacy mode (GDPR, CCPA, works councils), pilot and quarterly reports, smart sorting of corrections, a Microsoft Teams app, support, and for Enterprise SSO, audit export, managed hosting in a US or EU region and a DPA. It starts with a free 60-day pilot. See [docs/EDITIONS.md](docs/EDITIONS.md) and [skillmonster.ai/pricing](https://skillmonster.ai/pricing/).
 
 ## Start in two minutes
 
