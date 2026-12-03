@@ -127,7 +127,7 @@ ${c.hi('Surfaces')}
 
 Flags: --offline skips model calls · --yes accepts defaults · NO_COLOR=1 for plain output`;
 
-/** The paid edition's commands, when the paid package (@kgoyal94/skill-monster-enterprise) is installed. Never fatal. */
+/** The paid edition's commands, when @skill-monster/enterprise is installed. Never fatal. */
 async function extension(): Promise<Extension | undefined> {
   try { return await loadExtension([process.cwd()]); }
   catch (e) { console.error(warn(`Paid edition not loaded: ${(e as Error).message}`)); return undefined; }

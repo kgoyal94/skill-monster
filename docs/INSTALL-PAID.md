@@ -6,7 +6,7 @@ This is for the person at your company who sets up Skill Monster. It takes about
 - **A GitHub account** for that person or for a service account. We give that account read access to the paid package. Tell us its GitHub username.
 - **Your licence key**, which we send you by email (a pilot key during a free pilot).
 
-The free core comes from the public npm registry. The paid package, `@kgoyal94/skill-monster-enterprise`, comes from GitHub Packages, which needs a token. Nothing else changes: the same `skill-monster` command, the same workspace.
+The free core comes from the public npm registry. The paid package, `@skill-monster/enterprise`, comes from GitHub Packages, which needs a token. Nothing else changes: the same `skill-monster` command, the same workspace.
 
 ## 1. Make a GitHub token that can only read packages
 
@@ -36,18 +36,18 @@ export SKILL_MONSTER_PACKAGES_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
 Then, in your Skill Monster workspace folder (next to `skill-monster.yaml`), create a file named `.npmrc` with these two lines, exactly as written:
 
 ```ini
-@kgoyal94:registry=https://npm.pkg.github.com
+@skill-monster:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${SKILL_MONSTER_PACKAGES_TOKEN}
 ```
 
-npm fills in `${SKILL_MONSTER_PACKAGES_TOKEN}` from the environment, so this file holds no secret and is safe to commit. Only packages starting with `@kgoyal94/` go to GitHub. Everything else still comes from npm as before.
+npm fills in `${SKILL_MONSTER_PACKAGES_TOKEN}` from the environment, so this file holds no secret and is safe to commit. Only packages starting with `@skill-monster/` go to GitHub. Everything else still comes from npm as before.
 
 ## 3. Install and activate
 
 In the same folder:
 
 ```sh
-npm install skill-monster @kgoyal94/skill-monster-enterprise
+npm install skill-monster @skill-monster/enterprise
 npx skill-monster license activate <your licence key>
 npx skill-monster license status
 npx skill-monster help        # the paid commands appear under "Paid edition"
@@ -58,14 +58,14 @@ That's it. The `skill-monster` command finds the paid package on its own. Remove
 ## Updating
 
 ```sh
-npm update skill-monster @kgoyal94/skill-monster-enterprise
+npm update skill-monster @skill-monster/enterprise
 ```
 
 We tell you when a new version is out. Updates never change your licence or your data.
 
 ## If your company uses an npm mirror (Artifactory, Nexus, Azure Artifacts)
 
-Many companies only allow installs through an internal mirror. Ask its admin to add **`https://npm.pkg.github.com`** as a remote (proxy) repository for the `@kgoyal94` scope, using the token from step 1 as its credential. Then point the `@kgoyal94:registry=` line at the mirror's URL instead, and drop the `_authToken` line if the mirror handles sign-in. The admin may also need to allow `npm.pkg.github.com` through the firewall.
+Many companies only allow installs through an internal mirror. Ask its admin to add **`https://npm.pkg.github.com`** as a remote (proxy) repository for the `@skill-monster` scope, using the token from step 1 as its credential. Then point the `@skill-monster:registry=` line at the mirror's URL instead, and drop the `_authToken` line if the mirror handles sign-in. The admin may also need to allow `npm.pkg.github.com` through the firewall.
 
 ## In CI or on a server
 
@@ -77,7 +77,7 @@ Use the same `.npmrc` and set `SKILL_MONSTER_PACKAGES_TOKEN` as a secret in your
 |---|---|
 | `401 Unauthorized` | npm sent no token, or an expired one. Check `echo $SKILL_MONSTER_PACKAGES_TOKEN` in the same terminal, and the token's expiry on GitHub. |
 | `403 Forbidden` | The token works but cannot read this package. Either it lacks `read:packages`, it is not authorized for your SSO, or we have not given this GitHub account access yet. Send us the username. |
-| `404 Not Found` for `@kgoyal94/skill-monster-enterprise` | The `.npmrc` is missing or in another folder, so npm asked the public registry. Run the install from the folder with the `.npmrc`. |
+| `404 Not Found` for `@skill-monster/enterprise` | The `.npmrc` is missing or in another folder, so npm asked the public registry. Run the install from the folder with the `.npmrc`. |
 | `ERESOLVE` mentioning `skill-monster` | The paid package needs core 0.2.0 or later. Install both together, as in step 3. |
 | Paid commands don't show in `help` | Run `npx skill-monster` from the workspace folder, where the package is installed. |
 
