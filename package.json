@@ -1,6 +1,6 @@
 {
   "name": "skill-monster",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Wrong answers have a natural predator. Open-source governance for your team's AI skills: corrections from chat, curator-approved signed releases, guard tests on every model.",
   "license": "Apache-2.0",
   "type": "module",
