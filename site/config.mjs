@@ -11,4 +11,7 @@ export default {
   // because the link would be a 404 for everyone outside the project.
   repoPublic: true,
   repoUrl: 'https://github.com/kgoyal94/skill-monster',
+
+  // Where pilot and pricing requests go. Needs Cloudflare Email Routing (or a mailbox) for this address.
+  contactEmail: 'pilot@skillmonster.ai',
 };

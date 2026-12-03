@@ -7,6 +7,7 @@ import { scrub } from './scrub.js';
 import { bumpVersion, loadSkill, nextTestId, saveSkill, saveTest } from './skill.js';
 import { openStore } from '../stores/index.js';
 import { release, type ReleaseOutcome } from './release.js';
+import { strictPrivacy } from './privacy.js';
 
 export interface CorrectionInput {
   skill: string; version?: string; question: string; answer?: string;
@@ -19,6 +20,7 @@ export function previewCorrection(ws: Workspace, input: CorrectionInput): Omit<C
   const o = { names: ws.config.scrub.names, extra: ws.config.scrub.extra_patterns };
   const removed = new Set<string>();
   const s = (t = '') => { const r = scrub(t, o); r.removed.forEach(x => removed.add(x)); return r.text; };
+  const strict = strictPrivacy(ws);
   return {
     skill: input.skill,
     version: input.version ?? meta.version,
@@ -26,13 +28,13 @@ export function previewCorrection(ws: Workspace, input: CorrectionInput): Omit<C
     answer_excerpt: s((input.answer ?? '').slice(0, 600)),
     what_was_wrong: s(input.what_was_wrong),
     suggested_rule: s(input.suggested_rule ?? ''),
-    reporter_role: (input.reporter_role ?? 'Colleague').replace(/[^A-Za-z &/-]/g, '').slice(0, 40) || 'Colleague',
+    reporter_role: strict ? 'Colleague' : (input.reporter_role ?? 'Colleague').replace(/[^A-Za-z &/-]/g, '').slice(0, 40) || 'Colleague',
     status: 'open', removed: [...removed], votes: [],
   };
 }
 
 export function fileCorrection(ws: Workspace, input: CorrectionInput): Correction {
-  const c: Correction = { ...previewCorrection(ws, input), id: nextCorrectionId(ws), receipt_token: crypto.randomBytes(12).toString('hex'), created_at: nowIso() };
+  const c: Correction = { ...previewCorrection(ws, input), id: nextCorrectionId(ws), receipt_token: crypto.randomBytes(12).toString('hex'), created_at: strictPrivacy(ws) ? `${nowIso().slice(0, 10)}T00:00:00.000Z` : nowIso() };
   writeYaml(ws.records('corrections', `${c.id}.yaml`), c);
   return c;
 }

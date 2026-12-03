@@ -51,7 +51,8 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 }
 
 // ---------- layout ----------
-const NAV = [['/', 'Overview'], ['/install/', 'Get started'], ['/starters/', 'Starter skills'], ['/it-review/', 'IT review']];
+const NAV = [['/', 'Overview'], ['/pricing/', 'Pricing'], ['/install/', 'Get started'], ['/starters/', 'Starter skills'], ['/it-review/', 'IT review']];
+const pilotMail = `mailto:${config.contactEmail}?subject=${encodeURIComponent('Skill Monster pilot')}`;
 
 function layout({ path: p, title, description, body, note, full = false, active }) {
   const act = active ?? p;
@@ -93,7 +94,7 @@ ${sprite}
 <a class="sm-badge" href="/" aria-label="Skill Monster home">${tile('hungry')}<span class="disp">Skill Monster</span></a>
 ${nav}
 </nav>
-<div class="web-nav-meta mono"><span>Apache-2.0</span><span>Free</span><span>No sign-up</span></div>
+<div class="web-nav-meta mono"><span>Open-source core</span><span>Free 60-day pilot</span></div>
 </div>
 </header>
 <main id="main">
@@ -102,8 +103,8 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a>${source}
-<span class="mono t-dim">${esc(note ?? 'Apache-2.0 · No cookies or tracking scripts')}</span>
+<a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a>${source}
+<span class="mono t-dim">${esc(note ?? 'Open-source core (Apache-2.0) · No cookies or tracking scripts')}</span>
 </div>
 ${full ? `<span class="flex-row">${tile('full')}<span class="px-label t-m">FULL</span></span>` : ''}
 </div>
@@ -331,13 +332,13 @@ const STAGES = [
 // Role tabs at the bottom of the overview: each reader gets their own next step.
 function roleTabs() {
   const tabs = [
-    ['sponsor', 'I sponsor AI rollout', `<h3>Start with one skill, one owner, two weeks.</h3>
+    ['sponsor', 'I sponsor AI rollout', `<h3>Start with one skill, one owner, a 60-day pilot.</h3>
 <ol class="next-list">
 <li><strong>Pick one area where AI answers matter and are often wrong.</strong> Metric definitions, support answers and pricing rules are the usual first picks.</li>
 <li><strong>Name its owner:</strong> the person people already ask when the numbers look odd. They become the skill's curator.</li>
-<li><strong>After two weeks, ask for the report.</strong> <span class="mono">skill-monster report</span> shows corrections filed, fixes shipped and which models pass. It holds counts only, so it's safe to forward.</li>
+<li><strong>Agree what success looks like before day 0,</strong> for example three skills live and fixes closed within a week. <span class="mono">skill-monster pilot report</span> measures exactly that, in counts only, so it's safe to forward.</li>
 </ol>
-<div class="flex-row mt-md"><button class="brutal-btn" type="button" data-copy="${config.origin}/install/"><span>Copy the setup link for your curator</span></button><a class="brutal-btn brutal-btn-sec" href="/it-review/">Send IT the review page →</a></div>`],
+<div class="flex-row mt-md"><a class="brutal-btn" href="/pilot/">Start a pilot →</a><button class="brutal-btn brutal-btn-sec" type="button" data-copy="${config.origin}/install/"><span>Copy the setup link for your curator</span></button><a class="brutal-btn brutal-btn-sec" href="/it-review/">Send IT the review page →</a></div>`],
     ['curator', 'I own a skill', `<h3>Five steps. Each one ends with something working.</h3>
 <ol class="next-list">
 ${INSTALL_STEPS.map(s => `<li><strong>${s.title}</strong> <span class="muted">(${s.time})</span> ${s.short}</li>`).join('\n')}
@@ -379,12 +380,12 @@ function landing() {
 <h1 class="hero-h1 mt-sm">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
 <p class="hero-lead">Your AI assistants answer from what your teams have taught them, like what a metric means or which refunds are allowed. When that's wrong, they repeat it to everyone. Skill Monster lets anyone flag the wrong answer, has an owner approve the fix, and checks it on every AI model you use before everyone gets it.</p>
 <div class="flex-row">
-<a class="brutal-btn" href="#what-it-takes">See what it takes</a>
+<a class="brutal-btn" href="/pilot/">Start a free 60-day pilot</a>
 <a class="brutal-btn brutal-btn-sec" href="/install/">Try it in 5 minutes →</a>
 </div>
-<p class="sponsor-ask"><strong>Sponsoring this?</strong> One owner, one topic, two weeks. Then read the report. <a href="#role-sponsor" data-tab-go="role-sponsor">What to ask for →</a></p>
+<p class="sponsor-ask"><strong>Sponsoring this?</strong> One owner, one topic, goals agreed up front. After 60 days, read the pilot report. <a href="#role-sponsor" data-tab-go="role-sponsor">What to ask for →</a></p>
 <div class="hero-facts">
-<span>✓ Free and open source</span><span>✓ Runs inside your company</span><span>✓ No new vendor</span><span>✓ Works with Claude, ChatGPT, Gemini and more</span>
+<span>✓ Free 60-day pilot</span><span>✓ Runs inside your company</span><span>✓ Open-source core</span><span>✓ Works with Claude, ChatGPT, Gemini and more</span>
 </div>
 </div>
 </div>
@@ -403,7 +404,7 @@ function landing() {
 <div class="tldr-grid">
 <div class="tldr-item"><span class="spec-num">THE PROBLEM</span><strong>Nobody owns what your AI knows.</strong><p>Company knowledge in AI tools has no owner and no tests. When an answer is wrong, the person who noticed has nowhere to send it, so the same mistake reaches everyone.</p></div>
 <div class="tldr-item"><span class="spec-num">WHAT IT DOES</span><strong>Wrong answers get reported, fixed and checked.</strong><p>Anyone says "that's wrong" from chat. The owner of that knowledge approves the fix. It's checked on every AI model, then every assistant gets it.</p></div>
-<div class="tldr-item"><span class="spec-num">WHAT IT TAKES</span><strong>One owner per topic. No licence, no new vendor.</strong><p>Free and open source. It runs on your own laptops and repo with the AI tools you already approve. A trial takes 5 minutes.</p></div>
+<div class="tldr-item"><span class="spec-num">WHAT IT TAKES</span><strong>One owner per topic and a 60-day pilot.</strong><p>It runs on your own laptops, repo or server, with the AI tools you already approve. The core is free and open source; companies pay for the edition with privacy mode, reports and support. <a href="/pricing/">Pricing</a></p></div>
 </div>
 </div>
 </section>
@@ -556,17 +557,17 @@ ${CMP.map(r => `<tr><td class="col-crit">${r[0]}</td>${r.slice(2, 6).map(c => `<
 <div class="web-in">
 <span class="px-label px-pill">WHAT IT TAKES</span>
 <h2 id="takes-h" class="web-sec-h mt-sm">What you'd be signing up for.</h2>
-<p class="web-sec-lead">No contract, no procurement, no new data store. Here's the whole list.</p>
+<p class="web-sec-lead">No new data store, and nothing leaves your company. Here's the whole list.</p>
 <div class="table-box-brutal">
 <table class="takes-table">
 <tbody>
-<tr><th scope="row">Cost</th><td><strong>Free software.</strong> Open source under Apache-2.0, with no seats or account. The only running cost is a little of your existing AI usage when it checks a fix.</td></tr>
+<tr><th scope="row">Cost</th><td><strong>A free 60-day pilot, then a yearly licence</strong> from €9,000 for up to 100 people, agreed before the pilot starts. The open-source core stays free for anyone. Running it uses a little of your existing AI usage when it checks a fix. <a href="/pricing/">Pricing →</a></td></tr>
 <tr><th scope="row">People</th><td><strong>One owner per skill</strong> (we call them the curator), usually the person colleagues already ask. Approving a fix takes a few minutes in the Desk, a web page that runs on their own laptop.</td></tr>
 <tr><th scope="row">IT and security</th><td><strong>No new vendor.</strong> It runs on your laptops and repo, with the AI tools you already approve. No hosted service and no telemetry. <a href="/it-review/">IT review page →</a></td></tr>
 <tr><th scope="row">Time</th><td><strong>5 minutes</strong> to try it with no keys. A real first skill in one sitting, starting from a <a href="/starters/">starter</a>.</td></tr>
 <tr><th scope="row">AI models</th><td>Claude, GPT, Gemini, or a model your company hosts itself. Each model only gets versions it passed.</td></tr>
 <tr><th scope="row">Where knowledge lives</th><td>Where it is today: Git, a shared folder, Notion, Airtable or Confluence.</td></tr>
-<tr><th scope="row">What you see</th><td>A counts-only report: corrections filed, fixes shipped, pass rate per model. Safe to share with leadership.</td></tr>
+<tr><th scope="row">What you see</th><td>A pilot report against the goals you agreed, and a counts-only run report: corrections filed, fixes shipped, pass rate per model. Safe to share with leadership.</td></tr>
 </tbody>
 </table>
 </div>
@@ -581,7 +582,7 @@ ${roleTabs()}
 <div class="share-line mt-md"><span>Starting points: ${starters.map(s => `<a href="/starters/${s.id}/">${esc(s.title)}</a>`).join(' · ')}</span></div>
 </div>
 </section>`;
-  return layout({ path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: 'Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free, open source, runs inside your company.', body, full: true });
+  return layout({ path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: 'Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Runs inside your company. Free 60-day pilot, open-source core.', body, full: true });
 }
 
 function itReview() {
@@ -594,7 +595,7 @@ function itReview() {
 <div class="web-title-rule">
 <span class="px-label px-pill">FOR IT AND SECURITY</span>
 <h1 class="brand-h1">Does this need an IT review?</h1>
-<p class="brand-lead">Probably not a long one. Skill Monster is a free, open-source command-line tool, like <span class="mono">git</span>. It runs on your own computer, has no account and no server, and sends nothing to us. Everything a reviewer needs is on this page.</p>
+<p class="brand-lead">Probably not a long one. Skill Monster is a free, open-source command-line tool, like <span class="mono">git</span>. It runs on your own computer, has no account and no server, and sends nothing to us. That's true of the free core and the paid edition alike. Everything a reviewer needs is on this page.</p>
 </div>
 
 <div class="it-sec">
@@ -606,9 +607,9 @@ function itReview() {
 <div><dt>What leaves your computer</dt><dd><strong>Nothing by default.</strong> Only the connections you switch on, listed below, and each one goes to a service you already use.</dd></div>
 <div><dt>Credentials it needs</dt><dd><strong>None to install or run.</strong> Model API keys are optional. Without them, tests can run through an assistant you're already signed in to, or you paste the prompts into your approved assistant yourself. Keys are read from environment variables and never saved.</dd></div>
 <div><dt>Where your data lives</dt><dd>As plain files in your own folder or repo, which you can read, review and delete with the tools you already have.</dd></div>
-<div><dt>Licence and cost</dt><dd>Apache-2.0. Free, with no licence key.</dd></div>
+<div><dt>Licence and cost</dt><dd>The core is Apache-2.0 and free. Companies can buy a paid edition (<a href="/pricing/">pricing</a>); its licence key is checked on your computer, with no network call.</dd></div>
 <div><dt>Source code</dt><dd>${src}. It has three dependencies: <span class="mono">@modelcontextprotocol/sdk</span>, <span class="mono">yaml</span> and <span class="mono">zod</span>.</dd></div>
-<div><dt>Certifications</dt><dd>No SOC 2, because there's no hosted service to certify.</dd></div>
+<div><dt>Certifications</dt><dd>No SOC 2, because there's no hosted service to certify. Managed hosting is a future Enterprise option and would get its own review.</dd></div>
 </dl>
 </div>
 
@@ -674,6 +675,27 @@ function itReview() {
 </ol>
 </div>
 
+<div class="it-sec">
+<h2 class="web-sec-h">Works councils and data protection</h2>
+<div class="spec-grid it-grid">
+<div class="spec-item">
+<span class="spec-num">STRICT PRIVACY MODE</span>
+<strong>No record points at a person</strong>
+<p>In the paid edition, <span class="mono">privacy: strict</span> stores reporters only as "Colleague", keeps filing dates without times, and makes the Slack app forget who reported a correction once their answer is delivered.</p>
+</div>
+<div class="spec-item">
+<span class="spec-num">NO PER-PERSON STATS</span>
+<strong>Nothing ranks employees</strong>
+<p>No report counts or scores individuals, in any edition. Curators sign releases as the accountable owner of the content, not as people being measured.</p>
+</div>
+<div class="spec-item">
+<span class="spec-num">FOR § 87 BETRVG</span>
+<strong>A page for your works council</strong>
+<p>${config.repoPublic ? `<a href="${config.repoUrl}/blob/main/docs/PRIVACY.md">docs/PRIVACY.md</a>` : 'docs/PRIVACY.md in the package'} lists every record that touches people, in both modes, and points a works council agreement can state.</p>
+</div>
+</div>
+</div>
+
 <div class="share-line">
 <span>Found a security problem? Please report it privately${config.repoPublic ? ' with a GitHub security advisory' : ' to the maintainers'} rather than in public.</span>
 <div class="flex-row"><a href="/starters/security-questionnaire-answers/">Security questionnaire starter</a><a href="/install/">Set up your own</a></div>
@@ -681,6 +703,105 @@ function itReview() {
 </div>
 </section>`;
   return layout({ path: '/it-review/', title: 'Does this need an IT review?', description: 'Skill Monster is a free, open-source command-line tool that runs on your own computer. No account, no server, nothing sent to us. What can leave your computer, what credentials it needs, and how to remove it.', body, note: 'Apache-2.0 · No telemetry' });
+}
+
+const TIERS = [
+  { name: 'Community', price: 'Free', per: 'forever', who: 'Trying it, or one team running it themselves', lic: 'Apache-2.0', items: ['CLI, assistant connector and the local Desk', 'Starter skills and guard tests on every model', 'Signed releases, corrections and receipts', 'Slack app', 'Help from the community on GitHub'], cta: ['Get started', '/install/'] },
+  { name: 'Team', price: '€9,000', per: 'a year, up to 100 people', who: 'A company or business unit rolling AI out', lic: 'Commercial licence', featured: true, items: ['Everything in Community', 'Strict privacy mode for works councils and GDPR', 'Pilot and quarterly reports against agreed goals', 'Smart sorting of incoming corrections', 'Microsoft Teams app', 'Email support, next business day'], cta: ['Start a free 60-day pilot', '/pilot/'] },
+  { name: 'Enterprise', price: 'From €24,000', per: 'a year, up to 500 people', who: 'Larger or regulated companies', lic: 'Commercial licence and contract', items: ['Everything in Team', 'Single sign-on and user sync', 'Audit log export', 'Managed hosting in the EU', 'Data processing agreement and your security questionnaire, filled in', 'IP indemnity and 99.5% uptime SLA on hosting'], cta: ['Talk to us', null] },
+];
+
+function pricing() {
+  const card = t => `<div class="spec-item">
+<span class="spec-num">${esc(t.name.toUpperCase())}${t.featured ? ' · MOST COMPANIES' : ''}</span>
+<strong class="disp">${esc(t.price)}</strong>
+<p class="sm-txt muted">${esc(t.per)} · ${esc(t.lic)}</p>
+<p>${esc(t.who)}</p>
+<ul class="next-list">${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+<div class="flex-row mt-md"><a class="brutal-btn${t.featured ? '' : ' brutal-btn-sec'}" href="${t.cta[1] ?? pilotMail}">${esc(t.cta[0])}</a></div>
+</div>`;
+  const body = `
+<section class="web-band">
+<div class="web-in stack-md">
+<div class="web-title-rule">
+<span class="px-label px-pill">PRICING</span>
+<h1 class="brand-h1">Free to try. Paid when your company relies on it.</h1>
+<p class="brand-lead">The core is open source and free for anyone. Companies that roll it out across teams buy the paid edition, after a free 60-day pilot with goals you agree up front.</p>
+</div>
+<div class="spec-grid it-grid">
+${TIERS.map(card).join('\n')}
+</div>
+<p class="sm-txt muted">Prices exclude VAT. Some paid features are still being built: ask what's ready today before you sign, and pay only for what's in your order form.</p>
+
+<div>
+<div class="section-label">Add-ons</div>
+<div class="table-box-brutal">
+<table class="resp-table">
+<thead><tr><th>Add-on</th><th>Price</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td data-label="Add-on"><strong>Onboarding sprint</strong></td><td data-label="Price">€6,000, fixed</td><td data-label="What you get">Two weeks: three skills built from your real documents, guard tests on your models, and your curators trained.</td></tr>
+<tr><td data-label="Add-on"><strong>Partner licence</strong></td><td data-label="Price">Free for consultants</td><td data-label="What you get">A sandbox, a margin on licences you resell, and a clean handover to your client's named curator.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div>
+<div class="section-label">Fair questions</div>
+<div class="spec-grid it-grid">
+<div class="spec-item"><span class="spec-num">WHY PAY FOR OPEN SOURCE?</span><strong>You pay for what a company needs</strong><p>The free core is enough for one team. The paid edition adds what a whole company needs: privacy mode, reports for leadership, Teams, support, and a vendor who stands behind it.</p></div>
+<div class="spec-item"><span class="spec-num">WHAT IF WE STOP PAYING?</span><strong>You keep everything</strong><p>When a licence ends, your workspace runs as Community. No skill, test, release or correction is locked or deleted. Your knowledge stays in your own repo or wiki.</p></div>
+<div class="spec-item"><span class="spec-num">WHAT LEAVES OUR COMPANY?</span><strong>Nothing</strong><p>The paid edition runs where the free one does: your laptops, repo or server. The licence key is checked offline. <a href="/it-review/">IT review page →</a></p></div>
+</div>
+</div>
+</div>
+</section>`;
+  return layout({ path: '/pricing/', title: 'Pricing', description: 'Skill Monster pricing: a free open-source core, Team at €9,000 a year for up to 100 people, Enterprise from €24,000 a year. Every company starts with a free 60-day pilot.', body, note: 'Open-source core (Apache-2.0) · Prices exclude VAT' });
+}
+
+function pilot() {
+  const body = `
+<section class="web-band">
+<div class="web-in stack-md">
+<div class="web-title-rule">
+<span class="px-label px-pill px-pill-monster">FREE 60-DAY PILOT</span>
+<h1 class="brand-h1">Prove it on your own AI, in 60 days.</h1>
+<p class="brand-lead">You agree what success looks like before you start. Skill Monster measures it for you. If it's met, the price you agreed on day 0 applies; if not, you walk away and keep everything.</p>
+</div>
+<div class="table-box-brutal">
+<table class="resp-table">
+<thead><tr><th>When</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td data-label="When"><strong>Before day 0</strong></td><td data-label="What happens">A two-page pilot agreement: free evaluation licence, confidentiality, your data stays in your systems, and the price of the paid year written in. We agree three to five success criteria with you.</td></tr>
+<tr><td data-label="When"><strong>Week 1</strong></td><td data-label="What happens">Set up inside your company. You name a sponsor and a curator for each skill. Your first skill goes live from a <a href="/starters/">starter</a>.</td></tr>
+<tr><td data-label="When"><strong>Weeks 2 to 6</strong></td><td data-label="What happens">People flag wrong answers, curators approve fixes, every model is checked. A 30-minute check-in each week.</td></tr>
+<tr><td data-label="When"><strong>Day 45</strong></td><td data-label="What happens"><span class="mono">skill-monster pilot report</span> measures the pilot against your criteria. Counts only, safe to forward.</td></tr>
+<tr><td data-label="When"><strong>Day 60</strong></td><td data-label="What happens">Criteria met: the paid year starts at the agreed price unless you cancel in writing. Not met: extend once by 30 days, or part ways and keep everything you built.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div>
+<div class="section-label">Typical success criteria</div>
+<ul class="next-list">
+<li>Three skills live, passing on every AI model you use</li>
+<li>At least 25 people using them</li>
+<li>Ten or more wrong answers fixed, with a median under five working days</li>
+</ul>
+</div>
+
+<div class="callout">
+<span class="dot dot-ok mt-sm"></span>
+<div><strong>German company?</strong> Strict privacy mode is on for pilots, and there's a page for your works council: no record points at a person, and nothing ranks employees. <a href="/it-review/">How it handles data →</a></div>
+</div>
+
+<div class="share-line">
+<span>Email <a href="${pilotMail}">${esc(config.contactEmail)}</a> with your company, roughly how many people would use it, which AI models you use, and whether you chat in Slack or Teams.</span>
+<div class="flex-row"><a class="brutal-btn" href="${pilotMail}">Start a pilot</a><a class="brutal-btn brutal-btn-sec" href="/pricing/">See pricing</a></div>
+</div>
+</div>
+</section>`;
+  return layout({ path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria you agree up front. Counts-only pilot report, works-council-ready privacy mode, keep everything you build.', body, note: 'Open-source core (Apache-2.0) · No cookies or tracking scripts' });
 }
 
 function startersIndex() {
@@ -911,6 +1032,8 @@ assets();
 const pages = {
   'index.html': landing(),
   'it-review/index.html': itReview(),
+  'pricing/index.html': pricing(),
+  'pilot/index.html': pilot(),
   'install/index.html': install(),
   'starters/index.html': startersIndex(),
   'skills/metric-definitions/index.html': publicSkillSample(),
