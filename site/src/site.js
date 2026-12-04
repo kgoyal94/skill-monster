@@ -1,4 +1,17 @@
-// Copy buttons and tabs. Everything else on the site works without JavaScript.
+// Phone menu, copy buttons and tabs. Everything else on the site works without JavaScript.
+(function () {
+  var btn = document.getElementById('menu-toggle');
+  var drawer = document.getElementById('mob-drawer');
+  if (!btn || !drawer) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var open = drawer.hidden;
+    drawer.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+})();
+
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-copy]');
   if (!b) return;
@@ -64,10 +77,3 @@ document.addEventListener('click', function (e) {
   if (hit) select(hit.block, hit.btn);
 })();
 
-// On phones the nav scrolls sideways; keep the current page's link in view.
-(function () {
-  var nav = document.querySelector('.web-nav-links'), a = nav && nav.querySelector('a.active');
-  if (!a || nav.scrollWidth <= nav.clientWidth) return;
-  var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
-  if (r.right > n.right - 32) nav.scrollLeft += r.left - n.left - 16;
-})();

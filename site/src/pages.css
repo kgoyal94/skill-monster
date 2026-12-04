@@ -146,10 +146,6 @@
   .hero-facts{flex-direction:column;align-items:flex-start;gap:3px}
 }
 @media (max-width:600px){
-  .install-hero-card{display:none}
-  .tab-list{flex-wrap:wrap}
-  .tab-btn{flex:1 1 40%;border-bottom:2px solid var(--web-border)}
-  .tab-btn:nth-child(2n){border-right:0}
 }
 .sponsor-ask{margin:14px 0 0;font-size:var(--fs-md);color:var(--text-2);padding-left:10px;border-left:4px solid var(--monster)}
 /* Commands wrap at spaces and hyphens on phones, never mid-word or mid-flag. */
@@ -162,8 +158,6 @@
 .crit-item .stamp,.crit-item .tag{font-size:11.5px}
 .receipt-stamps,.receipt-stamps .px-label{font-size:11px}
 .section-label{color:var(--text-2)}
-.web-nav-in>.sm-badge{flex:none}
-.web-nav-links{margin-right:auto}
 /* Short pages (404) keep the footer at the bottom of the screen */
 .web-shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .web-shell>main{flex:1 0 auto}
@@ -171,12 +165,6 @@
 p .mono,li .mono,dd .mono{white-space:nowrap}
 @media (max-width:560px){
   :root{--fs-md:15.5px}
-  .web-nav-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:10px 16px 0}
-  .web-nav-meta{grid-row:1;grid-column:2;justify-self:end;gap:10px;font-size:11.5px}
-  .web-nav-links{grid-column:1/-1;margin:6px -16px 0;padding:0 16px;gap:0 20px;font-size:14.5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .web-nav-links::-webkit-scrollbar{display:none}
-  .web-nav-links a{padding:10px 0 12px}
-  .web-nav-links a:last-child{padding-right:24px}
   .web-band{padding-left:16px;padding-right:16px}
   .hero-facts span{white-space:normal}
   .web-foot-links{gap:4px 18px}
@@ -186,4 +174,44 @@ p .mono,li .mono,dd .mono{white-space:nowrap}
   .resp-table td{display:flow-root;padding:5px 0 5px 8.6em}
   .resp-table td::before{float:left;width:7.6em;margin:2px 0 0 -8.6em}
   .resp-table tr:has(td[data-label="#"]) td{padding-left:0}
+}
+
+
+/* Get started page: a shorter hero (what you need sits beside the intro, so step 1 is on screen on a
+   laptop), and step tabs that always fit in one row. On phones they become a 1-5 stepper. */
+.install-hero{padding-top:28px;padding-bottom:28px}
+.install-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:center;padding:24px 28px}
+.install-hero-in .brand-h1{margin-top:10px}
+.install-hero .need-box{max-width:none;box-shadow:4px 4px 0 var(--hard-shadow-m)}
+.need-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.need-head .section-label{margin:0}
+.need-foot{margin-top:10px;padding-top:8px;border-top:1px solid var(--border)}
+[data-tabs="step"] .tab-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}
+[data-tabs="step"] .tab-list[hidden]{display:none}
+[data-tabs="step"] .tab-btn{min-width:0;padding:12px 14px}
+@media (max-width:980px){
+  [data-tabs="step"] .tab-btn{padding:10px 10px;gap:7px;font-size:var(--fs-sm)}
+}
+@media (max-width:860px){
+  .install-hero-in{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media (max-width:760px){
+  [data-tabs="step"] .tab-btn{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:10px 4px 12px;border-bottom:0}
+  [data-tabs="step"] .tab-btn:nth-child(2n){border-right:2px solid var(--web-border)}
+  [data-tabs="step"] .tab-btn:last-child{border-right:0}
+  [data-tabs="step"] .tab-txt{align-items:center;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere;hyphens:none}
+  [data-tabs="step"] .tab-time{display:none}
+}
+@media (max-width:560px){
+  .install-hero{padding-top:20px;padding-bottom:20px}
+  .install-hero-in{padding:18px 16px}
+  [data-tabs="step"] .tab-num{width:26px;height:26px}
+  [data-tabs="step"] .tab-txt{font-size:12px}
+}
+.cmd-w{white-space:pre}
+@media (max-width:560px){.install-hero .need-foot{display:none}}
+[data-tabs],.tab-panel,[id^="step-"]{scroll-margin-top:84px}
+@media (max-width:380px){
+  [data-tabs="step"] .tab-btn{padding:10px 1px 12px}
+  [data-tabs="step"] .tab-txt{font-size:11px;letter-spacing:-.01em;overflow-wrap:normal}
 }

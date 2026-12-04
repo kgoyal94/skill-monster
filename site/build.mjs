@@ -21,8 +21,8 @@ const sprite = fs.readFileSync(path.join(here, 'src/sprite.svg'), 'utf8').trim()
 const fontsCss = fs.readFileSync(path.join(repo, 'desk-ui/fonts.css'), 'utf8').replace(/url\(fonts\//g, 'url(/assets/fonts/');
 const srcFile = f => fs.readFileSync(path.join(here, 'src', f), 'utf8');
 const ASSET_BODY = {
-  'site.css': [fontsCss, ...['design.css', 'site.css', 'pages.css'].map(srcFile)].join('\n'),
-  'v5.css': [fontsCss, srcFile('v5.css')].join('\n'),
+  'site.css': [fontsCss, ...['design.css', 'site.css', 'pages.css', 'header.css'].map(srcFile)].join('\n'),
+  'v5.css': [fontsCss, srcFile('v5.css'), srcFile('header.css')].join('\n'),
   'site.js': srcFile('site.js'),
   'v5.js': srcFile('v5.js'),
 };
@@ -64,14 +64,38 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 
 // ---------- layout ----------
 const NAV = [['/use-cases/', 'Use cases'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
+
+// One header for every page, so the nav doesn't jump between the v5 pages (overview, pilot, pricing,
+// use cases) and the rest. On phones the links fold into a menu button that site.js / v5.js reveal;
+// the pilot button stays visible. navActive overrides the highlighted link (pattern pages sit under Use cases).
+function siteHeader({ active = '', navActive = null, ctaHref = '/pilot/#start' } = {}) {
+  const on = navActive ?? active;
+  const link = ([href, label]) => {
+    const hit = href === '/' ? on === '/' : on.startsWith(href);
+    return `<a href="${href}"${hit ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
+  };
+  return `<header class="web-nav-bar">
+<div class="web-nav-in">
+<a class="sm-badge" href="/" aria-label="Skill Monster home"><span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-hungry"/></svg></span><span class="disp">Skill Monster</span></a>
+<nav class="web-nav-links" aria-label="Site">
+${NAV.map(link).join('\n')}
+</nav>
+<div class="nav-actions">
+<button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu" hidden><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+<a class="brutal-btn nav-cta" href="${ctaHref}">Start free pilot</a>
+</div>
+</div>
+<nav class="mob-drawer" id="mob-drawer" aria-label="Menu" hidden>
+<div class="mob-drawer-links">
+${[['/', 'Overview'], ...NAV].map(link).join('\n')}
+</div>
+</nav>
+</header>`;
+}
 const pilotMail = `mailto:${config.contactEmail}?subject=${encodeURIComponent('Skill Monster pilot')}`;
 
 function layout({ path: p, title, description, body, note, full = false, active }) {
   const act = active ?? p;
-  const nav = NAV.map(([href, label]) => {
-    const on = href === '/' ? act === '/' : act.startsWith(href);
-    return `<a${on ? ' class="active" aria-current="page"' : ''} href="${href}">${label}</a>`;
-  }).join('');
   const source = config.repoPublic
     ? `<a href="${config.repoUrl}">Source on GitHub</a>`
     : `<span class="t-dim">Source opens on GitHub at launch</span>`;
@@ -100,15 +124,7 @@ function layout({ path: p, title, description, body, note, full = false, active 
 ${sprite}
 <div class="view-web">
 <div class="web-shell">
-<header class="web-nav-bar">
-<div class="web-nav-in">
-<a class="sm-badge" href="/" aria-label="Skill Monster home">${tile('hungry')}<span class="disp">Skill Monster</span></a>
-<nav class="web-nav-links" aria-label="Site">
-${nav}
-</nav>
-<div class="web-nav-meta"><a class="brutal-btn btn-sm" href="/pilot/#start">Start free pilot</a></div>
-</div>
-</header>
+${siteHeader({ active: act })}
 <main id="main">
 ${body}
 </main>
@@ -200,7 +216,9 @@ const STEPS = `<div class="steps-7">
 </div>`;
 
 // The setup path, in order. The overview's curator tab and the install page both read this list.
-const cmdBox = (c, note) => `<div class="cmd-row"><pre class="mono mono-box">${esc(c)}</pre>${copyBtn(c, 'btn btn-sm')}</div>${note ? `<p class="sm-txt muted cmd-note">${note}</p>` : ''}`;
+// Each word of a command is kept whole, so a phone wraps between words and never splits a flag ("-" / "-offline").
+const cmdWords = c => esc(c).split(' ').map(w => `<span class="cmd-w">${w}</span>`).join(' ');
+const cmdBox = (c, note) => `<div class="cmd-row"><pre class="mono mono-box">${cmdWords(c)}</pre>${copyBtn(c, 'btn btn-sm')}</div>${note ? `<p class="sm-txt muted cmd-note">${note}</p>` : ''}`;
 const mcpAdd = `claude mcp add skill-monster -e SKILL_MONSTER_ROOT="$PWD" -- ${isNpm ? 'npx -y skill-monster' : 'skill-monster'} mcp`;
 const INSTALL_STEPS = [
   {
@@ -274,29 +292,23 @@ ${i < INSTALL_STEPS.length - 1 ? `<div class="step-nav"><a class="brutal-btn" hr
       : `<div class="step-nav"><span class="sm-badge">${tile('full')}<strong>That's the whole setup.</strong></span></div>`}`,
   }));
   const body = `
-<section class="web-band hero-grid">
+<section class="web-band hero-grid install-hero">
 <div class="web-in">
-<div class="brand-hero">
+<div class="brand-hero install-hero-in">
 <div>
 <span class="px-label px-pill px-pill-monster">GET STARTED · v${esc(VERSION)}</span>
 <h1 class="brand-h1">Set it up one step at a time.</h1>
 <p class="brand-lead">Five steps, in order. Each one ends with something working, so you can stop after any of them. Step 1 needs no keys and sends nothing anywhere.</p>
 ${isNpm ? '' : `<div class="callout callout-warn mt-md"><span class="dot dot-warn mt-sm"></span><div><strong>Not on npm yet.</strong> Today it installs from a packed file. The day the repo opens, this page switches to <span class="mono">npx skill-monster init</span>.</div></div>`}
-<div class="need-box mt-md">
-<span class="section-label">You'll need</span>
+</div>
+<div class="need-box">
+<div class="need-head"><span class="section-label">You'll need</span><span class="m-tile m-tile-xs need-egg">${m('egg', 'm-20', '')}</span></div>
 <ul>
 <li>Node 20 or later</li>
 <li>A folder, ideally a Git repo your team can read</li>
 <li>Later, for step 3: model API keys, or a login such as Claude Code</li>
 </ul>
-</div>
-</div>
-<div class="bite-wrap-m install-hero-card">
-<div class="specimen-box bite-corner">
-${m('egg', 'm-88', 'A pixel monster hatching from an egg')}
-<span class="px-label px-pill px-pill-monster">READY TO HATCH</span>
-<div class="mono xs-txt t-dim">Free · Apache-2.0 · No sign-up</div>
-</div>
+<div class="mono xs-txt t-dim need-foot">Free · Apache-2.0 · No sign-up</div>
 </div>
 </div>
 </div>
@@ -334,7 +346,6 @@ const V5 = {
   'pattern-migration': { path: '/patterns/sql-migration/', title: 'AI-run data migration · Use cases', description: 'Teams use AI agents to migrate hundreds of data jobs. Skill Monster makes sure every fix to the rulebook the AI follows is approved, tested on every model and recorded, so later work cannot quietly break earlier work. An illustrative pattern.', wrap: 'cs-page' },
   pricing: { path: '/pricing/', title: 'Pricing', description: `Skill Monster pricing: a free open-source core, Team at ${listPrice('team')} a year for up to 100 people, Enterprise from ${listPrice('enterprise')} a year. Every company starts with a free 60-day pilot.` },
 };
-const V5_NAV = [['use-cases', '/use-cases/', 'Use cases'], ['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
 const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
 
 // Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
@@ -357,7 +368,6 @@ function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {
   // Pages without the form on them send every pilot button to the form on /pilot/.
   const hasForm = body.includes('id="start"');
   if (!hasForm) body = body.replaceAll('href="#start"', 'href="/pilot/#start"');
-  const navLink = ([key, href, label]) => `<a href="${href}"${key === navId ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
   const fullTitle = id === 'home' ? meta.title : `${meta.title} · Skill Monster`;
   const source = config.repoPublic ? `<a href="${config.repoUrl}">Source on GitHub</a>` : '';
   return `<!doctype html>
@@ -382,24 +392,7 @@ function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 ${sprite}
-<header class="web-nav-bar">
-<div class="web-nav-in">
-<a class="sm-badge" href="/" aria-label="Skill Monster home"><span class="m-tile m-tile-xs"><svg class="m-16" aria-hidden="true"><use href="#m-hungry"/></svg></span><span class="disp">Skill Monster</span></a>
-<nav class="web-nav-links" aria-label="Site">
-${V5_NAV.map(navLink).join('\n')}
-</nav>
-<div class="nav-actions">
-<button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu" hidden><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
-<a class="brutal-btn nav-cta" href="${hasForm ? '#start' : '/pilot/#start'}">Start free pilot</a>
-</div>
-</div>
-<nav class="mob-drawer" id="mob-drawer" aria-label="Menu" hidden>
-<div class="mob-drawer-links">
-<a href="/"${id === 'home' ? ' class="active"' : ''}>Overview</a>
-${V5_NAV.map(navLink).join('\n')}
-</div>
-</nav>
-</header>
+${siteHeader({ active: meta.path, navActive: navId === 'use-cases' ? '/use-cases/' : null, ctaHref: hasForm ? '#start' : '/pilot/#start' })}
 <main id="main"${meta.wrap ? ` class="${meta.wrap}"` : ''}>
 ${body}
 </main>
