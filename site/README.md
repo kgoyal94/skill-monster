@@ -30,7 +30,8 @@ Starter pages are generated from `starters/*/starter.yaml`, so they always match
 `wrangler.jsonc` at the repo root points Cloudflare at `site/dist`. In Workers & Pages, import this repo and set:
 
 - Deploy command: `npm ci --ignore-scripts && npm run site:build && npx wrangler deploy` (leave the build command empty, root directory `/`)
-- Non-production branch deploy command: `npm run site:build && npx wrangler versions upload`
+- Non-production branch deploy command: `npm ci --ignore-scripts && npm run site:build && npx wrangler versions upload`
+- Build variable: `NODE_VERSION` = `22`
 
 Keep the Worker name `skill-monster` (it must match `wrangler.jsonc`). Cloudflare's GitHub app needs access to this repo (github.com/settings/installations → Cloudflare Workers and Pages → Configure); without it, pushes to main don't start a build. Then add `skillmonster.ai` under Settings → Domains & Routes.
 
