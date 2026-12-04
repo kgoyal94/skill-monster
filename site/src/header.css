@@ -1,0 +1,36 @@
+/* Shared header: the same bar as the overview, pilot and pricing pages (v5.css), so moving between pages
+   doesn't change the nav. Sticky, mono links, boxed active page; on phones the links fold into a menu. */
+.web-nav-bar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:2px solid var(--border-strong)}
+.web-nav-in{max-width:1140px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap}
+.web-nav-bar .sm-badge{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:18px;font-weight:800;line-height:1;flex-shrink:0}
+.web-nav-links{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;font-size:14px}
+.web-nav-links a{padding:8px 10px;font-size:14px;font-family:var(--font-mono);font-weight:400;text-decoration:none;color:var(--text-2);border:2px solid transparent;border-radius:var(--r-sm);line-height:1.2;white-space:nowrap}
+.web-nav-links a:hover{color:var(--text);background:var(--surface-2);text-decoration:none;opacity:1}
+.web-nav-links a.active{color:var(--text);font-weight:600;text-decoration:none;border-color:var(--border-strong);background:var(--surface)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;background:var(--surface);color:var(--text);border:2px solid var(--border-strong);border-radius:var(--r-sm);cursor:pointer}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn .ic{width:18px;height:18px}
+.menu-btn{display:none}
+.nav-cta{min-height:44px;padding:8px 14px;font-family:var(--font-mono);font-size:13px;box-shadow:3px 3px 0 var(--hard-shadow)}
+.mob-drawer{border-top:2px solid var(--border-strong);background:var(--surface);padding:10px 14px 14px}
+.mob-drawer[hidden]{display:none}
+.mob-drawer-links{display:flex;flex-direction:column;gap:4px}
+.mob-drawer-links a{display:flex;align-items:center;min-height:44px;padding:8px 12px;font-family:var(--font-mono);font-size:14px;color:var(--text);text-decoration:none;border:2px solid transparent;border-radius:var(--r-sm)}
+.mob-drawer-links a.active{font-weight:600;border-color:var(--border-strong);background:var(--bg)}
+@media (max-width:860px){
+  .web-nav-in{padding:9px 16px;gap:10px}
+  .web-nav-links{gap:0}
+  .web-nav-links a{padding:8px 7px;font-size:13px}
+}
+@media (max-width:640px){
+  .web-nav-in{padding:7px 12px;gap:6px}
+  .web-nav-bar .sm-badge{font-size:14px;gap:6px}
+  .web-nav-bar .sm-badge .m-tile-xs{width:26px;height:26px}
+  .web-nav-in .sm-badge .disp{display:inline}
+  .web-nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-actions{gap:5px}
+  .nav-cta{padding:0 10px;font-size:12px;box-shadow:2px 2px 0 var(--hard-shadow)}
+}
+@media print{.mob-drawer,.menu-btn{display:none!important}}
