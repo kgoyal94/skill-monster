@@ -215,3 +215,9 @@ p .mono,li .mono,dd .mono{white-space:nowrap}
   [data-tabs="step"] .tab-btn{padding:10px 1px 12px}
   [data-tabs="step"] .tab-txt{font-size:11px;letter-spacing:-.01em;overflow-wrap:normal}
 }
+
+/* About and privacy pages */
+.prose-page p,.prose-page li{max-width:70ch;line-height:1.6}
+.prose-page ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.prose-page .kv-row{grid-template-columns:200px minmax(0,1fr)}
+@media (max-width:560px){.prose-page .kv-row{grid-template-columns:1fr}}
