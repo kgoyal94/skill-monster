@@ -4,6 +4,7 @@
 // Usage: node site/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import config from './config.mjs';
@@ -15,6 +16,17 @@ const pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'))
 const VERSION = pkg.version;
 const TGZ = `skill-monster-${VERSION}.tgz`;
 const sprite = fs.readFileSync(path.join(here, 'src/sprite.svg'), 'utf8').trim();
+
+// ---------- versioned assets ----------
+const fontsCss = fs.readFileSync(path.join(repo, 'desk-ui/fonts.css'), 'utf8').replace(/url\(fonts\//g, 'url(/assets/fonts/');
+const srcFile = f => fs.readFileSync(path.join(here, 'src', f), 'utf8');
+const ASSET_BODY = {
+  'site.css': [fontsCss, ...['design.css', 'site.css', 'pages.css'].map(srcFile)].join('\n'),
+  'v5.css': [fontsCss, srcFile('v5.css')].join('\n'),
+  'site.js': srcFile('site.js'),
+  'v5.js': srcFile('v5.js'),
+};
+const asset = name => `/assets/${name}?v=${crypto.createHash('sha256').update(ASSET_BODY[name]).digest('hex').slice(0, 10)}`;
 
 // ---------- helpers ----------
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,8 +92,8 @@ function layout({ path: p, title, description, body, note, full = false, active 
 <meta name="theme-color" content="#16140F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}">
+<script src="${asset('site.js')}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -335,7 +347,7 @@ function priceTip(key) {
   const other = Object.entries(FX_SIGN).map(([cur, sign]) => `<span>${sign}${(Math.round(amount * config.fx[cur] / 100) * 100).toLocaleString('en-US')}</span>`).join('');
   const id = `fx-${++priceSeq}`;
   return `<span class="fx"><button type="button" class="fx-btn" aria-describedby="${id}" aria-expanded="false">${listPrice(key)}</button>`
-    + `<span class="fx-tip" role="tooltip" id="${id}"><span class="fx-row">About ${other}</span>`
+    + `<span class="fx-tip" role="tooltip" id="${id}" hidden><span class="fx-row">About ${other}</span>`
     + `<span class="fx-note">Approximate, at ${esc(config.fx.asOf)} rates. Billed in US dollars; ask for a euro or pound invoice.</span></span></span>`;
 }
 const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
@@ -364,8 +376,8 @@ function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {
 <meta name="theme-color" content="#16140F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/v5.css">
-<script src="/assets/v5.js" defer></script>
+<link rel="stylesheet" href="${asset('v5.css')}">
+<script src="${asset('v5.js')}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -645,16 +657,14 @@ function notFound() {
 }
 
 // ---------- assets ----------
+// CSS and JS are linked with a content hash (?v=…), so a deploy never pairs new HTML with a stylesheet a
+// browser cached from the last one (/assets/* is cached for a day). Without this, phones showed prices as a
+// blank pill with the currency tooltip dumped inline until their cache expired.
 function assets() {
   const fontsDir = path.join(repo, 'desk-ui/fonts');
   fs.mkdirSync(path.join(out, 'assets/fonts'), { recursive: true });
   for (const f of fs.readdirSync(fontsDir)) fs.copyFileSync(path.join(fontsDir, f), path.join(out, 'assets/fonts', f));
-  const fonts = fs.readFileSync(path.join(repo, 'desk-ui/fonts.css'), 'utf8').replace(/url\(fonts\//g, 'url(/assets/fonts/');
-  const css = [fonts, ...['design.css', 'site.css', 'pages.css'].map(f => fs.readFileSync(path.join(here, 'src', f), 'utf8'))].join('\n');
-  fs.writeFileSync(path.join(out, 'assets/site.css'), css);
-  fs.writeFileSync(path.join(out, 'assets/v5.css'), [fonts, fs.readFileSync(path.join(here, 'src/v5.css'), 'utf8')].join('\n'));
-  fs.copyFileSync(path.join(here, 'src/site.js'), path.join(out, 'assets/site.js'));
-  fs.copyFileSync(path.join(here, 'src/v5.js'), path.join(out, 'assets/v5.js'));
+  for (const [name, body] of Object.entries(ASSET_BODY)) fs.writeFileSync(path.join(out, 'assets', name), body);
   fs.copyFileSync(path.join(repo, 'desk-ui/mascot.svg'), path.join(out, 'favicon.svg'));
   for (const f of ['_headers', 'robots.txt']) fs.copyFileSync(path.join(here, 'src', f), path.join(out, f));
 }

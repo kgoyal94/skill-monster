@@ -1363,6 +1363,9 @@ strong,b{font-family:var(--font-mono);font-weight:600}
   transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;
   pointer-events:none;
 }
+/* The tip ships with the hidden attribute, so an old cached stylesheet can never show it inline at heading size.
+   This stylesheet takes over; the specificity beats the global [hidden] rule. */
+.fx-tip[hidden]{display:flex!important}
 .fx-row span + span::before{content:" · ";color:var(--term-dim)}
 .fx-note{font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--term-dim)}
 .fx-btn:hover + .fx-tip,
