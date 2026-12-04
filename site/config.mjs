@@ -10,10 +10,14 @@ export default {
   // Whether the GitHub repo is public. While it is private, the site never links to it,
   // because the link would be a 404 for everyone outside the project.
   repoPublic: true,
-  repoUrl: 'https://github.com/kgoyal94/skill-monster',
+  repoUrl: 'https://github.com/reborn-industries/skill-monster',
 
   // Where pilot and pricing requests go. Needs Cloudflare Email Routing (or a mailbox) for this address.
   contactEmail: 'pilot@skillmonster.ai',
+
+  // Shown on /about/ and /privacy/. Filters and security reviewers look for a named business behind a new domain.
+  company: 'Reborn Industries',
+  privacyUpdated: '4 December 2026',
 
   // Illustrative pattern pages (src/v5/pattern-*.html), e.g. the AI-run data migration use case.
   // Off until each story is cleared to publish. Off also hides that use case on the home page and /use-cases/.

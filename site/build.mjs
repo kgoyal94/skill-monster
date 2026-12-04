@@ -131,7 +131,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/use-cases/">Use cases</a><a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a>${source}
+<a href="/use-cases/">Use cases</a><a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
 <span class="mono t-dim">${esc(note ?? 'Open-source core (Apache-2.0) · No cookies or tracking scripts')}</span>
 </div>
 ${full ? `<span class="flex-row">${tile('full')}<span class="px-label t-m">FULL</span></span>` : ''}
@@ -399,7 +399,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a>${source}
+<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
 <span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
 </div>
 <span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
@@ -850,6 +850,88 @@ ${f.wrong ? `      <div class="uc-frame-bar">
   });
 }
 
+// ---------- about, privacy, security.txt ----------
+// Plain "who is behind this" and "what we collect" pages. Company web filters and security
+// reviewers look for these before they trust a new domain.
+function about() {
+  const mail = esc(config.contactEmail);
+  const body = `
+<section class="web-band">
+<div class="web-in stack-md prose-page">
+<div class="web-title-rule">
+<span class="px-label px-pill">ABOUT</span>
+<h1 class="brand-h1">Who makes Skill Monster</h1>
+<p class="brand-lead">Skill Monster is made by ${esc(config.company)}. It is business software: it helps companies keep the skills their AI assistants use correct, approved and tested on every model.</p>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">What it is</h2>
+<p>An open-source command-line tool (Apache-2.0) with a paid edition for larger teams. It runs on your own computers, with no Skill Monster server and no account. Companies start with a <a href="/pilot/">free 60-day pilot</a>, then a <a href="/pricing/">yearly licence</a>.</p>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h" id="contact">Contact</h2>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">Pilots, pricing, anything else</span><span class="kv-v"><a href="mailto:${mail}">${mail}</a></span></div>
+<div class="kv-row"><span class="kv-k">Security reports</span><span class="kv-v"><a href="mailto:${mail}?subject=${encodeURIComponent('Security report')}">${mail}</a>, subject "Security report". See <a href="/.well-known/security.txt">security.txt</a>.</span></div>
+${config.repoPublic ? `<div class="kv-row"><span class="kv-k">Source code</span><span class="kv-v"><a href="${esc(config.repoUrl)}">${esc(config.repoUrl.replace('https://', ''))}</a></span></div>` : ''}
+<div class="kv-row"><span class="kv-k">Package</span><span class="kv-v"><a href="https://www.npmjs.com/package/skill-monster">npmjs.com/package/skill-monster</a></span></div>
+</div>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">For IT and security teams</h2>
+<p>The <a href="/it-review/">IT review page</a> lists every network call the tool can make. This website sets no cookies and runs no trackers; see the <a href="/privacy/">privacy notice</a>.</p>
+</div>
+</div>
+</section>`;
+  return layout({ path: '/about/', title: 'About and contact', description: `Skill Monster is made by ${config.company}. Business software that keeps the skills your company's AI assistants use correct, approved and tested. Contact, security reports and source code.`, body });
+}
+
+function privacy() {
+  const mail = esc(config.contactEmail);
+  const body = `
+<section class="web-band">
+<div class="web-in stack-md prose-page">
+<div class="web-title-rule">
+<span class="px-label px-pill">PRIVACY</span>
+<h1 class="brand-h1">Privacy notice</h1>
+<p class="brand-lead">Short version: this website sets no cookies, runs no analytics or ad trackers, and has no sign-up. The Skill Monster tool sends nothing to us.</p>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">This website</h2>
+<ul>
+<li>No cookies, no analytics, no third-party scripts, fonts or embeds. Every file is served from skillmonster.ai.</li>
+<li>Our host, Cloudflare, processes basic request data such as IP address and browser type to deliver the site and protect it from attacks, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. We do not use that data to profile visitors.</li>
+<li>The pilot request form does not send anything to a server. It opens an email in your own mail app, and nothing is sent until you press Send.</li>
+</ul>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">When you email us</h2>
+<p>We use your name, work email, company and message only to reply and to run your pilot. We do not sell or share it, and we delete it on request.</p>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">The Skill Monster tool</h2>
+<p>The tool has no telemetry and no Skill Monster server. Your skills stay in your own files. The <a href="/it-review/">IT review page</a> lists the only connections it can make, each switched on by you.</p>
+</div>
+<div class="it-sec">
+<h2 class="web-sec-h">Contact</h2>
+<p>${esc(config.company)}, <a href="mailto:${mail}?subject=${encodeURIComponent('Privacy')}">${mail}</a>. To see, correct or delete what we hold about you, email us and we will reply within 30 days.</p>
+<p class="sm-txt muted">Last updated ${esc(config.privacyUpdated)}.</p>
+</div>
+</div>
+</section>`;
+  return layout({ path: '/privacy/', title: 'Privacy', description: 'Skill Monster privacy notice: no cookies, no analytics or trackers on this site, no telemetry in the tool. What we keep when you email us, and how to have it deleted.', body });
+}
+
+// RFC 9116. Expires must be under a year away; the build sets it 360 days out, so any deploy refreshes it.
+function securityTxt() {
+  const expires = new Date(Date.now() + 360 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  return `Contact: mailto:${config.contactEmail}
+Expires: ${expires}
+Preferred-Languages: en
+Canonical: ${config.origin}/.well-known/security.txt
+Policy: ${config.origin}/it-review/
+`;
+}
+
 // ---------- build ----------
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -863,12 +945,15 @@ const pages = {
   'install/index.html': install(),
   'starters/index.html': startersIndex(),
   'skills/metric-definitions/index.html': publicSkillSample(),
+  'about/index.html': about(),
+  'privacy/index.html': privacy(),
   '404.html': notFound(),
 };
 for (const s of starters) pages[`starters/${s.id}/index.html`] = starterPage(s);
 // Pattern pages go live only when config.patterns is on (each story needs sign-off first).
 if (config.patterns) pages['patterns/sql-migration/index.html'] = v5Page('pattern-migration', { navId: 'use-cases' });
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
+write('.well-known/security.txt', securityTxt());
 
 const urls = Object.keys(pages).filter(p => p !== '404.html').map(p => `${config.origin}/${p.replace(/index\.html$/, '')}`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
