@@ -1563,3 +1563,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .kit-more ol,.kit-more ul{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .uc-hub-eng{margin-top:18px;font-size:14px;color:var(--text-2)}
 .uc-hub-eng a{color:var(--text);font-weight:600}
+
+/* Home: pricing strip folded into the pilot band */
+.pilot-price{margin-top:40px}
+.pilot-price-note{margin:14px 0 0;font-size:15px;line-height:1.48;color:var(--text-2)}
