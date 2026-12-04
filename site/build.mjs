@@ -51,7 +51,7 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 }
 
 // ---------- layout ----------
-const NAV = [['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/starters/', 'Starter skills'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
+const NAV = [['/use-cases/', 'Use cases'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
 const pilotMail = `mailto:${config.contactEmail}?subject=${encodeURIComponent('Skill Monster pilot')}`;
 
 function layout({ path: p, title, description, body, note, full = false, active }) {
@@ -103,7 +103,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a>${source}
+<a href="/use-cases/">Use cases</a><a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a>${source}
 <span class="mono t-dim">${esc(note ?? 'Open-source core (Apache-2.0) · No cookies or tracking scripts')}</span>
 </div>
 ${full ? `<span class="flex-row">${tile('full')}<span class="px-label t-m">FULL</span></span>` : ''}
@@ -318,10 +318,11 @@ const listPrice = k => '$' + config.prices[k].toLocaleString('en-US');
 const V5 = {
   home: { path: '/', title: 'Skill Monster · Your AI is confidently wrong about your company', description: `Your AI is confidently wrong about your company. Skill Monster fixes it: anyone flags a wrong answer, an owner approves, and the fix is tested on every model. Free 60-day pilot, then from ${listPrice('team')} a year. Open-source core.` },
   pilot: { path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria and a price you agree on day 0. Counts-only day-45 report. Walk away and keep everything you built.' },
-  'pattern-migration': { path: '/patterns/sql-migration/', title: 'Pattern: AI-run data migration', description: 'Teams use AI agents to migrate hundreds of data jobs. Skill Monster makes sure every fix to the rules the AI follows is approved, tested on every model and recorded, so later work cannot quietly break earlier work. An illustrative pattern.', wrap: 'cs-page' },
+  'use-cases': { path: '/use-cases/', title: 'Use cases', description: 'Where your company\'s AI is confidently wrong today: metrics, support, pricing, security questionnaires, people policies, and the rulebooks AI agents follow. Each comes with a ready-made starter, so a free 60-day pilot is live in week 1.' },
+  'pattern-migration': { path: '/patterns/sql-migration/', title: 'AI-run data migration · Use cases', description: 'Teams use AI agents to migrate hundreds of data jobs. Skill Monster makes sure every fix to the rulebook the AI follows is approved, tested on every model and recorded, so later work cannot quietly break earlier work. An illustrative pattern.', wrap: 'cs-page' },
   pricing: { path: '/pricing/', title: 'Pricing', description: `Skill Monster pricing: a free open-source core, Team at ${listPrice('team')} a year for up to 100 people, Enterprise from ${listPrice('enterprise')} a year. Every company starts with a free 60-day pilot.` },
 };
-const V5_NAV = [['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/starters/', 'Starter skills'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
+const V5_NAV = [['use-cases', '/use-cases/', 'Use cases'], ['pilot', '/pilot/', 'Pilot'], ['pricing', '/pricing/', 'Pricing'], [null, '/it-review/', 'IT review'], [null, '/install/', 'Get started']];
 const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
 
 // Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
@@ -339,10 +340,12 @@ function priceTip(key) {
 }
 const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
 
-function v5Page(id) {
-  const meta = V5[id];
-  const body = v5Src(`${id}.html`).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
-  const navLink = ([key, href, label]) => `<a href="${href}"${key === id ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
+function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {}) {
+  let body = src.replace(/\{\{(UC_\w+)\}\}/g, (_, k) => UC_TOKENS[k]()).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
+  // Pages without the form on them send every pilot button to the form on /pilot/.
+  const hasForm = body.includes('id="start"');
+  if (!hasForm) body = body.replaceAll('href="#start"', 'href="/pilot/#start"');
+  const navLink = ([key, href, label]) => `<a href="${href}"${key === navId ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
   const fullTitle = id === 'home' ? meta.title : `${meta.title} · Skill Monster`;
   const source = config.repoPublic ? `<a href="${config.repoUrl}">Source on GitHub</a>` : '';
   return `<!doctype html>
@@ -375,7 +378,7 @@ ${V5_NAV.map(navLink).join('\n')}
 </nav>
 <div class="nav-actions">
 <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mob-drawer" aria-label="Open menu" hidden><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
-<a class="brutal-btn nav-cta" href="${id === 'home' || id === 'pilot' ? '#start' : '/pilot/#start'}">Start free pilot</a>
+<a class="brutal-btn nav-cta" href="${hasForm ? '#start' : '/pilot/#start'}">Start free pilot</a>
 </div>
 </div>
 <nav class="mob-drawer" id="mob-drawer" aria-label="Menu" hidden>
@@ -391,7 +394,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/">Overview</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a>${source}
+<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a>${source}
 <span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
 </div>
 <span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
@@ -560,94 +563,6 @@ ${STEPS}
   return layout({ path: '/starters/', title: 'Starter skills', description: `${starters.length} starter skills for Skill Monster: product analytics, support answers, pricing, engineering house rules, security questionnaires, people policies and data warehouse KBs.`, body, note: 'Starters are Apache-2.0 files in the package · No usage tracking' });
 }
 
-function starterPage(s) {
-  const sections = s.sections.map(sec => {
-    const lines = (sec.template ?? '').trim().split('\n').filter(l => l.trim());
-    const blanks = lines.filter(l => l.includes('Not defined yet:')).map(l => l.replace(/^.*Not defined yet:\s*/, '').replace(/\.\s*Ask.*$/, ''));
-    const fills = [...new Set([...(sec.template ?? '').matchAll(/\{\{(\w+)(?:\|([^}]+))?\}\}/g)].filter(([, k]) => k !== 'owner').map(([, k, l]) => l ?? s.labels[k] ?? k))];
-    return `<div class="outline-card">
-<div class="flex-between"><strong>${esc(sec.title)}</strong><span class="stamp${blanks.length ? ' stamp-monster' : ''}">${blanks.length ? 'Fill-in + blanks' : 'Fill-in'}</span></div>
-<ul class="outline-list">
-${fills.map(f => `<li>${esc(f[0].toUpperCase() + f.slice(1))} <span class="mono xs-txt muted">(from your answers)</span></li>`).join('\n')}
-${blanks.map(b => `<li>${esc(b)} <span class="mono xs-txt muted">(visible blank until filled)</span></li>`).join('\n')}
-${!fills.length && !blanks.length ? `<li class="muted">${esc(lines[0] ?? 'Grows from week-one questions')}</li>` : ''}
-</ul>
-</div>`;
-  }).join('\n');
-
-  const body = `
-<section class="web-band">
-<div class="web-in stack-md">
-<nav class="flex-row xs-txt mono muted" aria-label="Breadcrumb"><a href="/starters/">← All starter skills</a><span>/</span><span>${esc(s.id)}</span></nav>
-<div class="flex-between web-title-rule">
-<div class="e5-head-brand">
-<span class="m-tile m-tile-lg">${m('egg', 'm-48')}</span>
-<div>
-<div class="flex-row">
-<span class="px-label px-pill px-pill-monster">EGGS · ${s.featured ? 'FEATURED STARTER' : 'STARTER'}</span>
-<span class="mono xs-txt muted">${s.sections.length} sections · ${s.tests.length} seeded tests</span>
-</div>
-<h1 class="brand-h1">${esc(s.title)}</h1>
-<p class="brand-lead">${esc(s.tagline)}</p>
-<p class="sm-txt muted mt-sm"><strong>For:</strong> ${esc(s.for)}. <strong>Usually owned by:</strong> ${esc(s.curator_hint ?? 'the team lead')}.</p>
-</div>
-</div>
-</div>
-
-<div class="bite-wrap bite-fit">
-${installBlock({ sub: `new ${s.id}`, chat: s.chat, bite: true })}
-</div>
-
-<div>
-<div class="section-label">From empty folder to week one</div>
-${STEPS}
-</div>
-</div>
-</section>
-
-<section class="web-band web-band-alt">
-<div class="web-in stack-md">
-<div>
-<h2 class="web-sec-h">Section outline (${s.sections.length} sections)</h2>
-<p class="web-sec-lead no-m">Sections fill from your interview answers. Anything you skip stays a visible blank until the owner fills it, so the assistant says it doesn't know instead of guessing.</p>
-</div>
-<div class="outline-grid">
-${sections}
-</div>
-</div>
-</section>
-
-<section class="web-band">
-<div class="web-in stack-md">
-<h2 class="web-sec-h">Setup interview (${s.interview.length} questions)</h2>
-<div class="table-box-brutal">
-<table class="resp-table">
-<thead><tr><th>#</th><th>Question</th></tr></thead>
-<tbody>
-${s.interview.map((q, i) => `<tr><td data-label="#" class="mono">${i + 1}</td><td data-label="Question">${esc(q.question)}${q.list ? ' <span class="mono xs-txt muted">(a list)</span>' : ''}${q.hint ? `<div class="xs-txt muted">${esc(q.hint)}</div>` : ''}</td></tr>`).join('\n')}
-</tbody>
-</table>
-</div>
-
-<h2 class="web-sec-h">${s.tests.length} seeded guard tests</h2>
-<div class="table-box-brutal">
-<table class="resp-table">
-<thead><tr><th>Test</th><th>Question</th><th>What a passing answer does</th></tr></thead>
-<tbody>
-${s.tests.map(t => `<tr><td data-label="Test" class="mono"><strong>${esc(t.id)}</strong></td><td data-label="Question">${esc(t.question)}</td><td data-label="Passing answer">${testExpectation(s, t)}</td></tr>`).join('\n')}
-</tbody>
-</table>
-</div>
-<p class="sm-txt muted">Highlighted parts come from your interview answers. Tests run on every model in your <span class="mono">skill-monster.yaml</span>; a model that fails one stays on the last version it passed.</p>
-
-<div class="share-line">
-<span>Starters are plain YAML in the package (<span class="mono">starters/${esc(s.id)}/starter.yaml</span>). Read it, change it.</span>
-<div class="flex-row"><a href="/starters/">All starters</a><a href="/install/">How to install</a></div>
-</div>
-</div>
-</section>`;
-  return layout({ path: `/starters/${s.id}/`, active: '/starters/', title: `${s.title} starter`, description: `${s.tagline} A Skill Monster starter skill with ${s.sections.length} sections, a ${s.interview.length}-question interview and ${s.tests.length} seeded guard tests.`, body, full: true });
-}
 
 function publicSkillSample() {
   const row = (model, ok, suite, ver) => `<tr>
@@ -722,7 +637,7 @@ function notFound() {
 <span class="px-label px-pill">404 · NOT FOUND</span>
 <h1 class="brand-h1">This page doesn't exist.</h1>
 <p class="brand-lead">The link may be old, or mistyped.</p>
-<div class="flex-row mt-md"><a class="brutal-btn" href="/">Go to the home page</a><a class="brutal-btn brutal-btn-sec" href="/starters/">Browse starter skills</a></div>
+<div class="flex-row mt-md"><a class="brutal-btn" href="/">Go to the home page</a><a class="brutal-btn brutal-btn-sec" href="/use-cases/">See use cases</a></div>
 </div>
 </div>
 </section>`;
@@ -744,6 +659,194 @@ function assets() {
   for (const f of ['_headers', 'robots.txt']) fs.copyFileSync(path.join(here, 'src', f), path.join(out, f));
 }
 
+// ---------- use cases ----------
+// Use cases are the sponsor's way in: where the company's AI is confidently wrong, who owns the truth and
+// what being wrong costs. Each one ships with a ready-made starter, so a pilot's first skill is live in week 1.
+// All wrong answers and numbers are illustrative. Pattern pages (config.patterns) stay off until each story
+// is cleared to publish.
+const USE_CASES = [
+  { id: 'metrics', group: 'answers', title: 'Metrics & data', tile: 'Users: 48,200', tag: 'Data', starter: 'product-analytics-kb',
+    wrong: 'Active users: 48,200', fix: 'Counts test accounts', owner: 'Data team', cost: 'Bad board numbers' },
+  { id: 'support', group: 'answers', title: 'Customer support', tile: '60-day refunds', tag: 'Support', starter: 'customer-support-answers',
+    wrong: 'Refunds are allowed for 60 days.', fix: 'The limit is 30', owner: 'Support ops', cost: 'Refunds the policy never allowed' },
+  { id: 'pricing', group: 'answers', title: 'Pricing & packaging', tile: 'Pro: $49/seat', tag: 'RevOps', starter: 'pricing-and-packaging',
+    wrong: 'Pro is $49 a seat.', fix: 'Retired last quarter', owner: 'RevOps', cost: 'Quotes you can’t honour' },
+  { id: 'security', group: 'answers', title: 'Security questionnaires', tile: 'ISO 27001 certified', tag: 'Security', starter: 'security-questionnaire-answers',
+    wrong: 'Yes, we hold ISO 27001.', fix: 'Still in progress', owner: 'Security / GRC', cost: 'Failed audit, stalled deals' },
+  { id: 'people', group: 'answers', title: 'People policies', tile: 'Leave carries over', tag: 'People', starter: 'people-policies',
+    wrong: 'Unused leave carries over in full.', fix: '5 days at most', owner: 'People ops', cost: 'HR disputes' },
+  { id: 'migration', group: 'agents', pattern: true, title: 'AI-run data migration', tile: 'Old NVL() rule', tag: 'Migration', starter: 'data-warehouse-kb',
+    href: '/patterns/sql-migration/', kicker: 'Strongest agent example', stamp: 'Pattern + starter rulebook',
+    lead: 'The agent does the work. Skill Monster guards its rulebook.',
+    wrong: 'Translate NVL() the old way.', fix: 'Broke month-end totals', owner: 'Migration lead', cost: 'Rework after cutover' },
+  { id: 'engineering', group: 'agents', title: 'Engineering house rules', tile: 'v1 payments client', tag: 'Engineering', starter: 'engineering-house-rules',
+    kicker: 'Coding agents', stamp: 'Ready-made starter', lead: 'Coding agents follow this year’s house rules, not last year’s.',
+    wrong: 'Use the v1 payments client.', fix: 'Deprecated', owner: 'Platform team', cost: 'Broken pull requests' },
+].filter(u => !u.pattern || config.patterns);
+
+// The use-case framing at the top of each starter page.
+const STARTER_FRAME = {
+  'product-analytics-kb': { group: 'answers', wrong: 'Active users: 48,200', fix: 'Actual: test accounts are excluded', usedBy: 'product, finance and leadership', cost: 'Bad board numbers', costSub: 'Every team quotes a different figure' },
+  'data-warehouse-kb': { group: 'answers', wrong: 'Q3 revenue includes refunds.', fix: 'Actual: revenue is net of refunds', usedBy: 'finance, operations and data', cost: 'Numbers that don’t reconcile', costSub: 'Month-end close slips' },
+  'customer-support-answers': { group: 'answers', wrong: 'Refunds are allowed for 60 days.', fix: 'Actual: the limit is 30 days', usedBy: 'the help bot, agents and billing', cost: 'Refunds the policy never allowed', costSub: 'Promises the company has to keep' },
+  'pricing-and-packaging': { group: 'answers', wrong: 'Pro is $49 a seat.', fix: 'Actual: retired last quarter', usedBy: 'sales, solutions and RevOps', cost: 'Quotes you can’t honour', costSub: 'Discounts nobody approved' },
+  'security-questionnaire-answers': { group: 'answers', wrong: 'Yes, we hold ISO 27001.', fix: 'Actual status: in progress', usedBy: 'sales, legal and GRC', cost: 'Failed audit, stalled deals', costSub: 'Wrong claims in buyer RFPs' },
+  'people-policies': { group: 'answers', wrong: 'Unused leave carries over in full.', fix: 'Actual: 5 days at most', usedBy: 'every employee', cost: 'HR disputes', costSub: 'Answers HR has to walk back' },
+  'engineering-house-rules': { group: 'agents', wrong: 'Use the v1 payments client.', fix: 'Actual: deprecated, use v2', usedBy: 'every coding agent', cost: 'Broken pull requests', costSub: 'Review time spent on old patterns' },
+};
+const GROUP = { answers: ['Answers people ask', '/use-cases/#answers'], agents: ['Work AI agents do', '/use-cases/#agents'] };
+const ucHref = u => u.href ?? `/starters/${u.starter}/`;
+const ownerIc = '<svg class="ic-xs" role="img" aria-label="Owner"><use href="#ic-user"/></svg>';
+
+const UC_TOKENS = {
+  UC_COUNT: () => String(USE_CASES.length),
+  // Home strip: the five answer use cases plus one agent tile (the migration pattern when it is published).
+  UC_TILES: () => {
+    const agent = USE_CASES.find(u => u.group === 'agents' && u.pattern) ?? USE_CASES.find(u => u.id === 'engineering');
+    return [...USE_CASES.filter(u => u.group === 'answers'), agent].map(u => `        <a class="uc-mini${u.group === 'agents' ? ' uc-mini-agent' : ''}" href="${ucHref(u)}">
+          <span class="uc-mini-line"><s class="strike-bite">${esc(u.tile)}</s></span>
+          <span class="uc-mini-own">${ownerIc}<span>${u.group === 'agents' ? 'Agent · ' : ''}${esc(u.tag)}</span><span class="uc-mini-arr" aria-hidden="true">→</span></span>
+        </a>`).join('\n');
+  },
+  UC_ROWS: () => USE_CASES.filter(u => u.group === 'answers').map(u => `        <div class="uc-row" role="listitem">
+          <div class="uc-row-title"><a href="${ucHref(u)}"><strong>${esc(u.title)}</strong></a></div>
+          <div class="uc-row-wrong"><s class="strike-bite">"${esc(u.wrong)}"</s><span class="uc-row-fix">${esc(u.fix)}</span></div>
+          <div class="uc-row-meta"><span class="uc-owner">${esc(u.owner)}</span><span class="uc-row-cost">${esc(u.cost)}</span></div>
+          <div class="uc-row-actions">
+            <a class="uc-row-go" href="${ucHref(u)}">Starter →</a>
+            <a class="uc-row-pilot" href="#start">Pilot this</a>
+          </div>
+        </div>`).join('\n'),
+  UC_AGENTS: () => USE_CASES.filter(u => u.group === 'agents').map((u, i) => {
+    const feat = i === 0;
+    const card = `<article class="uc-agent-card ${feat ? 'uc-agent-feat bite-corner' : 'uc-agent-sec'}">
+            <div class="uc-agent-top">
+              <span class="px-label px-pill ${feat && u.pattern ? 'px-pill-monster' : 'px-pill-ink'}">${esc(u.kicker)}</span>
+              <span class="stamp-dark">${esc(u.stamp)}</span>
+            </div>
+            <div class="uc-agent-feat-in">
+              <div class="uc-agent-col">
+                <h3>${esc(u.title)}</h3>
+                <p class="uc-agent-lead">${esc(u.lead)}</p>
+              </div>
+              <div class="uc-agent-col">
+                <div class="uc-agent-wrong"><s class="strike-bite">"${esc(u.wrong)}"</s><span>${esc(u.fix)}</span></div>
+                <dl class="uc-agent-meta">
+                  <div><dt>Owner</dt><dd>${esc(u.owner)}</dd></div>
+                  <div><dt>Cost</dt><dd>${esc(u.cost)}</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="uc-agent-foot">
+              ${feat ? '<span class="m-tile m-tile-md"><svg class="m-30" aria-hidden="true"><use href="#m-chewing"/></svg></span>\n              ' : ''}<div class="uc-agent-actions">
+                <a class="uc-agent-link" href="${ucHref(u)}">${u.pattern ? 'Read the pattern' : 'Starter'} →</a>
+                <a class="uc-agent-pilot" href="#start">Pilot this →</a>
+              </div>
+            </div>
+          </article>`;
+    return feat ? `        <div class="bite-wrap-m">\n          ${card}\n        </div>` : `        ${card}`;
+  }).join('\n'),
+};
+
+// Starter pages: the use-case framing for sponsors on top, the fast-start kit for skill owners and engineers below.
+function starterPage(s) {
+  const f = STARTER_FRAME[s.id] ?? { group: 'answers', wrong: '', fix: '', usedBy: s.for, cost: '', costSub: '' };
+  const [groupName, groupHref] = GROUP[f.group];
+  const sections = s.sections.map(sec => {
+    const blanks = (sec.template ?? '').includes('Not defined yet:');
+    return `<li><span class="kit-tag${blanks ? ' kit-tag-m' : ''}">${blanks ? 'Blanks' : 'Fill-in'}</span> ${esc(sec.title)}</li>`;
+  });
+  const questions = s.interview.map((q, i) => `<li><strong>Q${i + 1}:</strong> ${esc(q.question)}</li>`);
+  const tests = s.tests.map(t => `<li><strong>${esc(t.id)}:</strong> ${esc(t.question)}</li>`);
+  const kit = (num, label, title, items, full, fullLabel) => `<div class="kit-card">
+          <span class="px-label t-dim">${num} · ${label}</span>
+          <h3>${title}</h3>
+          <ul class="kit-list">
+${items.slice(0, 4).join('\n')}
+          </ul>${items.length > 4 ? `
+          <details class="kit-more"><summary>${fullLabel}</summary>${full}</details>` : ''}
+        </div>`;
+  const testTable = `<ul>${s.tests.map(t => `<li><strong>${esc(t.id)}</strong> ${esc(t.question)}<br>${testExpectation(s, t)}</li>`).join('')}</ul>`;
+  const src = `
+  <section class="web-band hero-band" aria-labelledby="st-h1">
+    <div class="web-in">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/use-cases/">← Use cases</a>
+        <span class="crumb-mid" aria-hidden="true">/</span>
+        <a class="crumb-mid" href="${groupHref}">${groupName}</a>
+        <span aria-hidden="true">/</span>
+        <span>${esc(s.title)}</span>
+      </nav>
+      <div class="pilot-title-lock">
+        <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-egg"/></svg></span>
+        <span class="px-label px-pill px-pill-monster">Ready-made starter</span>
+      </div>
+      <div class="st-meta">
+        <span>${s.sections.length} sections</span><span aria-hidden="true">·</span><span>${s.interview.length} questions</span><span aria-hidden="true">·</span><span>${s.tests.length} guard tests</span>
+      </div>
+      <h1 id="st-h1" class="hero-h1">${esc(s.title)}</h1>
+      <p class="hero-lead">${esc(s.tagline)}</p>
+${f.wrong ? `      <div class="uc-frame-bar">
+        <div class="uc-frame-cell uc-frame-wrong">
+          <span class="uc-frame-k">Sample wrong answer</span>
+          <span class="uc-frame-v"><s class="strike-bite">"${esc(f.wrong)}"</s></span>
+          <span class="uc-frame-sub">${esc(f.fix)}</span>
+        </div>
+        <div class="uc-frame-cell">
+          <span class="uc-frame-k">Owner</span>
+          <span class="uc-frame-v">${esc(s.curator_hint ?? 'The team lead')}</span>
+          <span class="uc-frame-sub">Used by ${esc(f.usedBy)}</span>
+        </div>
+        <div class="uc-frame-cell">
+          <span class="uc-frame-k">Cost when wrong</span>
+          <span class="uc-frame-v">${esc(f.cost)}</span>
+          <span class="uc-frame-sub">${esc(f.costSub)}</span>
+        </div>
+      </div>` : ''}
+      <div class="hero-cta-row">
+        <a class="brutal-btn" href="#start">Run this in your 60-day pilot</a>
+        <a class="brutal-btn brutal-btn-sec" href="#starter-kit">For engineers: starter setup ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt" id="starter-kit" aria-labelledby="st-kit-h2">
+    <div class="web-in">
+      <div class="sec-head">
+        <span class="px-label px-pill px-pill-ink">Fast-start kit · Live in week 1</span>
+        <h2 id="st-kit-h2" class="sec-h2">Start from a real structure, not a blank file.</h2>
+        <p class="sec-lead">Skipped interview answers stay visible blanks until the owner fills them, so the AI says it doesn't know instead of guessing.</p>
+      </div>
+      <div class="bite-wrap">
+        <div class="start-term bite-corner">
+          <div class="start-term-row">
+            <span class="start-prompt"><span class="t-dim">$</span> <strong>${esc(cmd(`new ${s.id}`))}</strong></span>
+            <button class="brutal-btn" type="button" data-copy="${esc(cmd(`new ${s.id}`))}"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>Copy</span></button>
+          </div>
+          <div class="start-term-row start-chat">
+            <span class="start-prompt">Or ask your assistant: <strong>"${esc(s.chat)}"</strong></span>
+            <button class="cmd-copy-btn" type="button" data-copy="${esc(s.chat)}"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>Copy</span></button>
+          </div>
+          <div class="start-alt">
+            <span>No account, no sign-up. Plain YAML in starters/${esc(s.id)}/starter.yaml.</span>
+            <a class="t-m" href="/install/">How to install →</a>
+          </div>
+        </div>
+      </div>
+      <div class="starter-kit-grid">
+        ${kit('01', 'Structure', `${s.sections.length} sections included`, sections, `<ul>${sections.join('')}</ul>`, `Show all ${s.sections.length} sections +`)}
+        ${kit('02', 'Setup interview', `${s.interview.length} plain questions`, questions, `<ol>${s.interview.map(q => `<li>${esc(q.question)}</li>`).join('')}</ol>`, `Show all ${s.interview.length} questions +`)}
+        ${kit('03', 'Guard tests', `${s.tests.length} seeded checks`, tests, testTable, `Show all ${s.tests.length} tests and what passing means +`)}
+      </div>
+      <p class="uc-hub-eng">Tests run on every model in your <span class="mono">skill-monster.yaml</span>. A model that fails one stays on the last version it passed. <a href="/starters/">All starters →</a></p>
+    </div>
+  </section>`;
+  return v5Page(`starter-${s.id}`, {
+    meta: { path: `/starters/${s.id}/`, title: `${s.title} · Use cases`, description: `${s.tagline} A ready-made Skill Monster starter: ${s.sections.length} sections, a ${s.interview.length}-question setup interview and ${s.tests.length} seeded guard tests. Run it in a free 60-day pilot.` },
+    src, navId: 'use-cases',
+  });
+}
+
 // ---------- build ----------
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -753,14 +856,15 @@ const pages = {
   'it-review/index.html': itReview(),
   'pricing/index.html': v5Page('pricing'),
   'pilot/index.html': v5Page('pilot'),
+  'use-cases/index.html': v5Page('use-cases'),
   'install/index.html': install(),
   'starters/index.html': startersIndex(),
   'skills/metric-definitions/index.html': publicSkillSample(),
   '404.html': notFound(),
 };
 for (const s of starters) pages[`starters/${s.id}/index.html`] = starterPage(s);
-// Pattern pages go live only when config.patterns is on (needs sign-off on each story first).
-if (config.patterns) pages['patterns/sql-migration/index.html'] = v5Page('pattern-migration');
+// Pattern pages go live only when config.patterns is on (each story needs sign-off first).
+if (config.patterns) pages['patterns/sql-migration/index.html'] = v5Page('pattern-migration', { navId: 'use-cases' });
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
 
 const urls = Object.keys(pages).filter(p => p !== '404.html').map(p => `${config.origin}/${p.replace(/index\.html$/, '')}`);
