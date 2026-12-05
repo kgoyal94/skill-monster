@@ -1308,7 +1308,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .uc-frame-wrong .uc-frame-k{color:var(--bite-text)}
 .uc-frame-v{font-family:var(--font-mono);font-size:14.5px;font-weight:600;color:var(--text);line-height:1.4}
 .uc-frame-sub{font-size:13px;color:var(--text-2)}
-.uc-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:32px;align-items:center}
+.uc-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:32px;align-items:start}
 .uc-hero-viz{background:var(--term-bg);color:var(--term-text);border:2px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden}
 .uc-viz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 28px 10px 14px;background:var(--term-bar);border-bottom:2px solid var(--term-border);font-family:var(--font-mono);font-size:12px;color:var(--term-dim)}
 .uc-viz-body{padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -1465,13 +1465,23 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .uc-hub-eng a{color:var(--text);font-weight:600}
 
 /* Home: pricing strip folded into the pilot band */
-.pilot-price{margin-top:40px}
+.pilot-price{margin-top:8px}
 .pilot-price-note{margin:14px 0 0;font-size:15px;line-height:1.48;color:var(--text-2)}
 
 /* Home: what's a skill, and why it needs an owner */
-.sk-head{max-width:920px}
-.sk-head .sec-lead{max-width:760px}
-.sk-grid{margin-top:20px;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.sk-layout{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.sk-more{margin-top:16px}
+.sk-more .sk-file{margin-top:10px}
+/* Shared expander */
+.sm-more > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px dashed var(--border-strong);border-radius:var(--r-sm);background:transparent;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text)}
+.sm-more > summary::-webkit-details-marker{display:none}
+.sm-more > summary::before{content:"+";font-size:16px;line-height:1;width:12px;text-align:center}
+.sm-more[open] > summary::before{content:"\2212"}
+.sm-more > summary:hover{border-style:solid;background:var(--surface)}
+.sm-more[open] > summary{border-style:solid}
+.sm-more > summary:focus-visible{outline:3px solid var(--monster);outline-offset:2px}
+.pilot-more{margin-top:24px}
+.pilot-more .pilot-split{margin-top:18px}
 .sk-panel{display:flex;flex-direction:column;border:2px solid var(--border-strong);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow);min-width:0}
 .sk-file{background:var(--term-bg);color:var(--term-text);border-color:var(--term-border)}
 .sk-file-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--term-bar);border-bottom:1.5px solid var(--term-border);color:var(--monster)}
@@ -1504,10 +1514,9 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .sk-gov{padding:2px 7px;font-family:var(--font-mono);font-size:12px;border:1.5px solid var(--monster-border);border-radius:2px;background:var(--monster-soft);color:var(--text)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:980px){
-  .sk-grid{grid-template-columns:1fr}
+  .sk-layout{grid-template-columns:1fr;gap:20px}
 }
 @media (max-width:640px){
-  .sk-grid{gap:12px}
   .sk-teams thead th,.sk-teams tbody th,.sk-teams tbody td{padding-left:10px;padding-right:10px}
   .sk-teams thead th .m-tile{display:none}
   .sk-teams thead th > span:last-child{margin-left:0}
