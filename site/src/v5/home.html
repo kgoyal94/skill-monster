@@ -74,6 +74,54 @@
     </div>
   </section>
 
+  <!-- 1.5 WHAT'S A SKILL, AND WHY IT NEEDS AN OWNER. For readers new to skills (exec sponsors). Same skill and numbers as the hero mock. -->
+  <section class="web-band web-band-surface web-band-compact" aria-labelledby="skill-h2">
+    <div class="web-in">
+      <div class="sk-layout">
+        <div class="sk-head">
+          <span class="px-label px-pill">New to skills?</span>
+          <h2 id="skill-h2" class="sec-h2">A skill is what your AI knows about your company.</h2>
+          <p class="sec-lead">A short file of your definitions, rules and examples that your AI reads before it answers. Writing one is easy. Keeping every team on the right version is not.</p>
+          <details class="sm-more sk-more">
+            <summary>Look inside a skill</summary>
+            <figure class="sk-panel sk-file">
+              <div class="sk-file-bar">
+                <span class="px-label">A skill</span>
+                <span class="sk-ver">metric-definitions</span>
+              </div>
+              <ul class="sk-file-body">
+                <li><span class="sk-k">rule</span> Running balance = settled payments minus refunds issued</li>
+                <li><span class="sk-k">rule</span> Refunds count the day they are issued</li>
+                <li class="sk-hide-sm"><span class="sk-k">rule</span> Leave out test and internal accounts</li>
+                <li><span class="sk-k">e.g.</span> October, self-serve: $404,660</li>
+              </ul>
+              <figcaption class="sk-cap">Your rules, written down once.</figcaption>
+            </figure>
+          </details>
+        </div>
+
+        <figure class="sk-panel sk-cmp">
+          <div class="sk-cmp-cap"><span class="px-label">Twenty teams later</span><span class="px-label px-pill sk-sample">Sample</span></div>
+          <table class="sk-teams" aria-label="What three teams get when they ask the same question">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Team</span></th>
+                <th scope="col" class="sk-col-bad"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-sick"/></svg></span><span><span class="sk-hide-sm">Copied, </span>no owner</span></th>
+                <th scope="col" class="sk-col-good"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-guarding"/></svg></span><span>Governed</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Finance</th><td><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+              <tr><th scope="row">Sales</th><td><span class="sk-v sk-v-bad">v1.4</span><span class="sk-n"><span class="strike-bite">$418,920</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+              <tr><th scope="row">Support</th><td><span class="sk-v sk-v-bad">v1.7, edited</span><span class="sk-n"><span class="strike-bite">$411,300</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+            </tbody>
+          </table>
+          <figcaption class="sk-cap">Governed: one owner, one tested release for every team.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- 2. THIS FIXES IT, AND I CAN PICTURE HOW -->
   <section class="web-band web-band-alt" aria-labelledby="how-h2">
     <div class="web-in">
@@ -159,87 +207,6 @@
         <p class="sec-lead">Your side: a sponsor, one owner per skill, 30 minutes a week.</p>
       </div>
 
-      <div class="pilot-split">
-        <ol class="timeline" aria-label="60-day pilot timeline">
-          <li class="tl-item">
-            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 0</span>
-            <div class="tl-text"><strong>Agree criteria and price</strong></div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Week 1</span>
-            <div class="tl-text"><strong>First use case live</strong></div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Weeks 2-6</span>
-            <div class="tl-text"><strong>Fixes flow, 30-min weekly check-in</strong></div>
-          </li>
-          <li class="tl-item tl-item-report">
-            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 45</span>
-            <div class="tl-text"><strong>Pilot report</strong></div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 60</span>
-            <div class="tl-text"><strong>Decide: activate or walk away</strong></div>
-          </li>
-        </ol>
-
-        <div class="bite-wrap-m">
-          <div class="report-card bite-corner" role="region" aria-label="Sample pilot report">
-            <div class="report-head">
-              <span>$ skill-monster pilot report</span>
-              <span class="px-label px-pill-monster sample-tag">SAMPLE</span>
-            </div>
-            <div class="report-list">
-              <div class="rep-row rep-row-head" aria-hidden="true">
-                <span>Criterion</span>
-                <span class="rep-num">Target</span>
-                <span class="rep-num">Actual</span>
-                <span class="ta-r">Status</span>
-              </div>
-              <div class="rep-row">
-                <span class="rep-name">Skills live</span>
-                <span class="rep-num rep-target">3</span>
-                <span class="rep-num rep-actual">4</span>
-                <span class="rep-met">✓ MET</span>
-                <span class="rep-mob-vals"><span>Target: 3</span><span>Actual: <strong>4</strong></span></span>
-              </div>
-              <div class="rep-row">
-                <span class="rep-name">People reached</span>
-                <span class="rep-num rep-target">25</span>
-                <span class="rep-num rep-actual">41</span>
-                <span class="rep-met">✓ MET</span>
-                <span class="rep-mob-vals"><span>Target: 25</span><span>Actual: <strong>41</strong></span></span>
-              </div>
-              <div class="rep-row">
-                <span class="rep-name">Corrections closed</span>
-                <span class="rep-num rep-target">10</span>
-                <span class="rep-num rep-actual">17</span>
-                <span class="rep-met">✓ MET</span>
-                <span class="rep-mob-vals"><span>Target: 10</span><span>Actual: <strong>17</strong></span></span>
-              </div>
-              <div class="rep-row">
-                <span class="rep-name">Median working days to close</span>
-                <span class="rep-num rep-target">&le; 5</span>
-                <span class="rep-num rep-actual">2.4</span>
-                <span class="rep-met">✓ MET</span>
-                <span class="rep-mob-vals"><span>Target: &le; 5</span><span>Actual: <strong>2.4</strong></span></span>
-              </div>
-              <div class="rep-row">
-                <span class="rep-name">Every latest release passes on every tested model</span>
-                <span class="rep-num rep-target">Yes</span>
-                <span class="rep-num rep-actual">Yes</span>
-                <span class="rep-met">✓ MET</span>
-                <span class="rep-mob-vals"><span>Target: Yes</span><span>Actual: <strong>Yes</strong></span></span>
-              </div>
-            </div>
-            <div class="report-foot">
-              <strong>5 / 5 CRITERIA MET</strong>
-              <span>Counts only · no names or content</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="pilot-price">
       <div class="prog-track" role="list" aria-label="Pricing progression">
         <div class="prog-step" role="listitem">
@@ -281,6 +248,90 @@
 
       <p class="pilot-price-note">No lock-in: criteria not met, walk away and keep everything. Licence ends, it keeps running as Community.</p>
       </div>
+
+      <details class="sm-more pilot-more">
+        <summary>See the 60-day plan and a sample pilot report</summary>
+        <div class="pilot-split">
+          <ol class="timeline" aria-label="60-day pilot timeline">
+            <li class="tl-item">
+              <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 0</span>
+              <div class="tl-text"><strong>Agree criteria and price</strong></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Week 1</span>
+              <div class="tl-text"><strong>First use case live</strong></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-day"><i class="tl-node" aria-hidden="true"></i>Weeks 2-6</span>
+              <div class="tl-text"><strong>Fixes flow, 30-min weekly check-in</strong></div>
+            </li>
+            <li class="tl-item tl-item-report">
+              <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 45</span>
+              <div class="tl-text"><strong>Pilot report</strong></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-day"><i class="tl-node tl-node-hi" aria-hidden="true"></i>Day 60</span>
+              <div class="tl-text"><strong>Decide: activate or walk away</strong></div>
+            </li>
+          </ol>
+
+          <div class="bite-wrap-m">
+            <div class="report-card bite-corner" role="region" aria-label="Sample pilot report">
+              <div class="report-head">
+                <span>$ skill-monster pilot report</span>
+                <span class="px-label px-pill-monster sample-tag">SAMPLE</span>
+              </div>
+              <div class="report-list">
+                <div class="rep-row rep-row-head" aria-hidden="true">
+                  <span>Criterion</span>
+                  <span class="rep-num">Target</span>
+                  <span class="rep-num">Actual</span>
+                  <span class="ta-r">Status</span>
+                </div>
+                <div class="rep-row">
+                  <span class="rep-name">Skills live</span>
+                  <span class="rep-num rep-target">3</span>
+                  <span class="rep-num rep-actual">4</span>
+                  <span class="rep-met">✓ MET</span>
+                  <span class="rep-mob-vals"><span>Target: 3</span><span>Actual: <strong>4</strong></span></span>
+                </div>
+                <div class="rep-row">
+                  <span class="rep-name">People reached</span>
+                  <span class="rep-num rep-target">25</span>
+                  <span class="rep-num rep-actual">41</span>
+                  <span class="rep-met">✓ MET</span>
+                  <span class="rep-mob-vals"><span>Target: 25</span><span>Actual: <strong>41</strong></span></span>
+                </div>
+                <div class="rep-row">
+                  <span class="rep-name">Corrections closed</span>
+                  <span class="rep-num rep-target">10</span>
+                  <span class="rep-num rep-actual">17</span>
+                  <span class="rep-met">✓ MET</span>
+                  <span class="rep-mob-vals"><span>Target: 10</span><span>Actual: <strong>17</strong></span></span>
+                </div>
+                <div class="rep-row">
+                  <span class="rep-name">Median working days to close</span>
+                  <span class="rep-num rep-target">&le; 5</span>
+                  <span class="rep-num rep-actual">2.4</span>
+                  <span class="rep-met">✓ MET</span>
+                  <span class="rep-mob-vals"><span>Target: &le; 5</span><span>Actual: <strong>2.4</strong></span></span>
+                </div>
+                <div class="rep-row">
+                  <span class="rep-name">Every latest release passes on every tested model</span>
+                  <span class="rep-num rep-target">Yes</span>
+                  <span class="rep-num rep-actual">Yes</span>
+                  <span class="rep-met">✓ MET</span>
+                  <span class="rep-mob-vals"><span>Target: Yes</span><span>Actual: <strong>Yes</strong></span></span>
+                </div>
+              </div>
+              <div class="report-foot">
+                <strong>5 / 5 CRITERIA MET</strong>
+                <span>Counts only · no names or content</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <div class="decision-bar">
         <a class="brutal-btn" href="#start">Start free pilot</a>

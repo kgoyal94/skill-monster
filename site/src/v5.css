@@ -1308,7 +1308,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .uc-frame-wrong .uc-frame-k{color:var(--bite-text)}
 .uc-frame-v{font-family:var(--font-mono);font-size:14.5px;font-weight:600;color:var(--text);line-height:1.4}
 .uc-frame-sub{font-size:13px;color:var(--text-2)}
-.uc-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:32px;align-items:center}
+.uc-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:32px;align-items:start}
 .uc-hero-viz{background:var(--term-bg);color:var(--term-text);border:2px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden}
 .uc-viz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 28px 10px 14px;background:var(--term-bar);border-bottom:2px solid var(--term-border);font-family:var(--font-mono);font-size:12px;color:var(--term-dim)}
 .uc-viz-body{padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -1389,7 +1389,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .cs-good strong,.cs-good .px-label{color:var(--text)}
 .cs-chips{display:flex;flex-wrap:wrap;gap:6px}
 .cs-chips i{font-style:normal;font-family:var(--font-mono);font-size:12px;padding:2px 8px;border:1.5px solid currentColor;border-radius:999px}
-.cs-proof{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.85fr);gap:16px;align-items:stretch}
+.cs-proof{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.85fr);gap:16px;align-items:start}
 .cs-outcomes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cs-outcomes li{display:flex;flex-direction:column;gap:6px;padding:14px;border:2px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);border-left:6px solid var(--monster-border)}
 .cs-outcomes strong{font-family:var(--font-display);font-size:18px}
@@ -1465,5 +1465,64 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .uc-hub-eng a{color:var(--text);font-weight:600}
 
 /* Home: pricing strip folded into the pilot band */
-.pilot-price{margin-top:40px}
+.pilot-price{margin-top:8px}
 .pilot-price-note{margin:14px 0 0;font-size:15px;line-height:1.48;color:var(--text-2)}
+
+/* Home: what's a skill, and why it needs an owner */
+.sk-layout{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.sk-more{margin-top:16px}
+.sk-more .sk-file{margin-top:10px}
+/* Shared expander */
+.sm-more > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px dashed var(--border-strong);border-radius:var(--r-sm);background:transparent;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text)}
+.sm-more > summary::-webkit-details-marker{display:none}
+.sm-more > summary::before{content:"+";font-size:16px;line-height:1;width:12px;text-align:center}
+.sm-more[open] > summary::before{content:"\2212"}
+.sm-more > summary:hover{border-style:solid;background:var(--surface)}
+.sm-more[open] > summary{border-style:solid}
+.sm-more > summary:focus-visible{outline:3px solid var(--monster);outline-offset:2px}
+.pilot-more{margin-top:24px}
+.pilot-more .pilot-split{margin-top:18px}
+.sk-panel{display:flex;flex-direction:column;border:2px solid var(--border-strong);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow);min-width:0}
+.sk-file{background:var(--term-bg);color:var(--term-text);border-color:var(--term-border)}
+.sk-file-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--term-bar);border-bottom:1.5px solid var(--term-border);color:var(--monster)}
+.sk-ver{font-family:var(--font-mono);font-size:12px;color:var(--term-dim)}
+.sk-file-body{list-style:none;padding:12px 13px 0;font-family:var(--font-mono);font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+.sk-k{color:var(--monster);margin-right:4px}
+.sk-cap{margin-top:auto;padding:12px 13px;font-size:14px;line-height:1.4;color:var(--text-2)}
+.sk-file .sk-cap{color:var(--term-dim)}
+.sk-cmp{background:var(--bg)}
+.sk-teams{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:13px}
+.sk-cmp-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;text-align:left;border-bottom:1.5px solid var(--border)}
+.sk-sample{padding:2px 6px;font-size:11px}
+.sk-teams thead th{padding:10px 13px 8px;font-family:var(--font-pixel);font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;text-align:left;vertical-align:middle}
+.sk-teams thead th > span:last-child{vertical-align:middle;margin-left:8px}
+.sk-teams thead .m-tile{vertical-align:middle}
+.sk-col-bad{color:var(--bite-text)}
+.sk-col-good{color:var(--text)}
+.sk-teams tbody th,.sk-teams tbody td{padding:8px 13px;border-top:1.5px solid var(--border);text-align:left}
+.sk-teams tbody th{font-family:var(--font-sans);font-weight:600;font-size:14px;width:22%}
+.sk-teams td{width:39%}
+.sk-v{display:inline-block;min-width:96px;color:var(--text-3);font-size:12px;white-space:nowrap}
+.sk-v-bad{color:var(--bite-text)}
+.sk-n{font-weight:600}
+.sk-teams .sk-ok{background:var(--monster-soft)}
+.sk-ok .sk-n{color:var(--ok)}
+.sk-teams thead .sk-col-good{background:var(--monster-soft);border-left:2px solid var(--monster-border)}
+.sk-teams .sk-ok{border-left:2px solid var(--monster-border)}
+.sk-cmp .sk-cap{border-top:1.5px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sk-cmp .sk-cap strong{color:var(--text);font-weight:600;margin-right:2px}
+.sk-gov{padding:2px 7px;font-family:var(--font-mono);font-size:12px;border:1.5px solid var(--monster-border);border-radius:2px;background:var(--monster-soft);color:var(--text)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:980px){
+  .sk-layout{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:640px){
+  .sk-teams thead th,.sk-teams tbody th,.sk-teams tbody td{padding-left:10px;padding-right:10px}
+  .sk-teams thead th .m-tile{display:none}
+  .sk-teams thead th > span:last-child{margin-left:0}
+  .sk-hide-sm{display:none}
+  .sk-file .sk-cap{display:none}
+  .sk-file-body{padding-bottom:12px}
+  .sk-v{display:block;min-width:0}
+  .sk-file-body{gap:6px}
+}
